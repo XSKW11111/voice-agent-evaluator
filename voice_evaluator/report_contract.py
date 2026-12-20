@@ -3,6 +3,9 @@
 from collections import Counter, defaultdict
 from hashlib import sha256
 import json
+import math
+from pathlib import PurePosixPath
+import re
 from statistics import median
 
 from .model import UNKNOWN
@@ -132,13 +135,18 @@ def _row_evidence(case_key, run_id, refs, index):
 
 def _cases(report, evidence, findings):
     identity = report["identity"]
+    batch = report.get("live_batch")
     records = {}
     for row in _rows(identity.get("records"), "identity.records"):
         key = case_identity(row)
+        if batch is None:
+            batch_id = row.get("batch_id")
+            if batch_id is not None and not _text(batch_id):
+                raise ValueError("invalid evaluation batch ID")
+            key += (batch_id,)
         if key in records:
             raise ValueError(f"multiple report records for selected case {key!r}")
         records[key] = row
-    batch = report.get("live_batch")
     selection = validate_batch(batch) if batch is not None else records
     if set(records) - set(selection):
         raise ValueError("an evaluated record is outside the batch selection")
@@ -186,12 +194,19 @@ def _cases(report, evidence, findings):
         if "verdict" in selected and selected["verdict"] != recorded:
             raise ValueError(f"conflicting verdict copies for {key!r}")
         checks = _rows(task.get("required_changes", []), "required_changes")
-        invalid = any(c.get("value") is False and c.get("requirement_id") in DELIVERY_CHECKS for c in checks)
+        delivery = [c.get("value") for c in checks if c.get("requirement_id") in DELIVERY_CHECKS]
+        invalid = any(value is False for value in delivery)
+        unverified_delivery = any(value is not True for value in delivery)
         valid_record = row.get("run_available") is True
         execution = ("executed" if run_id and (row.get("sealed") is True or valid_record) else
                      "unknown" if run_id or row.get("attempted") or status in {"failed", "timed_out", "interrupted"} else
                      "unexecuted")
-        validity = "invalid" if invalid else "valid" if valid_record else "unknown"
+        validity = "invalid" if invalid else "valid" if valid_record and not unverified_delivery else "unknown"
+        reason = selected.get("reason") or grade.get("reason")
+        if invalid:
+            reason = "required input delivery or submission failed"
+        elif unverified_delivery:
+            reason = "required input delivery or submission could not be verified"
         verdict = recorded if execution == "executed" and validity == "valid" else None
         case_key = _identifier("case", key)
         refs = _row_evidence(case_key, run_id, grade.get("evidence", []), evidence)
@@ -212,13 +227,16 @@ def _cases(report, evidence, findings):
             if severity == "critical":
                 exceptions.append(check.get("requirement_id"))
         configuration_key, dimensions = _configuration(row)
+        if batch is None and key[-1] is not None:
+            configuration_key += (key[-1],)
+            dimensions["batch_id"] = key[-1]
         group_id = _identifier("group", configuration_key)
         group = groups.setdefault(group_id, {"group_id": group_id, **dimensions, "cases": []})
         group["cases"].append(case_key)
         cases.append({
             **dict(zip(CASE_FIELDS, key)), "case_key": case_key, "run_id": run_id, "status": status,
             "validity": validity, "failure_domain": "evaluator" if invalid else "unknown", "verdict": verdict,
-            "reason": "required input delivery or submission failed" if invalid else selected.get("reason") or grade.get("reason"),
+            "reason": reason,
             "group_id": group_id, "task_completion_index": at, "evidence_refs": refs,
             "family": row.get("family"), "execution": execution, "critical_checks": exceptions,
         })
@@ -394,9 +412,78 @@ def _token_subtotal(item):
     return count if type(count) is int and count >= 0 else None
 
 
+def _validate_timeline(report, bound_runs):
+    seen_runs = set()
+    for timeline in _rows(report.get("timeline", []), "timeline"):
+        binding = tuple(timeline.get(field) for field in ("dataset_revision", "case_id", "run_id"))
+        if not all(map(_text, binding)) or binding not in bound_runs or binding in seen_runs:
+            raise ValueError("unbound or duplicate timeline")
+        seen_runs.add(binding)
+        event_ids = set()
+        for event in _rows(timeline.get("events"), "timeline.events"):
+            event_id = event.get("event_id")
+            if not _text(event_id) or event_id in event_ids:
+                raise ValueError("invalid or duplicate timeline event ID")
+            event_ids.add(event_id)
+            for field in ("turn_id", "type", "component", "invocation_id"):
+                if not _text(event.get(field)):
+                    raise ValueError(f"invalid timeline {field}")
+            for field in ("clock_id", "call_id"):
+                if event.get(field) is not None and not _text(event[field]):
+                    raise ValueError(f"invalid timeline {field}")
+            stamp = event.get("at_ms")
+            if stamp is not None and (type(stamp) is not int and (type(stamp) is not float or not math.isfinite(stamp))):
+                raise ValueError("invalid timeline timestamp")
+
+
+_MEDIA_PATHS = {
+    "audio/wav": ("audio", ".wav"),
+    "image/png": ("screenshots", ".png"),
+    "video/mp4": ("video", ".mp4"),
+}
+
+
+def _validate_media(report, bound_runs):
+    allowed_refs = {}
+    for task in report.get("end_to_end", {}).get("task_completion", []):
+        binding = tuple(task.get(field) for field in ("dataset_revision", "case_id", "run_id"))
+        content = _object(task.get("evidence_content", {}), "evidence_content")
+        refs = _rows(content.get("media_refs", []), "evidence_content.media_refs")
+        allowed_refs[binding] = {
+            (ref.get("source"), ref.get("path"), ref.get("sha256"))
+            for ref in refs
+            if all(_text(ref.get(field)) for field in ("source", "path", "sha256"))
+        }
+
+    for media in _rows(report.get("media", []), "media"):
+        binding = tuple(media.get(field) for field in ("dataset_revision", "case_id", "run_id"))
+        if not all(map(_text, binding)) or binding not in bound_runs:
+            raise ValueError("unbound packaged media")
+        source, source_path, digest = (media.get(field) for field in ("source", "source_path", "sha256"))
+        media_type = media.get("media_type")
+        if (not _text(media_type) or media_type not in _MEDIA_PATHS or not _text(digest)
+                or not re.fullmatch(r"[0-9a-f]{64}", digest)):
+            raise ValueError("invalid packaged media type or digest")
+        if not _text(source_path) or not _text(source) or (source, source_path, digest) not in allowed_refs.get(binding, ()):
+            raise ValueError("packaged media does not match bound source evidence")
+        folder, extension = _MEDIA_PATHS[media_type]
+        scopes = {"case": ("agent-inputs/",), "run": ("evidence/audio/", "evidence/snapshots/", "evidence/video/")}
+        source_file = PurePosixPath(source_path)
+        if (not source_path.startswith(scopes.get(source, ())) or source_file.is_absolute()
+                or ".." in source_file.parts or "\\" in source_path):
+            raise ValueError("invalid source media path")
+        if source_file.suffix.lower() != extension or (
+            media.get("path") != f"evidence/{folder}/{digest}{extension}"
+        ):
+            raise ValueError("invalid package-relative media path")
+
+
 def _derive(report):
     evidence, findings, populations = {}, [], {}
     cases, groups = _cases(report, evidence, findings)
+    bound_runs = {(c["dataset_revision"], c["case_id"], c["run_id"]) for c in cases if c["run_id"]}
+    _validate_timeline(report, bound_runs)
+    _validate_media(report, bound_runs)
     by_key = {c["case_key"]: c for c in cases}
     index = _measurement_index(report, cases)
     collectors = {}

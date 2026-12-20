@@ -243,11 +243,139 @@
     "timeline": {
       "type": "array",
       "items": {
-        "type": "object"
+        "type": "object",
+        "required": [
+          "dataset_revision",
+          "case_id",
+          "run_id",
+          "events"
+        ],
+        "properties": {
+          "dataset_revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "case_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "run_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "event_id",
+                "turn_id",
+                "type",
+                "component",
+                "invocation_id",
+                "at_ms",
+                "clock_id",
+                "call_id"
+              ],
+              "properties": {
+                "event_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "turn_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "type": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "component": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "invocation_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "at_ms": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "clock_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "call_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        }
       }
     },
     "media": {
-      "type": "object"
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "dataset_revision",
+          "case_id",
+          "run_id",
+          "source",
+          "source_path",
+          "media_type",
+          "path",
+          "sha256"
+        ],
+        "properties": {
+          "dataset_revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "case_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "run_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "enum": [
+              "case",
+              "run"
+            ]
+          },
+          "source_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "media_type": {
+            "enum": [
+              "audio/wav",
+              "image/png",
+              "video/mp4"
+            ]
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^evidence/(audio|screenshots|video)/[0-9a-f]{64}\\.(wav|png|mp4)$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
     }
   },
   "$defs": {
@@ -536,6 +664,10 @@
           "additionalProperties": {
             "$ref": "#/$defs/metric_result"
           }
+        },
+        "batch_id": {
+          "type": "string",
+          "minLength": 1
         }
       }
     },

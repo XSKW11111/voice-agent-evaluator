@@ -85,6 +85,68 @@ class ReportContractTests(unittest.TestCase):
         self.assertIsNone(row["verdict"])
         self.assertEqual(result["end_to_end"]["task_completion"][0]["case_grade"]["category"], "failed")
 
+    def test_unverified_delivery_excludes_decisive_raw_grade(self):
+        data = source_report(["succeeded"])
+        task, = data["end_to_end"]["task_completion"]
+        task["required_changes"].append({"requirement_id": "audio_delivered", "value": None})
+        result = finalize_report(data)
+        case, = result["summary"]["case_results"]
+        self.assertEqual((case["validity"], case["verdict"]), ("unknown", None))
+        group, = result["summary"]["groups"]
+        self.assertEqual(group["metrics"]["task_success_rate"]["denominator"], 0)
+        self.assertEqual(group["metrics"]["execution_coverage"]["value"], 1.0)
+        self.assertEqual(result["end_to_end"]["task_completion"][0]["case_grade"]["category"], "succeeded")
+
+    def test_direct_report_keeps_attempts_in_separate_batch_scopes(self):
+        data = source_report(["succeeded", "failed"])
+        data.pop("live_batch")
+        second = data["identity"]["records"][1]
+        second.update(case_id="case-0", batch_id="another-batch")
+        data["end_to_end"]["task_completion"][1]["case_id"] = "case-0"
+        result = finalize_report(data)
+        self.assertEqual({g["batch_id"]: g["metrics"]["task_success_rate"]["value"]
+                          for g in result["summary"]["groups"]}, {"synthetic-batch": 1.0, "another-batch": 0.0})
+        self.assertEqual(len({c["case_key"] for c in result["summary"]["case_results"]}), 2)
+        second["batch_id"] = "synthetic-batch"
+        with self.assertRaisesRegex(ValueError, "multiple report records"):
+            finalize_report(data)
+
+    def test_timeline_rejects_foreign_run_and_invalid_timestamp(self):
+        data = source_report(["succeeded"])
+        task, = data["end_to_end"]["task_completion"]
+        event = {"event_id": "event-1", "turn_id": "turn-1", "invocation_id": "inv-1", "component": "user",
+                 "type": "speech_start", "at_ms": -3.5, "clock_id": "clock-1", "call_id": None}
+        timeline = {key: task[key] for key in ("case_id", "dataset_revision", "run_id")}
+        data["timeline"] = [dict(timeline, events=[event])]
+        validate_report(finalize_report(data))
+        event["at_ms"] = "tomorrow"
+        with self.assertRaisesRegex(ValueError, "invalid timeline timestamp"):
+            finalize_report(data)
+        data["timeline"][0]["run_id"] = "foreign"
+        with self.assertRaisesRegex(ValueError, "unbound"):
+            finalize_report(data)
+
+    def test_packaged_media_must_reference_bound_source_evidence(self):
+        data = source_report(["succeeded"])
+        task, = data["end_to_end"]["task_completion"]
+        digest = "c" * 64
+        source = "evidence/snapshots/after-T1/screen.png"
+        task["evidence_content"] = {"media_refs": [{"source": "run", "path": source, "sha256": digest}]}
+        binding = {key: task[key] for key in ("case_id", "dataset_revision", "run_id")}
+        media = dict(binding, path=f"evidence/screenshots/{digest}.png", media_type="image/png",
+                     source="run", source_path=source, sha256=digest)
+        data["media"] = [media]
+        validate_report(finalize_report(data))
+        media["path"] = f"../{digest}.png"
+        with self.assertRaisesRegex(ValueError, "package-relative"):
+            finalize_report(data)
+        media["source_path"] = "evidence/snapshots/elsewhere.png"
+        with self.assertRaisesRegex(ValueError, "bound source evidence"):
+            finalize_report(data)
+        media["run_id"] = "foreign"
+        with self.assertRaisesRegex(ValueError, "unbound packaged media"):
+            finalize_report(data)
+
     def test_collector_delta_is_a_partial_subtotal_and_preserves_verdict(self):
         data = source_report(["succeeded", "failed"])
         data["end_to_end"]["efficiency"] = {"e2e.token_usage": [{
