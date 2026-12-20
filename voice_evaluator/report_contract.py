@@ -203,6 +203,11 @@ def _cases(report, evidence, findings):
                      "unexecuted")
         validity = "invalid" if invalid else "valid" if valid_record and not unverified_delivery else "unknown"
         reason = selected.get("reason") or grade.get("reason")
+        if recorded in ("failed", "partially_succeeded") and not selected.get("reason"):
+            unmet = [c for c in checks if c.get("value") is False and c.get("reason")]
+            if unmet:
+                decisive = next((c for c in unmet if c.get("essential_to_case")), unmet[0])
+                reason = decisive["reason"]
         if invalid:
             reason = "required input delivery or submission failed"
         elif unverified_delivery:

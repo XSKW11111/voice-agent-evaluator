@@ -88,6 +88,8 @@ class ReportPackageTests(unittest.TestCase):
         static = html.split('<script type="application/json"')[0]
         self.assertIn("Simulated snapshot", static)
         self.assertIn("F1", static)
+        failed = report["summary"]["case_results"][1]
+        self.assertIn("mail snapshot", failed["reason"])
         group, = report["summary"]["groups"]
         self.assertEqual(group["metrics"]["task_success_rate"]["value"], 0.5)
         for metric in group["metrics"].values():
