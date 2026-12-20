@@ -1,0 +1,709 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "report-v2",
+  "type": "object",
+  "required": [
+    "identity",
+    "collection_coverage",
+    "evaluation_issues",
+    "judge_usage",
+    "summary",
+    "metric_definitions",
+    "populations",
+    "evidence_index",
+    "findings"
+  ],
+  "properties": {
+    "identity": {
+      "type": "object",
+      "required": [
+        "report_schema_revision",
+        "records"
+      ],
+      "properties": {
+        "report_schema_revision": {
+          "const": 2
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "collection_coverage": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "evaluation_issues": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "judge_usage": {
+      "type": "object"
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "scope",
+        "groups",
+        "case_results",
+        "outcome_counts"
+      ],
+      "properties": {
+        "scope": {
+          "enum": [
+            "batch",
+            "report"
+          ]
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/group"
+          }
+        },
+        "case_results": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/case_result"
+          }
+        },
+        "outcome_counts": {
+          "$ref": "#/$defs/outcome_counts"
+        }
+      }
+    },
+    "metric_definitions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "metric_id",
+          "definition_version",
+          "label",
+          "unit",
+          "formula",
+          "description",
+          "limitation"
+        ],
+        "properties": {
+          "metric_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "definition_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "formula": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "limitation": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "populations": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "unit_of_analysis",
+          "members",
+          "excluded"
+        ],
+        "properties": {
+          "unit_of_analysis": {
+            "enum": [
+              "case",
+              "turn"
+            ]
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "excluded": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "case_key",
+                "reason"
+              ],
+              "properties": {
+                "case_key": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "evidence_index": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "case_key",
+          "run_id",
+          "reference"
+        ],
+        "properties": {
+          "case_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "run_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reference": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "end_to_end": {
+      "type": "object"
+    },
+    "components": {
+      "type": "object"
+    },
+    "live_batch": {
+      "type": "object",
+      "required": [
+        "batch_id",
+        "evaluation_id",
+        "cases"
+      ],
+      "properties": {
+        "batch_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evaluation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/batch_case"
+          }
+        }
+      }
+    },
+    "collector_results": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "timeline": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "media": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "batch_case": {
+      "type": "object",
+      "required": [
+        "dataset_revision",
+        "case_id",
+        "case_revision",
+        "status",
+        "reason"
+      ],
+      "properties": {
+        "dataset_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "case_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "case_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "status": {
+          "enum": [
+            "planned",
+            "assets_pending",
+            "runner_pending",
+            "blocked",
+            "completed",
+            "failed",
+            "timed_out",
+            "interrupted"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "run_dir": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verdict": {
+          "enum": [
+            "succeeded",
+            "partially_succeeded",
+            "failed",
+            "could_not_be_verified"
+          ]
+        }
+      },
+      "dependentRequired": {
+        "run_id": [
+          "run_dir"
+        ],
+        "run_dir": [
+          "run_id"
+        ],
+        "verdict": [
+          "run_id"
+        ]
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "const": "completed"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "run_id"
+        ]
+      }
+    },
+    "case_result": {
+      "type": "object",
+      "required": [
+        "dataset_revision",
+        "case_id",
+        "case_revision",
+        "case_key",
+        "group_id",
+        "run_id",
+        "status",
+        "validity",
+        "failure_domain",
+        "verdict",
+        "reason",
+        "task_completion_index",
+        "evidence_refs",
+        "execution",
+        "family",
+        "critical_checks"
+      ],
+      "properties": {
+        "dataset_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "case_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "case_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "case_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "group_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "run_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "planned",
+            "assets_pending",
+            "runner_pending",
+            "blocked",
+            "completed",
+            "failed",
+            "timed_out",
+            "interrupted",
+            "observed",
+            "unexecuted"
+          ]
+        },
+        "validity": {
+          "enum": [
+            "valid",
+            "invalid",
+            "unknown"
+          ]
+        },
+        "failure_domain": {
+          "enum": [
+            "agent",
+            "evaluator",
+            "environment",
+            "unknown"
+          ]
+        },
+        "verdict": {
+          "enum": [
+            "succeeded",
+            "partially_succeeded",
+            "failed",
+            "could_not_be_verified",
+            null
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "task_completion_index": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "execution": {
+          "enum": [
+            "executed",
+            "unexecuted",
+            "unknown"
+          ]
+        },
+        "family": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "critical_checks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "group": {
+      "type": "object",
+      "required": [
+        "group_id",
+        "execution_origin",
+        "input_modality",
+        "target_system",
+        "evaluated_version",
+        "agent_model",
+        "agent_entry_point",
+        "configuration_fingerprint",
+        "outcome_counts",
+        "cases",
+        "metrics"
+      ],
+      "properties": {
+        "group_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "execution_origin": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "input_modality": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "target_system": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evaluated_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "agent_model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "agent_entry_point": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "configuration_fingerprint": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "outcome_counts": {
+          "$ref": "#/$defs/outcome_counts"
+        },
+        "cases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "metrics": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/metric_result"
+          }
+        }
+      }
+    },
+    "metric_result": {
+      "type": "object",
+      "required": [
+        "metric_id",
+        "definition_version",
+        "scope",
+        "value",
+        "availability",
+        "reason",
+        "unit",
+        "population_ref",
+        "evidence_refs",
+        "numerator",
+        "denominator",
+        "details"
+      ],
+      "properties": {
+        "metric_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "definition_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "availability": {
+          "enum": [
+            "known",
+            "bounded",
+            "incomplete",
+            "unavailable"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "population_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "numerator": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "denominator": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "details": {
+          "type": "object"
+        }
+      },
+      "if": {
+        "properties": {
+          "availability": {
+            "enum": [
+              "known",
+              "bounded"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "type": "number"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "value": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "outcome_counts": {
+      "type": "object",
+      "required": [
+        "selected",
+        "executed",
+        "decidable",
+        "passed",
+        "partial",
+        "failed",
+        "unverifiable",
+        "ungraded",
+        "unexecuted",
+        "execution_unknown"
+      ],
+      "properties": {
+        "selected": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "executed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "decidable": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "passed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "partial": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unverifiable": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ungraded": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unexecuted": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "execution_unknown": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

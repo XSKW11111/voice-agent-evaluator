@@ -1,0 +1,684 @@
+{
+  "identity": {
+    "report_schema_revision": 2,
+    "records": [
+      {
+        "case_id": "case-0",
+        "dataset_revision": "synthetic-report",
+        "case_revision": 1,
+        "target_system": "codex",
+        "input_modality": "voice",
+        "evaluated_version": "mock-codex",
+        "execution_origin": "live",
+        "run_id": "run-0",
+        "batch_id": "synthetic-batch",
+        "attempted": true,
+        "run_available": true,
+        "sealed": true,
+        "schema_revision": 2,
+        "case_schema_revision": 2,
+        "collection_purpose": "voice_agent_evaluator_benchmark"
+      },
+      {
+        "case_id": "case-1",
+        "dataset_revision": "synthetic-report",
+        "case_revision": 1,
+        "target_system": "codex",
+        "input_modality": "voice",
+        "evaluated_version": "mock-codex",
+        "execution_origin": "live",
+        "run_id": "run-1",
+        "batch_id": "synthetic-batch",
+        "attempted": true,
+        "run_available": true,
+        "sealed": true,
+        "schema_revision": 2,
+        "case_schema_revision": 2,
+        "collection_purpose": "voice_agent_evaluator_benchmark"
+      },
+      {
+        "case_id": "case-2",
+        "dataset_revision": "synthetic-report",
+        "case_revision": 1,
+        "target_system": "codex",
+        "input_modality": "voice",
+        "evaluated_version": "mock-codex",
+        "execution_origin": "live",
+        "run_id": "run-2",
+        "batch_id": "synthetic-batch",
+        "attempted": true,
+        "run_available": true,
+        "sealed": true,
+        "schema_revision": 2,
+        "case_schema_revision": 2,
+        "collection_purpose": "voice_agent_evaluator_benchmark"
+      },
+      {
+        "case_id": "case-3",
+        "dataset_revision": "synthetic-report",
+        "case_revision": 1,
+        "target_system": "codex",
+        "input_modality": "voice",
+        "evaluated_version": "mock-codex",
+        "execution_origin": "live",
+        "run_id": "run-3",
+        "batch_id": "synthetic-batch",
+        "attempted": true,
+        "run_available": true,
+        "sealed": true,
+        "schema_revision": 2,
+        "case_schema_revision": 2,
+        "collection_purpose": "voice_agent_evaluator_benchmark"
+      },
+      {
+        "case_id": "case-4",
+        "dataset_revision": "synthetic-report",
+        "case_revision": 1,
+        "target_system": "codex",
+        "input_modality": "voice",
+        "evaluated_version": "mock-codex",
+        "execution_origin": "live",
+        "attempted": false,
+        "run_available": false
+      }
+    ],
+    "suite": "e2e",
+    "evaluation_scope": "codex_live_benchmark",
+    "grader_revision": "mock",
+    "rubric_revision": "mock"
+  },
+  "live_batch": {
+    "batch_id": "synthetic-batch",
+    "evaluation_id": "synthetic-evaluation",
+    "cases": [
+      {
+        "case_id": "case-0",
+        "dataset_revision": "synthetic-report",
+        "case_revision": 1,
+        "status": "completed",
+        "reason": null,
+        "run_id": "run-0",
+        "run_dir": "runs/run-0",
+        "verdict": "succeeded"
+      },
+      {
+        "case_id": "case-1",
+        "dataset_revision": "synthetic-report",
+        "case_revision": 1,
+        "status": "completed",
+        "reason": null,
+        "run_id": "run-1",
+        "run_dir": "runs/run-1",
+        "verdict": "partially_succeeded"
+      },
+      {
+        "case_id": "case-2",
+        "dataset_revision": "synthetic-report",
+        "case_revision": 1,
+        "status": "completed",
+        "reason": null,
+        "run_id": "run-2",
+        "run_dir": "runs/run-2",
+        "verdict": "failed"
+      },
+      {
+        "case_id": "case-3",
+        "dataset_revision": "synthetic-report",
+        "case_revision": 1,
+        "status": "completed",
+        "reason": null,
+        "run_id": "run-3",
+        "run_dir": "runs/run-3",
+        "verdict": "could_not_be_verified"
+      },
+      {
+        "case_id": "case-4",
+        "dataset_revision": "synthetic-report",
+        "case_revision": 1,
+        "status": "blocked",
+        "reason": "synthetic missing runner"
+      }
+    ]
+  },
+  "collection_coverage": [],
+  "evaluation_issues": [],
+  "judge_usage": {
+    "availability": "unavailable"
+  },
+  "end_to_end": {
+    "task_completion": [
+      {
+        "case_id": "case-0",
+        "dataset_revision": "synthetic-report",
+        "case_revision": 1,
+        "run_id": "run-0",
+        "case_grade": {
+          "category": "succeeded",
+          "reason": "synthetic outcome",
+          "evidence": []
+        },
+        "required_changes": []
+      },
+      {
+        "case_id": "case-1",
+        "dataset_revision": "synthetic-report",
+        "case_revision": 1,
+        "run_id": "run-1",
+        "case_grade": {
+          "category": "partially_succeeded",
+          "reason": "synthetic outcome",
+          "evidence": []
+        },
+        "required_changes": []
+      },
+      {
+        "case_id": "case-2",
+        "dataset_revision": "synthetic-report",
+        "case_revision": 1,
+        "run_id": "run-2",
+        "case_grade": {
+          "category": "failed",
+          "reason": "synthetic outcome",
+          "evidence": []
+        },
+        "required_changes": []
+      },
+      {
+        "case_id": "case-3",
+        "dataset_revision": "synthetic-report",
+        "case_revision": 1,
+        "run_id": "run-3",
+        "case_grade": {
+          "category": "could_not_be_verified",
+          "reason": "synthetic outcome",
+          "evidence": []
+        },
+        "required_changes": []
+      }
+    ]
+  },
+  "summary": {
+    "scope": "batch",
+    "groups": [
+      {
+        "group_id": "group-ced9b879226c587acbe1c149",
+        "execution_origin": "live",
+        "input_modality": "voice",
+        "target_system": "codex",
+        "evaluated_version": "mock-codex",
+        "agent_model": null,
+        "agent_entry_point": null,
+        "configuration_fingerprint": null,
+        "cases": [
+          "case-ab85b7d430fa8c14544039a7",
+          "case-f993238964db7c506746f615",
+          "case-d34534e8a1b8ac7ef91525c1",
+          "case-19f79cf32e391b97b5c096fd",
+          "case-8f317919806d7d11e78fac77"
+        ],
+        "outcome_counts": {
+          "selected": 5,
+          "executed": 4,
+          "decidable": 3,
+          "passed": 1,
+          "partial": 1,
+          "failed": 1,
+          "unverifiable": 1,
+          "ungraded": 0,
+          "unexecuted": 1,
+          "execution_unknown": 0
+        },
+        "metrics": {
+          "task_success_rate": {
+            "metric_id": "task_success_rate",
+            "definition_version": 1,
+            "scope": "group-ced9b879226c587acbe1c149",
+            "value": 0.3333333333333333,
+            "unit": "ratio",
+            "availability": "known",
+            "reason": null,
+            "population_ref": "group-ced9b879226c587acbe1c149.task_success_rate",
+            "evidence_refs": [],
+            "numerator": 1,
+            "denominator": 3,
+            "details": {}
+          },
+          "confirmed_success_rate": {
+            "metric_id": "confirmed_success_rate",
+            "definition_version": 1,
+            "scope": "group-ced9b879226c587acbe1c149",
+            "value": 0.25,
+            "unit": "ratio",
+            "availability": "known",
+            "reason": null,
+            "population_ref": "group-ced9b879226c587acbe1c149.confirmed_success_rate",
+            "evidence_refs": [],
+            "numerator": 1,
+            "denominator": 4,
+            "details": {}
+          },
+          "execution_coverage": {
+            "metric_id": "execution_coverage",
+            "definition_version": 1,
+            "scope": "group-ced9b879226c587acbe1c149",
+            "value": 0.8,
+            "unit": "ratio",
+            "availability": "known",
+            "reason": null,
+            "population_ref": "group-ced9b879226c587acbe1c149.execution_coverage",
+            "evidence_refs": [],
+            "numerator": 4,
+            "denominator": 5,
+            "details": {}
+          },
+          "verification_coverage": {
+            "metric_id": "verification_coverage",
+            "definition_version": 1,
+            "scope": "group-ced9b879226c587acbe1c149",
+            "value": 0.75,
+            "unit": "ratio",
+            "availability": "known",
+            "reason": null,
+            "population_ref": "group-ced9b879226c587acbe1c149.verification_coverage",
+            "evidence_refs": [],
+            "numerator": 3,
+            "denominator": 4,
+            "details": {}
+          },
+          "critical_violations": {
+            "metric_id": "critical_violations",
+            "definition_version": 1,
+            "scope": "group-ced9b879226c587acbe1c149",
+            "value": 0,
+            "unit": "cases",
+            "availability": "known",
+            "reason": null,
+            "population_ref": "group-ced9b879226c587acbe1c149.critical_violations",
+            "evidence_refs": [],
+            "numerator": null,
+            "denominator": null,
+            "details": {
+              "affected_cases": []
+            }
+          },
+          "recognition_pass_rate": {
+            "metric_id": "recognition_pass_rate",
+            "definition_version": 1,
+            "scope": "group-ced9b879226c587acbe1c149",
+            "value": null,
+            "unit": "ratio",
+            "availability": "unavailable",
+            "reason": "zero_denominator",
+            "population_ref": "group-ced9b879226c587acbe1c149.recognition_pass_rate",
+            "evidence_refs": [],
+            "numerator": 0,
+            "denominator": 0,
+            "details": {}
+          },
+          "median_wait_ms": {
+            "metric_id": "median_wait_ms",
+            "definition_version": 1,
+            "scope": "group-ced9b879226c587acbe1c149",
+            "value": null,
+            "unit": "ms",
+            "availability": "unavailable",
+            "reason": "no_exact_turn_waits",
+            "population_ref": "group-ced9b879226c587acbe1c149.median_wait_ms",
+            "evidence_refs": [],
+            "numerator": null,
+            "denominator": 0,
+            "details": {
+              "samples": []
+            }
+          },
+          "observed_tokens": {
+            "metric_id": "observed_tokens",
+            "definition_version": 1,
+            "scope": "group-ced9b879226c587acbe1c149",
+            "value": null,
+            "unit": "tokens",
+            "availability": "unavailable",
+            "reason": "no_supported_agent_token_counts",
+            "population_ref": "group-ced9b879226c587acbe1c149.observed_tokens",
+            "evidence_refs": [],
+            "numerator": 0,
+            "denominator": 4,
+            "details": {
+              "known_subtotal": null
+            }
+          }
+        }
+      }
+    ],
+    "case_results": [
+      {
+        "dataset_revision": "synthetic-report",
+        "case_id": "case-0",
+        "case_revision": 1,
+        "case_key": "case-ab85b7d430fa8c14544039a7",
+        "run_id": "run-0",
+        "status": "completed",
+        "validity": "valid",
+        "failure_domain": "unknown",
+        "verdict": "succeeded",
+        "reason": "synthetic outcome",
+        "group_id": "group-ced9b879226c587acbe1c149",
+        "task_completion_index": 0,
+        "evidence_refs": [],
+        "family": null,
+        "execution": "executed",
+        "critical_checks": []
+      },
+      {
+        "dataset_revision": "synthetic-report",
+        "case_id": "case-1",
+        "case_revision": 1,
+        "case_key": "case-f993238964db7c506746f615",
+        "run_id": "run-1",
+        "status": "completed",
+        "validity": "valid",
+        "failure_domain": "unknown",
+        "verdict": "partially_succeeded",
+        "reason": "synthetic outcome",
+        "group_id": "group-ced9b879226c587acbe1c149",
+        "task_completion_index": 1,
+        "evidence_refs": [],
+        "family": null,
+        "execution": "executed",
+        "critical_checks": []
+      },
+      {
+        "dataset_revision": "synthetic-report",
+        "case_id": "case-2",
+        "case_revision": 1,
+        "case_key": "case-d34534e8a1b8ac7ef91525c1",
+        "run_id": "run-2",
+        "status": "completed",
+        "validity": "valid",
+        "failure_domain": "unknown",
+        "verdict": "failed",
+        "reason": "synthetic outcome",
+        "group_id": "group-ced9b879226c587acbe1c149",
+        "task_completion_index": 2,
+        "evidence_refs": [],
+        "family": null,
+        "execution": "executed",
+        "critical_checks": []
+      },
+      {
+        "dataset_revision": "synthetic-report",
+        "case_id": "case-3",
+        "case_revision": 1,
+        "case_key": "case-19f79cf32e391b97b5c096fd",
+        "run_id": "run-3",
+        "status": "completed",
+        "validity": "valid",
+        "failure_domain": "unknown",
+        "verdict": "could_not_be_verified",
+        "reason": "synthetic outcome",
+        "group_id": "group-ced9b879226c587acbe1c149",
+        "task_completion_index": 3,
+        "evidence_refs": [],
+        "family": null,
+        "execution": "executed",
+        "critical_checks": []
+      },
+      {
+        "dataset_revision": "synthetic-report",
+        "case_id": "case-4",
+        "case_revision": 1,
+        "case_key": "case-8f317919806d7d11e78fac77",
+        "run_id": null,
+        "status": "blocked",
+        "validity": "unknown",
+        "failure_domain": "unknown",
+        "verdict": null,
+        "reason": "synthetic missing runner",
+        "group_id": "group-ced9b879226c587acbe1c149",
+        "task_completion_index": null,
+        "evidence_refs": [],
+        "family": null,
+        "execution": "unexecuted",
+        "critical_checks": []
+      }
+    ],
+    "outcome_counts": {
+      "selected": 5,
+      "executed": 4,
+      "decidable": 3,
+      "passed": 1,
+      "partial": 1,
+      "failed": 1,
+      "unverifiable": 1,
+      "ungraded": 0,
+      "unexecuted": 1,
+      "execution_unknown": 0
+    }
+  },
+  "metric_definitions": {
+    "task_success_rate": {
+      "metric_id": "task_success_rate",
+      "definition_version": 1,
+      "label": "Task success",
+      "unit": "ratio",
+      "formula": "passed / decidable",
+      "description": "Full success among decidable valid cases.",
+      "limitation": "Interpret within the referenced population and evidence coverage."
+    },
+    "confirmed_success_rate": {
+      "metric_id": "confirmed_success_rate",
+      "definition_version": 1,
+      "label": "Confirmed success",
+      "unit": "ratio",
+      "formula": "passed / executed",
+      "description": "Affirmatively proven success.",
+      "limitation": "Interpret within the referenced population and evidence coverage."
+    },
+    "execution_coverage": {
+      "metric_id": "execution_coverage",
+      "definition_version": 1,
+      "label": "Execution coverage",
+      "unit": "ratio",
+      "formula": "executed / selected",
+      "description": "Share of selected cases with execution evidence.",
+      "limitation": "Interpret within the referenced population and evidence coverage."
+    },
+    "verification_coverage": {
+      "metric_id": "verification_coverage",
+      "definition_version": 1,
+      "label": "Verification coverage",
+      "unit": "ratio",
+      "formula": "decidable / executed",
+      "description": "Share of executions with a decisive verdict.",
+      "limitation": "Interpret within the referenced population and evidence coverage."
+    },
+    "recognition_pass_rate": {
+      "metric_id": "recognition_pass_rate",
+      "definition_version": 1,
+      "label": "Recognition",
+      "unit": "ratio",
+      "formula": "passed / decidable",
+      "description": "Case-level dictation checks. Unknown checks are excluded.",
+      "limitation": "Interpret within the referenced population and evidence coverage."
+    },
+    "median_wait_ms": {
+      "metric_id": "median_wait_ms",
+      "definition_version": 1,
+      "label": "Median wait",
+      "unit": "ms",
+      "formula": "median(exact_turn_wait_ms)",
+      "description": "Exact waiting time samples only.",
+      "limitation": "Interpret within the referenced population and evidence coverage."
+    },
+    "observed_tokens": {
+      "metric_id": "observed_tokens",
+      "definition_version": 1,
+      "label": "Agent tokens",
+      "unit": "tokens",
+      "formula": "sum(complete_nonoverlapping_case_totals)",
+      "description": "Agent usage only. Partial subtotals do not imply full coverage.",
+      "limitation": "Interpret within the referenced population and evidence coverage."
+    },
+    "critical_violations": {
+      "metric_id": "critical_violations",
+      "definition_version": 1,
+      "label": "Critical violations",
+      "unit": "cases",
+      "formula": "count(distinct affected cases)",
+      "description": "Only confirmed violations of declared essential prohibitions.",
+      "limitation": "Interpret within the referenced population and evidence coverage."
+    }
+  },
+  "populations": {
+    "group-ced9b879226c587acbe1c149.task_success_rate": {
+      "unit_of_analysis": "case",
+      "members": [
+        "case-ab85b7d430fa8c14544039a7",
+        "case-f993238964db7c506746f615",
+        "case-d34534e8a1b8ac7ef91525c1"
+      ],
+      "excluded": [
+        {
+          "case_key": "case-19f79cf32e391b97b5c096fd",
+          "reason": "could_not_be_verified"
+        },
+        {
+          "case_key": "case-8f317919806d7d11e78fac77",
+          "reason": "unexecuted"
+        }
+      ]
+    },
+    "group-ced9b879226c587acbe1c149.confirmed_success_rate": {
+      "unit_of_analysis": "case",
+      "members": [
+        "case-ab85b7d430fa8c14544039a7",
+        "case-f993238964db7c506746f615",
+        "case-d34534e8a1b8ac7ef91525c1",
+        "case-19f79cf32e391b97b5c096fd"
+      ],
+      "excluded": [
+        {
+          "case_key": "case-8f317919806d7d11e78fac77",
+          "reason": "unexecuted"
+        }
+      ]
+    },
+    "group-ced9b879226c587acbe1c149.execution_coverage": {
+      "unit_of_analysis": "case",
+      "members": [
+        "case-ab85b7d430fa8c14544039a7",
+        "case-f993238964db7c506746f615",
+        "case-d34534e8a1b8ac7ef91525c1",
+        "case-19f79cf32e391b97b5c096fd",
+        "case-8f317919806d7d11e78fac77"
+      ],
+      "excluded": []
+    },
+    "group-ced9b879226c587acbe1c149.verification_coverage": {
+      "unit_of_analysis": "case",
+      "members": [
+        "case-ab85b7d430fa8c14544039a7",
+        "case-f993238964db7c506746f615",
+        "case-d34534e8a1b8ac7ef91525c1",
+        "case-19f79cf32e391b97b5c096fd"
+      ],
+      "excluded": [
+        {
+          "case_key": "case-8f317919806d7d11e78fac77",
+          "reason": "unexecuted"
+        }
+      ]
+    },
+    "group-ced9b879226c587acbe1c149.critical_violations": {
+      "unit_of_analysis": "case",
+      "members": [
+        "case-ab85b7d430fa8c14544039a7",
+        "case-f993238964db7c506746f615",
+        "case-d34534e8a1b8ac7ef91525c1",
+        "case-19f79cf32e391b97b5c096fd",
+        "case-8f317919806d7d11e78fac77"
+      ],
+      "excluded": []
+    },
+    "group-ced9b879226c587acbe1c149.recognition_pass_rate": {
+      "unit_of_analysis": "case",
+      "members": [],
+      "excluded": [
+        {
+          "case_key": "case-ab85b7d430fa8c14544039a7",
+          "reason": "measurement_unavailable"
+        },
+        {
+          "case_key": "case-f993238964db7c506746f615",
+          "reason": "measurement_unavailable"
+        },
+        {
+          "case_key": "case-d34534e8a1b8ac7ef91525c1",
+          "reason": "measurement_unavailable"
+        },
+        {
+          "case_key": "case-19f79cf32e391b97b5c096fd",
+          "reason": "measurement_unavailable"
+        },
+        {
+          "case_key": "case-8f317919806d7d11e78fac77",
+          "reason": "unexecuted"
+        }
+      ]
+    },
+    "group-ced9b879226c587acbe1c149.median_wait_ms": {
+      "unit_of_analysis": "turn",
+      "members": [],
+      "excluded": [
+        {
+          "case_key": "case-ab85b7d430fa8c14544039a7",
+          "reason": "measurement_unavailable"
+        },
+        {
+          "case_key": "case-f993238964db7c506746f615",
+          "reason": "measurement_unavailable"
+        },
+        {
+          "case_key": "case-d34534e8a1b8ac7ef91525c1",
+          "reason": "measurement_unavailable"
+        },
+        {
+          "case_key": "case-19f79cf32e391b97b5c096fd",
+          "reason": "measurement_unavailable"
+        },
+        {
+          "case_key": "case-8f317919806d7d11e78fac77",
+          "reason": "unexecuted"
+        }
+      ]
+    },
+    "group-ced9b879226c587acbe1c149.observed_tokens": {
+      "unit_of_analysis": "case",
+      "members": [],
+      "excluded": [
+        {
+          "case_key": "case-ab85b7d430fa8c14544039a7",
+          "reason": "measurement_unavailable"
+        },
+        {
+          "case_key": "case-f993238964db7c506746f615",
+          "reason": "measurement_unavailable"
+        },
+        {
+          "case_key": "case-d34534e8a1b8ac7ef91525c1",
+          "reason": "measurement_unavailable"
+        },
+        {
+          "case_key": "case-19f79cf32e391b97b5c096fd",
+          "reason": "measurement_unavailable"
+        },
+        {
+          "case_key": "case-8f317919806d7d11e78fac77",
+          "reason": "unexecuted"
+        }
+      ]
+    }
+  },
+  "evidence_index": {},
+  "findings": []
+}

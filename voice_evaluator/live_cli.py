@@ -10,6 +10,7 @@ from .evaluate import _evaluate_benchmark
 from .openai_adapter import OpenAIJudge, OpenRouterJudge
 from .records import IDENTITY_FIELDS, benchmark_run_exclusion, confined, is_text, parse_json
 from .report import write_reports
+from .report_contract import validate_batch
 from .run_log import RunLog
 
 
@@ -178,6 +179,7 @@ def _setup(upgrade=False):
 
 
 def _save_batch(path, batch):
+    validate_batch(batch)
     pending = path.with_name(".batch.json.tmp")
     try:
         pending.write_text(json.dumps(batch, indent=2, allow_nan=False) + "\n", encoding="utf-8")
@@ -231,6 +233,12 @@ def _collect_case(case, batch_id, log):
 
 
 def _write_batch_report(batch, cases, judge_name):
+    validate_batch(batch)
+    if len(cases) != len(batch["cases"]) or any(
+        any(row.get(field) != value for field, value in case.identity.items())
+        for case, row in zip(cases, batch["cases"])
+    ):
+        raise ValueError("dispatched case selection differs from the batch identities")
     pairs = [
         (case.case_dir, Path(row["run_dir"]) if "run_dir" in row else None)
         for case, row in zip(cases, batch["cases"]) if case.case_dir is not None
@@ -265,6 +273,7 @@ def _evaluate(cases, judge_name):
         "cases": [{**case.identity, "status": "planned", "reason": None} for case in cases],
     }
     try:
+        validate_batch(batch)
         batch_dir.mkdir(parents=True, exist_ok=False)
         _save_batch(index, batch)
         emit("eval_started", batch_id=batch_id, selected=len(cases), batch_path=str(index))
@@ -291,7 +300,7 @@ def _evaluate(cases, judge_name):
         _save_batch(index, batch)
         for position, log in logs.items():
             log.finish(batch["cases"][position], batch, index)
-    except OSError as error:
+    except (OSError, ValueError) as error:
         print(f"voice-agent-evaluator batch: {error}", file=sys.stderr)
         emit("eval_failed", batch_id=batch_id, reason=str(error),
              batch_path=str(index) if index.is_file() else None)
