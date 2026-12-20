@@ -760,7 +760,7 @@ def _v2_checks(task):
             f'<div><h4>Observed</h4>{observed}</div></div>'
         )
         items.append(_details(
-            _summary(_text(check["description"]), "", _badge(PREDICATES[check["value"]])),
+            _summary(_text(check["description"]), _text(identifier), _badge(PREDICATES[check["value"]])),
             pair + f'<p class="report-text">{_text(check["reason"])}</p>' + _evidence(check["evidence"]),
             expanded=not items,
         ))
