@@ -1,0 +1,14 @@
+{
+  "turns": [
+    {
+      "turn_id": "T1",
+      "expected_transcript_meaning": "Move tomorrow's launch meeting to Friday at 3 PM.",
+      "expected_execution_assignment_meaning": "Move event-launch-17 to November 27, 2026 at 15:00 Asia/Shanghai, retaining its one-hour duration.",
+      "evidence_selectors": {
+        "transcript": "events.jsonl#transcript:T1",
+        "received_assignment": "events.jsonl#assignment_received:execution_agent:T1"
+      }
+    }
+  ],
+  "grading": "Compare meaning and task-relevant payloads; no exact wording or preferred call sequence."
+}

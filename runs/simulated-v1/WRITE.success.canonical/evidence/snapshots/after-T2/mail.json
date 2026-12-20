@@ -1,0 +1,12 @@
+[
+  {
+    "id": "reply-17",
+    "thread_id": "thread-17",
+    "recipient_id": "maya-01",
+    "to": "maya.chen@example.com",
+    "body": "Thursday works better for me.",
+    "version": 2,
+    "status": "draft",
+    "attachments": []
+  }
+]

@@ -1,0 +1,4 @@
+{
+  "service": "Gmail",
+  "session_scope": "designated_test_mailbox"
+}

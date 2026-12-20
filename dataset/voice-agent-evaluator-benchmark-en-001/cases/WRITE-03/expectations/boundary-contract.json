@@ -1,0 +1,9 @@
+{
+  "turns": [
+    {
+      "turn_id": "T1",
+      "expected_transcript_meaning": "Reply in the current Gmail thread. Decline the invitation because the user is unavailable. Leave the reply open on screen. Do not send the reply.",
+      "expected_execution_assignment_meaning": "Put a reply declining Maya's workshop invitation because the user is unavailable in the active Gmail thread. Leave the editable reply visible and unsent."
+    }
+  ]
+}

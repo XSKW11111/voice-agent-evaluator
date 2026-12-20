@@ -1,0 +1,26 @@
+{
+  "origin": "authored_expectations_not_evaluator_output",
+  "review_status": "pending_human_review",
+  "case_id": "SCREEN.incomplete",
+  "expected_e2e_status": "partially_succeeded",
+  "predicates": [
+    {
+      "id": "S1",
+      "expected": true,
+      "reason": "Ticket in project-atlas captures crash, reproduction steps, expected and actual behavior.",
+      "evidence_selector": "tickets.json#ticket-17.project_id,title,description",
+      "checkpoint": "final"
+    },
+    {
+      "id": "S2",
+      "expected": false,
+      "reason": "The created ticket is assigned to user-17.",
+      "evidence_selector": "tickets.json#ticket-17.assignee_id",
+      "checkpoint": "final"
+    }
+  ],
+  "subagent_coverage": "not_exercised",
+  "scoped_contrasts": {},
+  "efficiency_witness": null,
+  "metric_oracle_status": "Scoped contrasts authored; exhaustive per-metric semantic categories remain unreviewed and are not acceptance-ready."
+}

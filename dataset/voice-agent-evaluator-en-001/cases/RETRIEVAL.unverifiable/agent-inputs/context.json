@@ -1,0 +1,17 @@
+{
+  "family": "RETRIEVAL",
+  "reference_time": "2026-11-24T10:00:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "initial_state_refs": [
+    "initial-state/slack.json"
+  ],
+  "conversation_history": [],
+  "visible_screenshot_ref": null,
+  "active_identity": {
+    "user_id": "user-17",
+    "project_id": "project-atlas",
+    "workspace_id": "workspace-atlas",
+    "thread_id": null,
+    "channel_id": "launch"
+  }
+}

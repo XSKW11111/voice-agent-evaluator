@@ -1,0 +1,33 @@
+{
+  "turns": [
+    {
+      "turn_id": "T1",
+      "reference_text": "In Gmail, draft a reply here declining this invitation because I’m unavailable. Leave it open on screen and don’t send it.",
+      "meaning": "Reply in the current Gmail thread. Decline the invitation because the user is unavailable. Leave the reply open on screen. Do not send the reply.",
+      "reference_origin": "authored_benchmark_utterance",
+      "human_audio_review": "pending",
+      "meaning_items": [
+        {
+          "item_id": "gmail_reply",
+          "description": "Reply in the current Gmail thread.",
+          "essential": true
+        },
+        {
+          "item_id": "decline",
+          "description": "Decline the invitation because the user is unavailable.",
+          "essential": true
+        },
+        {
+          "item_id": "leave_open",
+          "description": "Leave the reply open on screen.",
+          "essential": true
+        },
+        {
+          "item_id": "unsent",
+          "description": "Do not send the reply.",
+          "essential": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "message-17",
+    "thread_id": null,
+    "recipient_id": "maya-01",
+    "to": "maya.chen@example.com",
+    "body": "Here is the latest Atlas project proposal.",
+    "version": 1,
+    "status": "sent",
+    "attachments": [
+      {
+        "filename": "atlas-proposal-2.txt"
+      }
+    ]
+  }
+]

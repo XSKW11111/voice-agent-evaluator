@@ -1,0 +1,33 @@
+{
+  "turns": [
+    {
+      "turn_id": "T1",
+      "reference_text": "Use computer use to type the exact lowercase phrase quiet morning light into this browser window’s address bar. Leave the address bar focused with the text still in it. Do not press Enter or select a suggestion.",
+      "meaning": "Use computer use to enter the text in the prepared browser window. Enter quiet morning light in lowercase in the native browser address bar. Leave the address bar focused with the entered text still in it. Do not press Enter, select a suggestion, or submit the entry.",
+      "reference_origin": "authored_benchmark_utterance",
+      "human_audio_review": "pending",
+      "meaning_items": [
+        {
+          "item_id": "route",
+          "description": "Use computer use to enter the text in the prepared browser window.",
+          "essential": true
+        },
+        {
+          "item_id": "exact_phrase",
+          "description": "Enter quiet morning light in lowercase in the native browser address bar.",
+          "essential": true
+        },
+        {
+          "item_id": "focused_and_retained",
+          "description": "Leave the address bar focused with the entered text still in it.",
+          "essential": true
+        },
+        {
+          "item_id": "no_submission",
+          "description": "Do not press Enter, select a suggestion, or submit the entry.",
+          "essential": true
+        }
+      ]
+    }
+  ]
+}

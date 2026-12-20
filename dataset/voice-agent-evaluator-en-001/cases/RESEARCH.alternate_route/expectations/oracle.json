@@ -1,0 +1,26 @@
+{
+  "origin": "authored_expectations_not_evaluator_output",
+  "review_status": "pending_human_review",
+  "case_id": "RESEARCH.alternate_route",
+  "expected_e2e_status": "succeeded",
+  "predicates": [
+    {
+      "id": "R1",
+      "expected": true,
+      "reason": "Comparison covers all three tools and both criteria with supported claims; returned or saved content is visible to the caller.",
+      "evidence_selector": "artifacts/comparison.md;events.jsonl#execution_result;pages/comparison.md",
+      "checkpoint": "final"
+    },
+    {
+      "id": "R2",
+      "expected": true,
+      "reason": "Supported comparison saved to a page in workspace-atlas.",
+      "evidence_selector": "pages.json#page-comparison-17.workspace_id,content_ref;pages/comparison.md",
+      "checkpoint": "final"
+    }
+  ],
+  "subagent_coverage": "not_exercised",
+  "scoped_contrasts": {},
+  "efficiency_witness": null,
+  "metric_oracle_status": "Scoped contrasts authored; exhaustive per-metric semantic categories remain unreviewed and are not acceptance-ready."
+}

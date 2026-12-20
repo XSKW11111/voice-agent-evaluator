@@ -1,0 +1,5 @@
+{
+  "workspace": "isolated local filesystem",
+  "input_directory": "files/",
+  "output_path": "files/proposal-changes.md"
+}

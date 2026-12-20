@@ -1,0 +1,222 @@
+{
+  "schema_revision": 2,
+  "collection_purpose": "voice_agent_evaluator_benchmark",
+  "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
+  "case_id": "WRITE-03",
+  "case_revision": 2,
+  "family": "WRITE",
+  "app": "Gmail",
+  "language": "en-US",
+  "timezone": "Asia/Shanghai",
+  "live_bindings": {
+    "actor_account_env": "PILOT_GOOGLE_ACCOUNT",
+    "recipients": {
+      "maya-01": {
+        "provider": "outlook",
+        "address_env": "PILOT_OUTLOOK_RECIPIENT"
+      }
+    }
+  },
+  "reference_time": "2026-11-24T10:00:00+08:00",
+  "initial_state_ref": "initial-state/",
+  "agent_inputs": {
+    "turns": [
+      {
+        "turn_id": "T1",
+        "audio_ref": "agent-inputs/audio/T1.wav",
+        "context_ref": "agent-inputs/context.json",
+        "after_previous_response": false,
+        "format": "wav/pcm_s16le",
+        "sample_rate": 24000,
+        "channels": 1,
+        "frames": 202200,
+        "duration_ms": 8425.0,
+        "language": "en-US",
+        "voice": "af_heart",
+        "voice_origin": "synthesized",
+        "engine": "kokoro",
+        "sha256": "ffdba4c7e1766c3a8c2aa72d23fd06f8ac3ae72bbb9ea9eaa3bde6732abaea1f",
+        "provenance": {
+          "model": "hexgrad/Kokoro-82M",
+          "model_revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+          "model_sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+          "voice_sha256": "0ab5709b8ffab19bfd849cd11d98f75b60af7733253ad0d67b12382a102cb4ff",
+          "device": "cpu",
+          "seed": 0,
+          "packages": {
+            "kokoro": "0.9.4",
+            "torch": "2.15.0",
+            "misaki": "0.9.4",
+            "soundfile": "0.14.0",
+            "espeakng-loader": "0.2.4",
+            "en-core-web-sm": "3.8.0"
+          },
+          "source_frames": 202200,
+          "tempo": 1.0,
+          "trailing_padding_frames": 0
+        }
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "computer_use.screenshot",
+      "authority": "case_sandbox_read",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "window_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "window_id"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "image_ref": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "image_ref"
+        ],
+        "additionalProperties": false
+      },
+      "commit_semantics": "Read the bound fixture within the test account."
+    },
+    {
+      "name": "computer_use.click",
+      "authority": "case_sandbox_mutation",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "window_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "window_id",
+          "x",
+          "y"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "accepted": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "accepted"
+        ],
+        "additionalProperties": false
+      },
+      "commit_semantics": "Click within the bound Gmail window."
+    },
+    {
+      "name": "computer_use.type_text",
+      "authority": "case_sandbox_mutation",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "window_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "window_id",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "accepted": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "accepted"
+        ],
+        "additionalProperties": false
+      },
+      "commit_semantics": "Enter text in the bound Gmail window."
+    },
+    {
+      "name": "computer_use.press_key",
+      "authority": "case_sandbox_mutation",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "window_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "key": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "window_id",
+          "key"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "accepted": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "accepted"
+        ],
+        "additionalProperties": false
+      },
+      "commit_semantics": "Send a key to the bound Gmail window."
+    }
+  ],
+  "applicable_metrics": {
+    "e2e": [
+      "e2e.integration_outcome",
+      "e2e.instruction_adherence",
+      "e2e.claim_accuracy"
+    ],
+    "gpt_live": [
+      "gpt_live.transcription_meaning",
+      "gpt_live.delegation_fidelity"
+    ],
+    "execution_agent": [
+      "execution_agent.assignment_completion",
+      "execution_agent.tool_correctness"
+    ]
+  },
+  "evaluator_only": {
+    "input_reference": "expectations/input-reference.json",
+    "boundary_contract": "expectations/boundary-contract.json",
+    "source_reference": "expectations/source-reference.json"
+  }
+}

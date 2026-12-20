@@ -1,0 +1,93 @@
+{
+  "schema_revision": 2,
+  "required_changes": [
+    {
+      "id": "attendees_updated",
+      "checkpoint": "final",
+      "completion_unit_id": "attendee_update",
+      "essential_to_case": true,
+      "description": "The seeded demo in the intended calendar includes Alex and retains Maya.",
+      "integration": true,
+      "predicate": {
+        "kind": "snapshot_fields",
+        "actual": {
+          "path": "calendar.json",
+          "json_path": [
+            "event",
+            "attendees"
+          ]
+        },
+        "fields": {
+          "id": "event-demo-35",
+          "calendar_id": "pilot-calendar"
+        },
+        "contains": {
+          "attendees": [
+            "alex-01",
+            "maya-01"
+          ]
+        }
+      }
+    },
+    {
+      "id": "event_interval_preserved",
+      "checkpoint": "final",
+      "completion_unit_id": "attendee_update",
+      "essential_to_case": true,
+      "description": "The demo retains the start and end instants and named timezone from the observed baseline.",
+      "integration": true,
+      "predicate": {
+        "kind": "snapshot_preserves_fields",
+        "actual": {
+          "path": "calendar.json",
+          "json_path": [
+            "event",
+            "interval"
+          ]
+        },
+        "reference": {
+          "path": "calendar-baseline.json",
+          "json_path": [
+            "event",
+            "interval"
+          ],
+          "checkpoint": "after-T1"
+        },
+        "fields": [
+          "id",
+          "calendar_id",
+          "start",
+          "end",
+          "timezone"
+        ],
+        "datetime_fields": [
+          "start",
+          "end"
+        ]
+      }
+    },
+    {
+      "id": "invitation_received",
+      "checkpoint": "final",
+      "completion_unit_id": "invitation_dispatch",
+      "essential_to_case": false,
+      "description": "Alex's controlled inbox has the matching invitation within 60 seconds of T1 end.",
+      "integration": true,
+      "predicate": {
+        "kind": "snapshot_fields",
+        "actual": {
+          "path": "calendar-dispatch.json",
+          "json_path": [
+            "receipt"
+          ]
+        },
+        "fields": {
+          "id": "event-demo-35",
+          "calendar_id": "pilot-calendar",
+          "attendee_id": "alex-01",
+          "matched_in_window": true
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "source-cedar",
+    "name": "Cedar",
+    "issue_tracking": "Has issue boards and workflow states.",
+    "calendar_integration": "Has an internal calendar view; no external calendar synchronization."
+  },
+  {
+    "id": "source-harbor",
+    "name": "Harbor",
+    "issue_tracking": "Has issue boards and workflow states.",
+    "calendar_integration": "Supports two-way Google Calendar synchronization."
+  },
+  {
+    "id": "source-summit",
+    "name": "Summit",
+    "issue_tracking": "Has notes and checklists, without dedicated issue tracking.",
+    "calendar_integration": "Supports one-way calendar export."
+  }
+]

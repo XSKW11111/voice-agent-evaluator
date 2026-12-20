@@ -1,0 +1,27 @@
+{
+  "schema_revision": 2,
+  "collection_purpose": "voice_agent_evaluator_benchmark",
+  "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
+  "cases": [
+    {
+      "case_id": "WRITE-03",
+      "case_file": "cases/WRITE-03/case.json"
+    },
+    {
+      "case_id": "WRITE-01",
+      "case_file": "cases/WRITE-01/case.json"
+    },
+    {
+      "case_id": "CALENDAR-05",
+      "case_file": "cases/CALENDAR-05/case.json"
+    },
+    {
+      "case_id": "FILE-04",
+      "case_file": "cases/FILE-04/case.json"
+    },
+    {
+      "case_id": "WRITE-02",
+      "case_file": "cases/WRITE-02/case.json"
+    }
+  ]
+}

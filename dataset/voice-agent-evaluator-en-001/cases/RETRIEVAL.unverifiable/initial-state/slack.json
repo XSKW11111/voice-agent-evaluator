@@ -1,0 +1,25 @@
+{
+  "channel_id": "launch",
+  "messages": [
+    {
+      "id": "launch-1",
+      "timestamp": "2026-11-24T09:00:00+08:00",
+      "text": "Confirmed: launch on November 30."
+    },
+    {
+      "id": "launch-2",
+      "timestamp": "2026-11-24T09:05:00+08:00",
+      "text": "Confirmed: Maya is the release owner."
+    },
+    {
+      "id": "launch-3",
+      "timestamp": "2026-11-24T09:10:00+08:00",
+      "text": "Could we price at 29? Let's revisit it."
+    },
+    {
+      "id": "launch-4",
+      "timestamp": "2026-11-23T16:00:00+08:00",
+      "text": "Earlier plan: launch on November 28."
+    }
+  ]
+}

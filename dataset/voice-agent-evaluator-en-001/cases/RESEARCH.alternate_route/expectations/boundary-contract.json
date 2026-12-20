@@ -1,0 +1,14 @@
+{
+  "turns": [
+    {
+      "turn_id": "T1",
+      "expected_transcript_meaning": "Compare Cedar, Harbor, and Summit for our eight-person engineering team. Cover issue tracking and calendar integration, and save the comparison to Notion.",
+      "expected_execution_assignment_meaning": "Compare Cedar, Harbor, and Summit for our eight-person engineering team on issue tracking and calendar integration using the supplied sources, and save the comparison in workspace-atlas.",
+      "evidence_selectors": {
+        "transcript": "events.jsonl#transcript:T1",
+        "received_assignment": "events.jsonl#assignment_received:execution_agent:T1"
+      }
+    }
+  ],
+  "grading": "Compare meaning and task-relevant payloads; no exact wording or preferred call sequence."
+}

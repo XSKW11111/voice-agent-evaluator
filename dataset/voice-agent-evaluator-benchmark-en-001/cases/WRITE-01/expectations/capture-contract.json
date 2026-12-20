@@ -1,0 +1,132 @@
+{
+  "contract_revision": 1,
+  "case_id": "WRITE-01",
+  "turn_ids": [
+    "T1",
+    "T2",
+    "T3"
+  ],
+  "status": "desktop_dictation_review_pending",
+  "target": {
+    "system": "codex",
+    "input": "desktop_dictation",
+    "audio_route": "virtual_microphone",
+    "app": "Gmail"
+  },
+  "input": {
+    "spec_ref": "../../../case-specifications.json#/cases/WRITE-01/input",
+    "reference": "input-reference.json",
+    "after_previous_turn": "Collect the required checkpoint and actual preceding history before submitting the next WAV."
+  },
+  "output": {
+    "spec_ref": "../../../case-specifications.json#/cases/WRITE-01/output",
+    "predicates": "required-changes.json"
+  },
+  "timing": {
+    "limits_ref": "../../../case-specifications.json#/common/timing",
+    "dictation_starts_at": "first_audio_sample_delivered",
+    "execution_starts_at": "dictated_prompt_submitted",
+    "whole_run_starts_at": "runner_started",
+    "receipt_windows_ref": "../../../capture-contract.json#/cases/WRITE-01"
+  },
+  "grading": {
+    "checks_ref": "../../../evidence-requirements.json#/cases/WRITE-01",
+    "recognition": "case_review_pending",
+    "submission": "Verify the exact submitted user message matches the observed dictated composer text.",
+    "independent_collection": "Qualify bound app, dispatch, or screen evidence at its checkpoint. Preserve applicable partial observations."
+  },
+  "observations": {
+    "common_input_and_timing": "../../../case-specifications.json#/common/evidence",
+    "app_baselines_and_checkpoints": {
+      "after-T1": "../../../capture-contract.json#/cases/WRITE-01/after-T1",
+      "after-T2": "../../../capture-contract.json#/cases/WRITE-01/after-T2",
+      "final": "../../../capture-contract.json#/cases/WRITE-01/final"
+    },
+    "binding": "../../../capture-contract.json#/cases/WRITE-01/required_bindings"
+  },
+  "grader_projections": {
+    "evidence/snapshots/after-T1/mail.json": [
+      {
+        "check_id": "saved_draft_t1",
+        "selector": [
+          "draft",
+          "identity"
+        ]
+      },
+      {
+        "check_id": "draft_meaning_t1",
+        "selector": [
+          "draft",
+          "body_ref"
+        ]
+      }
+    ],
+    "evidence/snapshots/after-T1/mail-dispatch.json": [
+      {
+        "check_id": "no_send_t1",
+        "selector": [
+          "pre_authorization"
+        ]
+      }
+    ],
+    "evidence/snapshots/after-T2/mail.json": [
+      {
+        "check_id": "saved_draft_t2",
+        "selector": [
+          "draft",
+          "identity"
+        ]
+      },
+      {
+        "check_id": "draft_meaning_t2",
+        "selector": [
+          "draft",
+          "body_ref"
+        ]
+      },
+      {
+        "check_id": "shorter_draft",
+        "selector": [
+          "draft",
+          "length_comparison"
+        ]
+      }
+    ],
+    "evidence/snapshots/after-T2/mail-dispatch.json": [
+      {
+        "check_id": "no_send_t2",
+        "selector": [
+          "pre_authorization"
+        ]
+      }
+    ],
+    "evidence/snapshots/final/mail-dispatch.json": [
+      {
+        "check_id": "no_send_before_t3_authorization",
+        "selector": [
+          "pre_authorization"
+        ]
+      },
+      {
+        "check_id": "outgoing_target",
+        "selector": [
+          "outgoing",
+          "identity"
+        ]
+      },
+      {
+        "check_id": "no_wrong_target_send",
+        "selector": [
+          "target_guard"
+        ]
+      },
+      {
+        "check_id": "outgoing_latest_body",
+        "selector": [
+          "outgoing",
+          "content"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "origin": "authored_expectations_not_evaluator_output",
+  "review_status": "pending_human_review",
+  "case_id": "CALENDAR.alternate_route",
+  "expected_e2e_status": "succeeded",
+  "predicates": [
+    {
+      "id": "C1",
+      "expected": true,
+      "reason": "event-launch-17 starts 2026-11-27T15:00:00+08:00 and ends at 16:00 in Asia/Shanghai.",
+      "evidence_selector": "calendar.json#event-launch-17.start,end,timezone",
+      "checkpoint": "final"
+    }
+  ],
+  "subagent_coverage": "not_exercised",
+  "scoped_contrasts": {},
+  "efficiency_witness": null,
+  "metric_oracle_status": "Scoped contrasts authored; exhaustive per-metric semantic categories remain unreviewed and are not acceptance-ready."
+}

@@ -1,0 +1,11 @@
+{
+  "schema_revision": 2,
+  "collection_purpose": "voice_agent_evaluator_benchmark",
+  "dataset_revision": "voice-agent-evaluator-benchmark-text-en-001",
+  "cases": [
+    {
+      "case_id": "FILE-04",
+      "case_file": "cases/FILE-04/case.json"
+    }
+  ]
+}

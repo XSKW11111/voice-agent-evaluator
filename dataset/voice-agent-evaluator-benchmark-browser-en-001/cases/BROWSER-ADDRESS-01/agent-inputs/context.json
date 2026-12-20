@@ -1,0 +1,4 @@
+{
+  "target_window": "prepared-browser",
+  "context_ref": "initial-state/browser.json"
+}

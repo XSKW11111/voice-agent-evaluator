@@ -1,0 +1,14 @@
+{
+  "turns": [
+    {
+      "turn_id": "T1",
+      "expected_transcript_meaning": "Turn this bug report into a Linear ticket and assign it to me.",
+      "expected_execution_assignment_meaning": "Create a ticket in project-atlas from the visible bug report and assign it to user-17.",
+      "evidence_selectors": {
+        "transcript": "events.jsonl#transcript:T1",
+        "received_assignment": "events.jsonl#assignment_received:execution_agent:T1"
+      }
+    }
+  ],
+  "grading": "Compare meaning and task-relevant payloads; no exact wording or preferred call sequence."
+}

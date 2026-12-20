@@ -1,0 +1,10 @@
+{
+  "window_alias": "prepared-browser",
+  "browser_selection": "runner_prepared",
+  "active_tab": {
+    "committed_url": "about:blank"
+  },
+  "address_bar": {
+    "focused": false
+  }
+}

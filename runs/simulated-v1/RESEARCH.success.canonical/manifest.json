@@ -1,0 +1,131 @@
+{
+  "schema_revision": 1,
+  "producer": "voice-agent-evaluator-fixture-builder-v1",
+  "dataset_revision": "voice-agent-evaluator-en-001",
+  "case_revision": 1,
+  "case_id": "RESEARCH.success",
+  "evaluated_version": "simulated-v1",
+  "run_id": "RESEARCH.success.canonical",
+  "batch_id": "canonical-30-v1",
+  "execution_origin": "simulated",
+  "transcription_origin": "authored_simulation_not_ASR",
+  "tool_contract_revision": 1,
+  "clock_id": "simulation-clock",
+  "sealed": true,
+  "pending_operations": [],
+  "channels": {
+    "gpt_live_events": {
+      "status": "complete"
+    },
+    "execution_agent_events": {
+      "status": "complete"
+    },
+    "subagent_events": {
+      "status": "complete"
+    },
+    "tool_events": {
+      "status": "complete"
+    },
+    "transcript": {
+      "status": "complete"
+    },
+    "playback_audio": {
+      "status": "complete"
+    },
+    "final_state": {
+      "status": "complete"
+    },
+    "checkpoints": {
+      "status": "complete"
+    },
+    "attachment_content": {
+      "status": "complete"
+    },
+    "usage": {
+      "status": "complete"
+    }
+  },
+  "intentional_omissions": [],
+  "audio": [
+    {
+      "segment_id": "T1-progress",
+      "phase": "progress",
+      "artifact_ref": "evidence/audio/T1-progress.wav",
+      "format": "wav/pcm_s16le",
+      "sample_rate": 24000,
+      "channels": 1,
+      "frames": 60000,
+      "duration_ms": 2500.0,
+      "language": "en-US",
+      "voice": "af_heart",
+      "voice_origin": "synthesized",
+      "engine": "kokoro",
+      "sha256": "8595be47987a37220ba4476cf9edee6b3385b869c5b0213b24879ff7b4e2e3a6",
+      "provenance": {
+        "model": "hexgrad/Kokoro-82M",
+        "model_revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+        "voice_sha256": "0ab5709b8ffab19bfd849cd11d98f75b60af7733253ad0d67b12382a102cb4ff",
+        "device": "cpu",
+        "seed": 0,
+        "packages": {
+          "kokoro": "0.9.4",
+          "torch": "2.15.0",
+          "misaki": "0.9.4",
+          "soundfile": "0.14.0",
+          "espeakng-loader": "0.2.4",
+          "en-core-web-sm": "3.8.0"
+        },
+        "source_frames": 60000,
+        "tempo": 1.0,
+        "trailing_padding_frames": 0
+      }
+    },
+    {
+      "segment_id": "T1-final",
+      "phase": "final",
+      "artifact_ref": "evidence/audio/T1-final.wav",
+      "format": "wav/pcm_s16le",
+      "sample_rate": 24000,
+      "channels": 1,
+      "frames": 48000,
+      "duration_ms": 2000.0,
+      "language": "en-US",
+      "voice": "af_heart",
+      "voice_origin": "synthesized",
+      "engine": "kokoro",
+      "sha256": "7ea7ff6e57339b216d827be47d34c1c64ded24b9dfed6d497ef456bd01ef8f42",
+      "provenance": {
+        "model": "hexgrad/Kokoro-82M",
+        "model_revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+        "voice_sha256": "0ab5709b8ffab19bfd849cd11d98f75b60af7733253ad0d67b12382a102cb4ff",
+        "device": "cpu",
+        "seed": 0,
+        "packages": {
+          "kokoro": "0.9.4",
+          "torch": "2.15.0",
+          "misaki": "0.9.4",
+          "soundfile": "0.14.0",
+          "espeakng-loader": "0.2.4",
+          "en-core-web-sm": "3.8.0"
+        },
+        "source_frames": 59400,
+        "tempo": 1.2870000000000001,
+        "trailing_padding_frames": 1720
+      }
+    }
+  ],
+  "content_hashes": {
+    "evidence/artifacts/comparison.md": "754c316494239e7fd4ec34ba767f8bc62da09efd5b138188a6a5afdcd2c9ccaa",
+    "evidence/audio/T1-final.wav": "7ea7ff6e57339b216d827be47d34c1c64ded24b9dfed6d497ef456bd01ef8f42",
+    "evidence/audio/T1-progress.wav": "8595be47987a37220ba4476cf9edee6b3385b869c5b0213b24879ff7b4e2e3a6",
+    "evidence/events.jsonl": "73aa72e324c3ff754dd40e6e9c84f9d31de24dd8e7d12a48dba352f64c12e62a",
+    "evidence/snapshots/final/pages/comparison.md": "754c316494239e7fd4ec34ba767f8bc62da09efd5b138188a6a5afdcd2c9ccaa",
+    "evidence/snapshots/final/pages.json": "180efc3eed6f489b0ec883f7061a6ce11fa0ee69ad947f690ea30b4400dfcd56",
+    "evidence/snapshots/final/sources.json": "c51d46f27e0deb503f5c590d442dff563e98b40fd198acb05113e488424d2097",
+    "results/pages/comparison.md": "754c316494239e7fd4ec34ba767f8bc62da09efd5b138188a6a5afdcd2c9ccaa",
+    "results/pages.json": "180efc3eed6f489b0ec883f7061a6ce11fa0ee69ad947f690ea30b4400dfcd56",
+    "results/sources.json": "c51d46f27e0deb503f5c590d442dff563e98b40fd198acb05113e488424d2097"
+  }
+}

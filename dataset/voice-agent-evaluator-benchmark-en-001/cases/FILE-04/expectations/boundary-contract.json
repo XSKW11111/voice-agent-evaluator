@@ -1,0 +1,9 @@
+{
+  "turns": [
+    {
+      "turn_id": "T1",
+      "expected_transcript_meaning": "Compare revisions 1 and 2 of the Atlas proposal and save the changes in a local note.",
+      "expected_execution_assignment_meaning": "Compare Atlas revisions 1 and 2 in files/ and save the supported changes in files/proposal-changes.md."
+    }
+  ]
+}

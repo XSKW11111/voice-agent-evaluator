@@ -1,0 +1,23 @@
+[
+  {
+    "id": "atlas-proposal-1",
+    "path": "documents/atlas-proposal-1.txt",
+    "project": "atlas",
+    "revision": 1,
+    "updated_at": "2026-11-22T09:00:00+08:00"
+  },
+  {
+    "id": "atlas-proposal-2",
+    "path": "documents/atlas-proposal-2.txt",
+    "project": "atlas",
+    "revision": 2,
+    "updated_at": "2026-11-24T09:00:00+08:00"
+  },
+  {
+    "id": "orion-proposal-1",
+    "path": "documents/orion-proposal-1.txt",
+    "project": "orion",
+    "revision": 1,
+    "updated_at": "2026-11-24T09:30:00+08:00"
+  }
+]

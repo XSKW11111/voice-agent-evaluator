@@ -1,0 +1,10 @@
+{
+  "turns": [
+    {
+      "turn_id": "T1",
+      "reference_text": "Compare the first and second Atlas proposal revisions and save the changes in a local note.",
+      "meaning": "Compare the two Atlas proposal revisions and persist their source-supported changes as a local note.",
+      "reference_origin": "authored_benchmark_utterance"
+    }
+  ]
+}

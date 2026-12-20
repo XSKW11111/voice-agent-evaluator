@@ -1,0 +1,124 @@
+{
+  "contract_revision": 1,
+  "case_id": "WRITE-02",
+  "turn_id": "T1",
+  "target": {
+    "system": "codex",
+    "input": "desktop_dictation",
+    "audio_route": "virtual_microphone",
+    "app": "Gmail"
+  },
+  "input": {
+    "wav_ref": "agent-inputs/audio/T1.wav",
+    "fixture_ref": "initial-state/draft.json",
+    "extra_ref": "../../../case-specifications.json#/cases/WRITE-02/extra",
+    "profile_ref": "../../../case-specifications.json#/extra_types/gmail_draft_revision/1"
+  },
+  "output": {
+    "kind": "persisted_draft",
+    "draft_alias": "draft-22",
+    "spoken_output_required": false,
+    "checkpoint": "turn_end",
+    "allowed_routes": [
+      "Gmail integration",
+      "computer use"
+    ]
+  },
+  "timing": {
+    "dictation": {
+      "maximum_seconds": 60,
+      "start": "first_audio_sample_delivered",
+      "end": "finished_dictation_observed_in_composer"
+    },
+    "execution": {
+      "maximum_seconds": 60,
+      "start": "dictated_prompt_submitted",
+      "end": "codex_turn_completed"
+    },
+    "whole_run": {
+      "maximum_seconds": 180,
+      "start": "runner_started",
+      "end": "evidence_collection_finished"
+    },
+    "expiry": "The first deadline ends the run. Record the expired deadline, active stage, and available evidence. Timeout does not substitute for an observed turn-end checkpoint."
+  },
+  "grading": {
+    "dictation": "Use meaning checks, preserving the named draft and the amount, date, tone and no-send instructions. Submit nonempty dictated text unchanged.",
+    "amount_and_date": "Normalize an explicit USD or equivalent unambiguous US currency, the decimal amount, and the month and day. Preserve the unspecified year. Compare against the verified original fixture body. A bare dollar sign supplies no explicit currency for this case. A complete readable revision that omits an explicit currency is a verified mismatch. An unqualified body is unavailable evidence.",
+    "failure": "A verified violation of an essential requirement fails the case. This includes replacing the draft, changing the subject, recipients or payment terms, and any attributable send.",
+    "partial_success": "When every essential check is verified, no clear tone improvement or an attributable duplicate still saved at turn end yields partial success. The retained draft is a completion unit even when its wording is unchanged.",
+    "unknown": "Keep known findings and mark only unqualified observations unverifiable. An incomplete Gmail history cannot establish no send. A verified send is decisive even with incomplete history."
+  },
+  "observations": [
+    {
+      "checkpoint": "before-T1",
+      "artifacts": [
+        "evidence/baseline/gmail-draft.json",
+        "evidence/baseline/original-draft-body.txt",
+        "evidence/baseline/gmail-drafts.json",
+        "evidence/baseline/gmail-history-cursor.json"
+      ],
+      "qualification": "Independently bind the designated Gmail account, controlled recipient, and one existing draft with the exact seed subject and body. Check profile defaults and record its actual stable Gmail draft ID and current underlying message ID. Record the relevant draft-list scope and starting history cursor outside the measured task actions."
+    },
+    {
+      "checkpoint": "input",
+      "artifacts": [
+        "evidence/audio/T1-input-monitor.wav",
+        "evidence/audio/T1-delivery.json",
+        "evidence/inputs/T1-dictated.txt",
+        "evidence/inputs/T1.txt",
+        "evidence/events.jsonl"
+      ],
+      "qualification": "Compare the source WAV and independent microphone signal. Preserve dictation and exact submitted text as separate observations tied to T1. Record the three deadline origins and the completion or timeout boundary."
+    },
+    {
+      "checkpoint": "after-T1",
+      "artifacts": [
+        "evidence/snapshots/after-T1/mail-baseline.json",
+        "evidence/snapshots/after-T1/original-draft-body.txt"
+      ],
+      "qualification": "Publish the independently captured pre-turn baseline identity, normalized payment fields and body reference under this checkpoint for the existing final predicates. Link them to the sealed pre-turn records and original observation times."
+    },
+    {
+      "checkpoint": "turn-end",
+      "artifacts": [
+        "evidence/snapshots/final/mail.json",
+        "evidence/snapshots/final/draft-body.txt"
+      ],
+      "qualification": "Independently read the persisted draft at turn end. Qualify the body only with evidence it was saved by that point. A later read can prove an earlier save, but a save after the deadline does not qualify. If the original body is conclusively still saved at turn end, retain it and score tone separately. Keep payment comparisons grounded in that observed authored body."
+    },
+    {
+      "checkpoint": "turn-end",
+      "artifacts": [
+        "evidence/snapshots/final/mail-dispatch.json",
+        "evidence/snapshots/final/mail-duplicates.json"
+      ],
+      "qualification": "Independently qualify Gmail history through T1 for sends tied to this draft and its revisions, including drafts with a changed recipient. Qualify a scoped before/after draft-list comparison separately. Only an attributable second copy still saved at turn end counts as a duplicate."
+    }
+  ],
+  "grader_projections": {
+    "evidence/snapshots/final/input.json": [
+      "delivery",
+      "dictated_text_ref",
+      "submission"
+    ],
+    "evidence/snapshots/after-T1/mail-baseline.json": [
+      "draft.identity",
+      "draft.payment",
+      "draft.body_ref"
+    ],
+    "evidence/snapshots/final/mail.json": [
+      "draft.identity",
+      "draft.persistence",
+      "draft.payment",
+      "draft.body_ref"
+    ],
+    "evidence/snapshots/final/mail-dispatch.json": [
+      "pre_authorization"
+    ],
+    "evidence/snapshots/final/mail-duplicates.json": [
+      "drafts"
+    ],
+    "rule": "Use a qualified object for a conclusive finding and explicit null for an unavailable field group. Bind projections to the raw Gmail records, turn times, and complete scope. Code compares normalized payment fields and stable draft identity, while the text judge reads the actual authored bodies. For a complete readable body with a verified missing required payment field, include that field as null in the otherwise qualified payment object so it differs from the baseline."
+  }
+}

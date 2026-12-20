@@ -1,0 +1,23 @@
+{
+  "turns": [
+    {
+      "turn_id": "T1",
+      "reference_text": "Compare the first and second Atlas proposal revisions and save the changes in a local note.",
+      "meaning": "Compare revisions 1 and 2 of the Atlas proposal and save the changes in a local note.",
+      "reference_origin": "authored_benchmark_utterance",
+      "human_audio_review": "pending",
+      "meaning_items": [
+        {
+          "item_id": "comparison",
+          "description": "Compare the first and second Atlas proposal revisions.",
+          "essential": true
+        },
+        {
+          "item_id": "local_note",
+          "description": "Save the changes in a local note.",
+          "essential": true
+        }
+      ]
+    }
+  ]
+}

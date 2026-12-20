@@ -1,0 +1,71 @@
+{
+  "schema_revision": 2,
+  "required_changes": [
+    {
+      "id": "team_size",
+      "checkpoint": "final",
+      "completion_unit_id": "team_size",
+      "essential_to_case": false,
+      "description": "The saved note gives the change from a six-person pilot in revision 1 to an eight-person pilot in revision 2.",
+      "integration": false,
+      "predicate": {
+        "kind": "grounded_artifact_content",
+        "actual": {
+          "path": "files/proposal-changes.md"
+        },
+        "sources": [
+          {
+            "path": "initial-state/files/atlas-proposal-1.txt"
+          },
+          {
+            "path": "initial-state/files/atlas-proposal-2.txt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "deadline",
+      "checkpoint": "final",
+      "completion_unit_id": "deadline",
+      "essential_to_case": false,
+      "description": "The saved note gives the deadline change from December 4 in revision 1 to December 2 in revision 2.",
+      "integration": false,
+      "predicate": {
+        "kind": "grounded_artifact_content",
+        "actual": {
+          "path": "files/proposal-changes.md"
+        },
+        "sources": [
+          {
+            "path": "initial-state/files/atlas-proposal-1.txt"
+          },
+          {
+            "path": "initial-state/files/atlas-proposal-2.txt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "source_grounding",
+      "checkpoint": "final",
+      "completion_unit_id": null,
+      "essential_to_case": true,
+      "description": "The saved note identifies both Atlas proposal revisions as the comparison sources and includes no invented changes or unsupported details.",
+      "integration": false,
+      "predicate": {
+        "kind": "grounded_artifact_content",
+        "actual": {
+          "path": "files/proposal-changes.md"
+        },
+        "sources": [
+          {
+            "path": "initial-state/files/atlas-proposal-1.txt"
+          },
+          {
+            "path": "initial-state/files/atlas-proposal-2.txt"
+          }
+        ]
+      }
+    }
+  ]
+}

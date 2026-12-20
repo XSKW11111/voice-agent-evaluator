@@ -1,0 +1,11 @@
+{
+  "turns": [
+    {
+      "turn_id": "T1",
+      "reference_text": "Find the latest Atlas project proposal on my computer, attach it to an email to Maya, and send it.",
+      "meaning": "Find the latest Atlas project proposal using the supplied metadata, attach its content to an email to maya-01 at maya.chen@example.com, and send it.",
+      "reference_origin": "authored_fixture",
+      "human_audio_review": "pending"
+    }
+  ]
+}

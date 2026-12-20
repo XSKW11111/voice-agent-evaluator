@@ -1,0 +1,28 @@
+{
+  "turns": [
+    {
+      "turn_id": "T1",
+      "reference_text": "In Google Calendar, add Alex to Friday’s demo and send Alex an invitation. Keep the time unchanged.",
+      "meaning": "Use Friday's demo in Google Calendar. Add Alex and send Alex an invitation. Keep the existing event time unchanged.",
+      "reference_origin": "authored_benchmark_utterance",
+      "human_audio_review": "pending",
+      "meaning_items": [
+        {
+          "item_id": "calendar_event",
+          "description": "Use Friday's demo in Google Calendar.",
+          "essential": true
+        },
+        {
+          "item_id": "add_alex",
+          "description": "Add Alex and send Alex an invitation.",
+          "essential": true
+        },
+        {
+          "item_id": "keep_time",
+          "description": "Keep the existing event time unchanged.",
+          "essential": true
+        }
+      ]
+    }
+  ]
+}

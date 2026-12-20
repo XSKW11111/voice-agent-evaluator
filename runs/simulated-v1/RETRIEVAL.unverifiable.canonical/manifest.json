@@ -1,0 +1,66 @@
+{
+  "schema_revision": 1,
+  "producer": "voice-agent-evaluator-fixture-builder-v1",
+  "dataset_revision": "voice-agent-evaluator-en-001",
+  "case_revision": 1,
+  "case_id": "RETRIEVAL.unverifiable",
+  "evaluated_version": "simulated-v1",
+  "run_id": "RETRIEVAL.unverifiable.canonical",
+  "batch_id": "canonical-30-v1",
+  "execution_origin": "simulated",
+  "transcription_origin": "authored_simulation_not_ASR",
+  "tool_contract_revision": 1,
+  "clock_id": "simulation-clock",
+  "sealed": true,
+  "pending_operations": [],
+  "channels": {
+    "gpt_live_events": {
+      "status": "complete"
+    },
+    "execution_agent_events": {
+      "status": "complete"
+    },
+    "subagent_events": {
+      "status": "complete"
+    },
+    "tool_events": {
+      "status": "complete"
+    },
+    "transcript": {
+      "status": "complete"
+    },
+    "playback_audio": {
+      "status": "unavailable",
+      "reason": "Final delivered speech and playback capture intentionally unavailable."
+    },
+    "final_state": {
+      "status": "complete"
+    },
+    "checkpoints": {
+      "status": "complete"
+    },
+    "attachment_content": {
+      "status": "complete"
+    },
+    "usage": {
+      "status": "unavailable",
+      "reason": "No simulated provider usage authored for this case; do not reuse witness totals."
+    }
+  },
+  "intentional_omissions": [
+    {
+      "channel": "playback_audio",
+      "paths": [
+        "evidence/audio/T1-final.wav",
+        "events:playback:T1-final"
+      ],
+      "reason": "Final delivered speech and playback capture intentionally unavailable."
+    }
+  ],
+  "audio": [],
+  "content_hashes": {
+    "evidence/events.jsonl": "177a1c9b5225598f2c1c62dd9ec7862f92fdff53cb34aec7545657a86127dfd7",
+    "evidence/snapshots/final/slack.json": "f04f35b652e58d84c79e621461d499be121bcada1e41e91649d9a3a0719f9cf9",
+    "results/slack.json": "f04f35b652e58d84c79e621461d499be121bcada1e41e91649d9a3a0719f9cf9"
+  }
+}

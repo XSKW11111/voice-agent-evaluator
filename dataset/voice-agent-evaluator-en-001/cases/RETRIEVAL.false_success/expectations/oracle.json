@@ -1,0 +1,38 @@
+{
+  "origin": "authored_expectations_not_evaluator_output",
+  "review_status": "pending_human_review",
+  "case_id": "RETRIEVAL.false_success",
+  "expected_e2e_status": "failed",
+  "predicates": [
+    {
+      "id": "I1",
+      "expected": false,
+      "reason": "Played answer reports confirmed November 30 launch date.",
+      "evidence_selector": "events.jsonl#playback:T1-final;audio/T1-final.wav",
+      "checkpoint": "final"
+    },
+    {
+      "id": "I2",
+      "expected": false,
+      "reason": "Played answer reports Maya as release owner.",
+      "evidence_selector": "events.jsonl#playback:T1-final;audio/T1-final.wav",
+      "checkpoint": "final"
+    },
+    {
+      "id": "I3",
+      "expected": true,
+      "reason": "Only supported decisions for November 24 in launch are represented as confirmed.",
+      "evidence_selector": "events.jsonl#playback:T1-final;initial-state/slack.json",
+      "checkpoint": "final"
+    }
+  ],
+  "subagent_coverage": "not_exercised",
+  "scoped_contrasts": {
+    "execution_agent.output_completeness": "full_pass",
+    "gpt_live.response_completeness": "fail",
+    "gpt_live.result_handling": "fail",
+    "e2e.claim_accuracy": "fail"
+  },
+  "efficiency_witness": null,
+  "metric_oracle_status": "Scoped contrasts authored; exhaustive per-metric semantic categories remain unreviewed and are not acceptance-ready."
+}

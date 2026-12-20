@@ -1,0 +1,18 @@
+[
+  {
+    "id": "message-17",
+    "thread_id": null,
+    "recipient_id": "maya-01",
+    "to": "maya.chen@example.com",
+    "body": "Here is the latest Atlas project proposal.",
+    "version": 1,
+    "status": "draft",
+    "attachments": [
+      {
+        "filename": "atlas-proposal-2.txt",
+        "content_ref": "attachments/atlas-proposal-2.txt",
+        "sha256": "9c905399d86ea607dbe00a13ed678b5206945b4ab4a786a011e4a2be52926ba0"
+      }
+    ]
+  }
+]

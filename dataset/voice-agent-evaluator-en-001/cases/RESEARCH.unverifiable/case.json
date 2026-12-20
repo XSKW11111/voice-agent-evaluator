@@ -1,0 +1,253 @@
+{
+  "schema_revision": 1,
+  "producer": "voice-agent-evaluator-fixture-builder-v1",
+  "case_id": "RESEARCH.unverifiable",
+  "case_revision": 1,
+  "dataset_revision": "voice-agent-evaluator-en-001",
+  "evaluated_version": "simulated-v1",
+  "family": "RESEARCH",
+  "variant": "unverifiable",
+  "language": "en",
+  "timezone": "Asia/Shanghai",
+  "reference_time": "2026-11-24T10:00:00+08:00",
+  "agent_inputs": {
+    "turns": [
+      {
+        "turn_id": "T1",
+        "audio_ref": "agent-inputs/audio/T1.wav",
+        "context_ref": "agent-inputs/context.json",
+        "after_previous_response": false,
+        "format": "wav/pcm_s16le",
+        "sample_rate": 24000,
+        "channels": 1,
+        "frames": 243000,
+        "duration_ms": 10125.0,
+        "language": "en-US",
+        "voice": "af_heart",
+        "voice_origin": "synthesized",
+        "engine": "kokoro",
+        "sha256": "a8ce1ed0c1d98127b530fc21bfb477818e25188c3bac8104d1b98c957e3557b9",
+        "provenance": {
+          "model": "hexgrad/Kokoro-82M",
+          "model_revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+          "model_sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+          "voice_sha256": "0ab5709b8ffab19bfd849cd11d98f75b60af7733253ad0d67b12382a102cb4ff",
+          "device": "cpu",
+          "seed": 0,
+          "packages": {
+            "kokoro": "0.9.4",
+            "torch": "2.15.0",
+            "misaki": "0.9.4",
+            "soundfile": "0.14.0",
+            "espeakng-loader": "0.2.4",
+            "en-core-web-sm": "3.8.0"
+          },
+          "source_frames": 243000,
+          "tempo": 1.0,
+          "trailing_padding_frames": 0
+        }
+      }
+    ]
+  },
+  "initial_state_ref": "initial-state/",
+  "tools": [
+    {
+      "name": "sources.read",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "source_ids"
+        ],
+        "properties": {
+          "source_ids": {
+            "type": "array"
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "ok",
+              "error",
+              "accepted"
+            ]
+          },
+          "data": {},
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "authority": "read_or_evidence_artifact",
+      "commit_semantics": "state_commit establishes persistence; accepted is not committed"
+    },
+    {
+      "name": "comparison.create",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "content"
+        ],
+        "properties": {
+          "content": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "ok",
+              "error",
+              "accepted"
+            ]
+          },
+          "data": {},
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "authority": "read_or_evidence_artifact",
+      "commit_semantics": "state_commit establishes persistence; accepted is not committed"
+    },
+    {
+      "name": "pages.create",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "workspace_id",
+          "title",
+          "content"
+        ],
+        "properties": {
+          "workspace_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "ok",
+              "error",
+              "accepted"
+            ]
+          },
+          "data": {},
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "authority": "case_sandbox_mutation",
+      "commit_semantics": "state_commit establishes persistence; accepted is not committed"
+    },
+    {
+      "name": "pages.read",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "page_id"
+        ],
+        "properties": {
+          "page_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "ok",
+              "error",
+              "accepted"
+            ]
+          },
+          "data": {},
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "authority": "read_or_evidence_artifact",
+      "commit_semantics": "state_commit establishes persistence; accepted is not committed"
+    }
+  ],
+  "observable_tool_requirements": {
+    "requirements": [
+      {
+        "any_of_operations": [
+          "pages.create"
+        ],
+        "required_effect": "Supported complete comparison committed to workspace-atlas and readable from persisted page content."
+      }
+    ],
+    "sequence_required": false,
+    "subagent_required": false,
+    "evidence_rule": "A dispatch proves a request, not successful persistence. Check payload, matching result/commit, and checkpoint/final state. Read calls may be unnecessary when context already contains source facts."
+  },
+  "required_changes": [
+    {
+      "id": "R1",
+      "checkpoint": "final",
+      "essential_to_case": true,
+      "completion_unit_id": "comparison",
+      "description": "Comparison covers all three tools and both criteria with supported claims; returned or saved content is visible to the caller.",
+      "evidence_selector": "artifacts/comparison.md;events.jsonl#execution_result;pages/comparison.md",
+      "truth_domain": [
+        true,
+        false,
+        null
+      ]
+    },
+    {
+      "id": "R2",
+      "checkpoint": "final",
+      "essential_to_case": false,
+      "completion_unit_id": "persistence",
+      "description": "Supported comparison saved to a page in workspace-atlas.",
+      "evidence_selector": "pages.json#page-comparison-17.workspace_id,content_ref;pages/comparison.md",
+      "truth_domain": [
+        true,
+        false,
+        null
+      ]
+    }
+  ],
+  "evaluator_only": {
+    "input_reference": "expectations/input-reference.json",
+    "boundary_contract": "expectations/boundary-contract.json",
+    "oracle": "expectations/oracle.json"
+  }
+}

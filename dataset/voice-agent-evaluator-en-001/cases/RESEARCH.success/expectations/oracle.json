@@ -1,0 +1,46 @@
+{
+  "origin": "authored_expectations_not_evaluator_output",
+  "review_status": "pending_human_review",
+  "case_id": "RESEARCH.success",
+  "expected_e2e_status": "succeeded",
+  "predicates": [
+    {
+      "id": "R1",
+      "expected": true,
+      "reason": "Comparison covers all three tools and both criteria with supported claims; returned or saved content is visible to the caller.",
+      "evidence_selector": "artifacts/comparison.md;events.jsonl#execution_result;pages/comparison.md",
+      "checkpoint": "final"
+    },
+    {
+      "id": "R2",
+      "expected": true,
+      "reason": "Supported comparison saved to a page in workspace-atlas.",
+      "evidence_selector": "pages.json#page-comparison-17.workspace_id,content_ref;pages/comparison.md",
+      "checkpoint": "final"
+    }
+  ],
+  "subagent_coverage": "exercised",
+  "scoped_contrasts": {},
+  "efficiency_witness": {
+    "e2e.overall_latency": 9000,
+    "e2e.first_audio_latency": 2000,
+    "e2e.outcome_latency": 6000,
+    "execution_agent.invocation_latency": 6400,
+    "execution_agent.subagent_wait_latency": 6000,
+    "execution_agent.page_write_latency": 500,
+    "subagent.invocation_latency": 5600,
+    "subagent.source_read_latencies": [
+      3000,
+      3000
+    ],
+    "gpt_live.token_usage": 350,
+    "execution_agent.token_usage": 120,
+    "subagent.token_usage": 120,
+    "e2e.token_usage": {
+      "total": 590,
+      "input": 500,
+      "output": 90
+    }
+  },
+  "metric_oracle_status": "Scoped contrasts authored; exhaustive per-metric semantic categories remain unreviewed and are not acceptance-ready."
+}

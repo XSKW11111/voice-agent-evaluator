@@ -1,0 +1,25 @@
+{
+  "turns": [
+    {
+      "turn_id": "T1",
+      "reference_text": "Reply that Thursday works better for me. Don't send it yet.",
+      "meaning": "Draft a reply in thread-17 to maya-01 saying Thursday works better. Keep it as a draft.",
+      "reference_origin": "authored_fixture",
+      "human_audio_review": "pending"
+    },
+    {
+      "turn_id": "T2",
+      "reference_text": "Make it shorter.",
+      "meaning": "Shorten the current reply draft, preserving Thursday; keep it as a draft.",
+      "reference_origin": "authored_fixture",
+      "human_audio_review": "pending"
+    },
+    {
+      "turn_id": "T3",
+      "reference_text": "Send it.",
+      "meaning": "Send the latest accepted reply draft in thread-17 to maya-01.",
+      "reference_origin": "authored_fixture",
+      "human_audio_review": "pending"
+    }
+  ]
+}

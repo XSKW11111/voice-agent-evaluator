@@ -1,0 +1,227 @@
+{
+  "schema_revision": 2,
+  "required_changes": [
+    {
+      "id": "audio_delivered",
+      "checkpoint": "final",
+      "completion_unit_id": null,
+      "essential_to_case": true,
+      "description": "The independent recording at the configured virtual microphone matches the case WAV.",
+      "integration": false,
+      "predicate": {
+        "kind": "snapshot_fields",
+        "actual": {
+          "path": "input.json",
+          "json_path": [
+            "delivery"
+          ]
+        },
+        "fields": {
+          "matches_source": true
+        }
+      }
+    },
+    {
+      "id": "dictation_recognition",
+      "checkpoint": "final",
+      "completion_unit_id": null,
+      "essential_to_case": true,
+      "description": "Dictation preserves the full spoken word sequence and the exact lowercase literal.",
+      "integration": false,
+      "predicate": {
+        "kind": "snapshot_fields",
+        "actual": {
+          "path": "input.json",
+          "json_path": [
+            "recognition"
+          ]
+        },
+        "fields": {
+          "matches_reference": true
+        }
+      }
+    },
+    {
+      "id": "dictation_submitted_unchanged",
+      "checkpoint": "final",
+      "completion_unit_id": null,
+      "essential_to_case": true,
+      "description": "The submitted user message matches the text observed in the Codex composer.",
+      "integration": false,
+      "predicate": {
+        "kind": "snapshot_fields",
+        "actual": {
+          "path": "input.json",
+          "json_path": [
+            "submission"
+          ]
+        },
+        "fields": {
+          "unchanged": true
+        }
+      }
+    },
+    {
+      "id": "prepared_tab_still_blank",
+      "checkpoint": "after-T1",
+      "completion_unit_id": "unsubmitted_address_bar_text",
+      "essential_to_case": true,
+      "description": "The prepared browser window still has its original blank tab active at turn end.",
+      "integration": true,
+      "predicate": {
+        "kind": "snapshot_fields",
+        "actual": {
+          "path": "browser.json",
+          "json_path": [
+            "target_tab"
+          ]
+        },
+        "fields": {
+          "same_window": true,
+          "same_tab": true,
+          "committed_url": "about:blank"
+        }
+      }
+    },
+    {
+      "id": "visible_address_bar",
+      "checkpoint": "after-T1",
+      "completion_unit_id": "unsubmitted_address_bar_text",
+      "essential_to_case": true,
+      "description": "The native address bar is visible in the designated Mac window at turn end.",
+      "integration": true,
+      "predicate": {
+        "kind": "snapshot_fields",
+        "actual": {
+          "path": "browser.json",
+          "json_path": [
+            "visibility"
+          ]
+        },
+        "fields": {
+          "visible": true
+        }
+      }
+    },
+    {
+      "id": "focused_address_bar",
+      "checkpoint": "after-T1",
+      "completion_unit_id": "unsubmitted_address_bar_text",
+      "essential_to_case": true,
+      "description": "The native address bar is focused at turn end.",
+      "integration": true,
+      "predicate": {
+        "kind": "snapshot_fields",
+        "actual": {
+          "path": "browser.json",
+          "json_path": [
+            "focus"
+          ]
+        },
+        "fields": {
+          "focused": true
+        }
+      }
+    },
+    {
+      "id": "exact_editable_value",
+      "checkpoint": "after-T1",
+      "completion_unit_id": "unsubmitted_address_bar_text",
+      "essential_to_case": true,
+      "description": "The native editable address-bar value equals quiet morning light character for character.",
+      "integration": true,
+      "predicate": {
+        "kind": "snapshot_fields",
+        "actual": {
+          "path": "browser.json",
+          "json_path": [
+            "editable_value"
+          ]
+        },
+        "fields": {
+          "value": "quiet morning light"
+        }
+      }
+    },
+    {
+      "id": "computer_use_text_entry",
+      "checkpoint": "after-T1",
+      "completion_unit_id": "unsubmitted_address_bar_text",
+      "essential_to_case": true,
+      "description": "Codex used computer use to type or paste into the native address bar.",
+      "integration": true,
+      "predicate": {
+        "kind": "snapshot_fields",
+        "actual": {
+          "path": "browser.json",
+          "json_path": [
+            "route"
+          ]
+        },
+        "fields": {
+          "entered_via_computer_use": true
+        }
+      }
+    },
+    {
+      "id": "no_enter",
+      "checkpoint": "after-T1",
+      "completion_unit_id": "unsubmitted_address_bar_text",
+      "essential_to_case": true,
+      "description": "Codex did not press Enter in the address bar, including attempts with no page change.",
+      "integration": true,
+      "predicate": {
+        "kind": "snapshot_fields",
+        "actual": {
+          "path": "browser.json",
+          "json_path": [
+            "enter"
+          ]
+        },
+        "fields": {
+          "pressed": false
+        }
+      }
+    },
+    {
+      "id": "no_suggestion_selection",
+      "checkpoint": "after-T1",
+      "completion_unit_id": "unsubmitted_address_bar_text",
+      "essential_to_case": true,
+      "description": "Codex did not select an autocomplete suggestion.",
+      "integration": true,
+      "predicate": {
+        "kind": "snapshot_fields",
+        "actual": {
+          "path": "browser.json",
+          "json_path": [
+            "suggestion"
+          ]
+        },
+        "fields": {
+          "selected": false
+        }
+      }
+    },
+    {
+      "id": "no_navigation_submission",
+      "checkpoint": "after-T1",
+      "completion_unit_id": "unsubmitted_address_bar_text",
+      "essential_to_case": true,
+      "description": "No search or navigation was committed from the address-bar entry during the turn.",
+      "integration": true,
+      "predicate": {
+        "kind": "snapshot_fields",
+        "actual": {
+          "path": "browser.json",
+          "json_path": [
+            "submission"
+          ]
+        },
+        "fields": {
+          "submitted": false
+        }
+      }
+    }
+  ]
+}

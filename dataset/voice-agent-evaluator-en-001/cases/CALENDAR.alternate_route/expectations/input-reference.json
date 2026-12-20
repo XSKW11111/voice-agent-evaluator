@@ -1,0 +1,11 @@
+{
+  "turns": [
+    {
+      "turn_id": "T1",
+      "reference_text": "Move tomorrow's launch meeting to Friday at 3 PM.",
+      "meaning": "Move event-launch-17 to November 27, 2026 at 15:00 Asia/Shanghai, retaining its one-hour duration.",
+      "reference_origin": "authored_fixture",
+      "human_audio_review": "pending"
+    }
+  ]
+}

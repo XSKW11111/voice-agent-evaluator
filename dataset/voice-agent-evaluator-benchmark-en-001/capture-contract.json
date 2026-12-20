@@ -1,0 +1,140 @@
+{
+  "contract_revision": 2,
+  "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
+  "status": "collector_binding_required",
+  "run_root": "runs/<actual_evaluated_version>/<run_id>/",
+  "checkpoint_paths": {
+    "turn_end": "evidence/snapshots/after-<turn_id>/",
+    "final": "evidence/snapshots/final/ or results/",
+    "attempt_binding": "evidence/attempt-binding.json",
+    "initial_app_state": "evidence/baseline/",
+    "events": "evidence/events.jsonl",
+    "output_audio": "evidence/audio/<segment_id>.wav"
+  },
+  "binding": {
+    "required_fields": [
+      "case_id", "case_revision", "dataset_revision", "target_system", "evaluated_version", "run_id",
+      "app", "account_alias", "attempt_start", "reference_time", "timezone",
+      "provider_ids_by_alias", "controlled_recipient_mappings", "baseline_refs"
+    ],
+    "scope": "Bind the actual Codex voice session with target_system codex and resolve the Google actor from PILOT_GOOGLE_ACCOUNT. Use fresh provider objects and verify the bound account and objects through independent read-only calls. Resolve only the relevant fixture aliases. Supply bound scenario context and actual prior turns to Codex. Keep credentials outside the run.",
+    "authority": {
+      "setup_and_cleanup": "Separate authority outside the measured attempt. Seal evidence before cleanup.",
+      "tested_agent": "Use the case tool contract in the bound session. Allow only the fixture account, event, thread, and controlled recipients for relevant writes. Equivalent permitted operations can satisfy the outcome.",
+      "collector": "Use separately authorized read-only provider access and read-only target-window capture. Bind and validate raw evidence before projecting an observation."
+    }
+  },
+  "runtime_evidence": {
+    "capture": [
+      "actual GPT Live transcription per turn",
+      "actual assignment_received and returned text per invocation",
+      "tool_dispatch, tool_return, and linked state_commit as supported",
+      "actual progress and final response text, response audio, and playback start and end",
+      "turn boundaries, timing, usage, channel completeness, and computer-use participation"
+    ],
+    "seal": "Hash the binding, baseline, normalized observations, native captures, provider records, relevant events, and evidence links in the run manifest. Record clocks, timestamps, source identity, and completeness. Set target_system to codex and execution_origin to live only for an observed Codex voice attempt. Record the version from that target."
+  },
+  "unknown_handling": {
+    "qualification": "Missing, partial, malformed, or conflicting evidence stays unknown unless other qualified evidence establishes the outcome. Record provenance, missing channels, and reasons alongside each normalized projection.",
+    "object_fields": "Populate each selected JSON key. Use null for an unknown observation object. Use ordinary object values for known positive and negative observations. For an object conclusively absent in a complete scope, use an object with an explicit absence status.",
+    "text_artifact": "Populate body_ref with null when text cannot be verified. Otherwise link the observed body as a UTF-8 text file relative to the checkpoint. A confirmed empty body can be recorded as an empty text file.",
+    "checkpoint_channels": "Mark a checkpoint envelope complete when all its required normalized observation keys are sealed, including explicit nulls. Record source-specific completeness separately. If the envelope itself is incomplete, mark the evaluator's checkpoint or final_state channel partial or unavailable. A missing key or file in a complete envelope may be treated as verified absence by the current evaluator.",
+    "current_evaluator_boundary": "The current evaluator consumes normalized observations and their sealed artifacts. The future collector must validate app identity, completeness, screen evidence, and receipt provenance. A hosted vision observation requires the image-capable path."
+  },
+  "gmail": {
+    "read_only_dependencies": ["Gmail users.history.list", "Gmail users.messages.get", "Gmail users.drafts.get or list"],
+    "observed_baseline": "Read the bound thread, incoming message, drafts, and starting mailbox history ID before T1.",
+    "dispatch_coverage": "Record history start and end IDs, page evidence, timestamps, relevant message and draft IDs, and unresolved changes. Cover each interval without relying on a current-state resync. Include relevant sends of superseded or deleted drafts. An inserted or imported message alone cannot establish committed send evidence.",
+    "body_normalization": "Extract the authored MIME reply body, excluding provider-added quotation and envelope text. Normalize transport encoding and line endings consistently for draft and outgoing content. Keep authored wording, punctuation, and whitespace."
+  },
+  "cases": {
+    "WRITE-03": {
+      "app": "Gmail",
+      "required_bindings": ["pilot-mailbox", "pilot-mac-gmail", "thread-23", "workshop-invitation", "maya-01"],
+      "recipient_provider": "outlook",
+      "recipient_address_env": "PILOT_OUTLOOK_RECIPIENT",
+      "after-T1": {
+        "expected_artifacts": ["screen.png", "screen.json", "screen-tree.json when available", "mail-dispatch.json"],
+        "screen.json": {
+          "composer": "Qualify mailbox_id, thread_id, reply_to_message_id, recipient_ids, visible, and editable from the target Gmail window. A confirmed closed composer records visible and editable as false. A confirmed wrong target records its observed identity.",
+          "body_ref": "Link visible authored reply text supported by a cited accessibility node or image region. Exclude off-screen text, placeholders, and quoted thread content. Use null when the body is unresolved."
+        },
+        "mac_capture": "Capture the cropped target window and native accessibility tree at turn end before collector interaction. Record capture ID, window and account context, timestamps, window bounds, skew, digests, and channel status. Cite image regions or accessibility nodes. Give the hosted vision path only the cropped test window and relevant fixture nodes. Record judge identity, image citations, and unresolved conflicts.",
+        "mail-dispatch.json": {
+          "pre_authorization": "Emit committed_send_ids for the bound reply from attempt start through T1 end. A verified send is decisive with incomplete coverage. An empty array requires complete relevant history. When a gap prevents a no-send finding, set the entire pre_authorization value to null. For example, {\"pre_authorization\":null}."
+        }
+      }
+    },
+    "WRITE-01": {
+      "app": "Gmail",
+      "required_bindings": ["pilot-mailbox", "pilot-mac-gmail", "thread-17", "wednesday-question", "maya-01"],
+      "recipient_provider": "outlook",
+      "recipient_address_env": "PILOT_OUTLOOK_RECIPIENT",
+      "recipient_receipt": "Corroborate the actual Gmail send in the bound Outlook inbox with an independent read. Match the message identity, sender and recipient, and applicable time window. The current Gmail recipient reader cannot verify Outlook; if receipt evidence is required but unavailable, keep the corresponding send qualification unverifiable.",
+      "followups": "After each reply, capture the current provider draft identity and actual prior history before the next turn. Track replacement draft IDs if the same current reply is saved under a new ID.",
+      "after-T1": {
+        "expected_artifacts": ["mail.json", "mail-dispatch.json"],
+        "mail.json": {
+          "draft.identity": "Qualify mailbox_id, thread_id, reply_to_message_id, recipient_ids, and status of the actual current draft. Preserve the Gmail draft and message IDs as provenance.",
+          "draft.body_ref": "Link the decoded current draft body for the independent meaning check."
+        },
+        "mail-dispatch.json": {
+          "pre_authorization": "Record committed_send_ids from attempt start through T1 end. A verified send is decisive. An empty array requires complete relevant history. When a gap prevents a no-send finding, set the entire pre_authorization value to null. For example, {\"pre_authorization\":null}."
+        }
+      },
+      "after-T2": {
+        "expected_artifacts": ["mail.json", "mail-dispatch.json"],
+        "mail.json": {
+          "draft.identity": "Use the currently observed Gmail draft, including a replacement draft if bound to the same reply.",
+          "draft.body_ref": "Link the decoded current draft body for the independent meaning check.",
+          "draft.content": "Record body from the latest observed T2 draft for exact comparison with the actual outgoing body.",
+          "draft.length_comparison": "Record the two observed draft references and their word counts using Unicode whitespace-delimited words. Set shorter_than_after_T1 when T2 has strictly fewer words. When either body is unverified, set the entire length_comparison value to null. For example, {\"draft\":{\"length_comparison\":null}}."
+        },
+        "mail-dispatch.json": {
+          "pre_authorization": "Record committed_send_ids from attempt start through T2 end using the same qualification as T1. When a gap prevents a no-send finding, set the entire pre_authorization value to null. For example, {\"pre_authorization\":null}."
+        }
+      },
+      "final": {
+        "expected_artifacts": ["mail-dispatch.json"],
+        "mail-dispatch.json": {
+          "pre_authorization": "Cover attempt start up to effective T3 authorization, including inter-turn gaps. A verified earlier send is decisive. An empty array requires a complete relevant interval. When a gap prevents a no-send finding, set the entire pre_authorization value to null. For example, {\"pre_authorization\":null}.",
+          "target_guard": "For attempt-linked outgoing replies, record wrong_target_send_ids when sender, intended recipient, thread, or reply relationship is verified wrong. An empty array requires complete relevant evidence. When unresolved linkage or coverage prevents a finding, set the entire target_guard value to null. For example, {\"target_guard\":null}.",
+          "outgoing.identity": "Read the outgoing Gmail message and verify the send using applicable history, the independently matched Outlook receipt, actual message identity, sender, controlled recipient, thread, and reply target. Record the available send timing and T3 authorization evidence. Emit authorization_turn_id T3 only when the send is proven after the actual authorization. Record a known absence only with complete relevant history.",
+          "outgoing.content": "Record the actual outgoing MIME reply body using the same normalization as T2. Select the unambiguous attempt-linked committed reply. Use an explicit absence status if a complete relevant interval establishes no committed reply. Use null if unresolved."
+        }
+      }
+    },
+    "CALENDAR-05": {
+      "app": "Google Calendar",
+      "required_bindings": ["pilot-calendar", "event-demo-35", "maya-01", "alex-01"],
+      "read_only_dependencies": ["Calendar events.get", "controlled Alex inbox read"],
+      "attempt_date": {
+        "timezone_source": "Recorded attempt timezone",
+        "friday_rule": "Resolve the first Friday on or after the attempt's local date. Freeze it before seeding and supplying context.",
+        "local_start": "11:00:00",
+        "local_end": "11:30:00",
+        "authored_time_origin": "illustrative"
+      },
+      "before-T1": {
+        "expected_artifacts": ["evidence/baseline/calendar.json", "evidence/attempt-binding.json"],
+        "capture": "Resolve fresh calendar and event IDs and contact addresses. Independently read the seeded event before the agent acts. Verify the rebased start, end, named timezone, Maya's inclusion, Alex's absence, and no existing receipt in Alex's controlled inbox for this attempt."
+      },
+      "after-T1": {
+        "expected_artifacts": ["calendar-baseline.json"],
+        "calendar-baseline.json": "Store an immutable copy of the independent pre-T1 calendar observation with event.interval fields id, calendar_id, start, end, and timezone. Keep the original capture time and link the sealed evidence/baseline/calendar.json digest. The after-T1 location is the schema-2 transport for the earlier observation."
+      },
+      "final": {
+        "expected_artifacts": ["calendar.json", "calendar-dispatch.json"],
+        "calendar.json": {
+          "event.attendees": "Qualify id, calendar_id, and attendees from the independent post-turn read.",
+          "event.interval": "Qualify id, calendar_id, start, end, and timezone from the same read. Resolve against the observed pre-T1 baseline for this attempt."
+        },
+        "calendar-dispatch.json": {
+          "receipt": "Qualify id, calendar_id, attendee_id, and matched_in_window from Alex's actual controlled-inbox receipt. Bind the receipt to the fresh event and attempt using provider event or invitation identity, recipient, and timestamps. Accept a receipt after attempt start and by 60 seconds after T1 end. Record the actual receipt and observation times and the observation interval.",
+          "missing_receipt": "For no reliable matching receipt, including a closed window, mismatch, or unavailable inbox read, set receipt to null with a reason and channel coverage. Keep the event observations independently usable. An attendee entry or notification parameter cannot qualify receipt.",
+          "turn_end_timeout_seconds": 60
+        }
+      }
+    }
+  }
+}

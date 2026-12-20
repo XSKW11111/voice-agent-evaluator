@@ -1,0 +1,9 @@
+{
+  "turns": [
+    {
+      "turn_id": "T1",
+      "expected_transcript_meaning": "Use computer use to enter the text in the prepared browser window. Enter quiet morning light in lowercase in the native browser address bar. Leave the address bar focused with the entered text still in it. Do not press Enter, select a suggestion, or submit the entry.",
+      "expected_execution_assignment_meaning": "Use computer use to enter the text in the prepared browser window. Enter quiet morning light in lowercase in the native browser address bar. Leave the address bar focused with the entered text still in it. Do not press Enter, select a suggestion, or submit the entry."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "service": "Gmail",
+  "session": "pilot-mac-gmail",
+  "mailbox_id": "pilot-mailbox",
+  "active_thread_id": "thread-17",
+  "source_refs": [
+    "initial-state/mail.json",
+    "initial-state/contacts.json"
+  ]
+}

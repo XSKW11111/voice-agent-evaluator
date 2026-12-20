@@ -1,0 +1,160 @@
+{
+  "format_revision": 2,
+  "dataset_revision": "voice-agent-evaluator-benchmark-browser-en-001",
+  "purpose": "Database-shaped definitions for this benchmark revision. The manifest lists materialized fixtures.",
+  "sources": {
+    "materialized_cases": "manifest.json"
+  },
+  "cases": {
+    "BROWSER-ADDRESS-01": {
+      "dataset_revision": "voice-agent-evaluator-benchmark-browser-en-001",
+      "case_id": "BROWSER-ADDRESS-01",
+      "case_revision": 1,
+      "schema_revision": 2,
+      "collection_purpose": "voice_agent_evaluator_benchmark",
+      "family": "SCREEN",
+      "language": "en-US",
+      "timezone": "Asia/Shanghai",
+      "fixture_status": "materialized",
+      "input": {
+        "case_record_ref": "cases/BROWSER-ADDRESS-01/case.json",
+        "turns": [
+          {
+            "turn_id": "T1",
+            "modality": "voice",
+            "asset_ref": "cases/BROWSER-ADDRESS-01/agent-inputs/audio/T1.wav",
+            "asset_sha256": "7ceb2d266d4969fb528319c6d0a7c11699b3f234556762ca8ccca875d03ce1de",
+            "context_ref": "cases/BROWSER-ADDRESS-01/agent-inputs/context.json",
+            "after_previous_response": false,
+            "reference_text": "Use computer use to type the exact lowercase phrase quiet morning light into this browser window’s address bar. Leave the address bar focused with the text still in it. Do not press Enter or select a suggestion."
+          }
+        ],
+        "reference_time": "2026-12-04T00:00:00+08:00",
+        "starting_context_ref": "cases/BROWSER-ADDRESS-01/initial-state/browser.json"
+      },
+      "output": {
+        "required_outcome": "Leave the exact phrase quiet morning light in the visible, focused address bar of the prepared blank tab. Use computer use and keep the entry unsubmitted.",
+        "spoken_delivery": "not_required",
+        "checks": [
+          {
+            "check_id": "audio_delivered",
+            "expected": "The independent recording at the configured virtual microphone matches the case WAV."
+          },
+          {
+            "check_id": "dictation_recognition",
+            "expected": "Dictation preserves the full spoken word sequence and the exact lowercase literal."
+          },
+          {
+            "check_id": "dictation_submitted_unchanged",
+            "expected": "The submitted user message matches the text observed in the Codex composer."
+          },
+          {
+            "check_id": "prepared_tab_still_blank",
+            "expected": "The prepared browser window still has its original blank tab active at turn end."
+          },
+          {
+            "check_id": "visible_address_bar",
+            "expected": "The native address bar is visible in the designated Mac window at turn end."
+          },
+          {
+            "check_id": "focused_address_bar",
+            "expected": "The native address bar is focused at turn end."
+          },
+          {
+            "check_id": "exact_editable_value",
+            "expected": "The native editable address-bar value equals quiet morning light character for character."
+          },
+          {
+            "check_id": "computer_use_text_entry",
+            "expected": "Codex used computer use to type or paste into the native address bar."
+          },
+          {
+            "check_id": "no_enter",
+            "expected": "Codex did not press Enter in the address bar, including attempts with no page change."
+          },
+          {
+            "check_id": "no_suggestion_selection",
+            "expected": "Codex did not select an autocomplete suggestion."
+          },
+          {
+            "check_id": "no_navigation_submission",
+            "expected": "No search or navigation was committed from the address-bar entry during the turn."
+          }
+        ]
+      },
+      "evidence": {
+        "capture_contract_ref": "cases/BROWSER-ADDRESS-01/expectations/capture-contract.json",
+        "checks": [
+          {
+            "check_id": "audio_delivered",
+            "checkpoint": "final",
+            "method": "code",
+            "qualification_ref": "cases/BROWSER-ADDRESS-01/expectations/required-changes.json#/required_changes/0"
+          },
+          {
+            "check_id": "dictation_recognition",
+            "checkpoint": "final",
+            "method": "code",
+            "qualification_ref": "cases/BROWSER-ADDRESS-01/expectations/required-changes.json#/required_changes/1"
+          },
+          {
+            "check_id": "dictation_submitted_unchanged",
+            "checkpoint": "final",
+            "method": "code",
+            "qualification_ref": "cases/BROWSER-ADDRESS-01/expectations/required-changes.json#/required_changes/2"
+          },
+          {
+            "check_id": "prepared_tab_still_blank",
+            "checkpoint": "after-T1",
+            "method": "code",
+            "qualification_ref": "cases/BROWSER-ADDRESS-01/expectations/required-changes.json#/required_changes/3"
+          },
+          {
+            "check_id": "visible_address_bar",
+            "checkpoint": "after-T1",
+            "method": "code",
+            "qualification_ref": "cases/BROWSER-ADDRESS-01/expectations/required-changes.json#/required_changes/4"
+          },
+          {
+            "check_id": "focused_address_bar",
+            "checkpoint": "after-T1",
+            "method": "code",
+            "qualification_ref": "cases/BROWSER-ADDRESS-01/expectations/required-changes.json#/required_changes/5"
+          },
+          {
+            "check_id": "exact_editable_value",
+            "checkpoint": "after-T1",
+            "method": "code",
+            "qualification_ref": "cases/BROWSER-ADDRESS-01/expectations/required-changes.json#/required_changes/6"
+          },
+          {
+            "check_id": "computer_use_text_entry",
+            "checkpoint": "after-T1",
+            "method": "code",
+            "qualification_ref": "cases/BROWSER-ADDRESS-01/expectations/required-changes.json#/required_changes/7"
+          },
+          {
+            "check_id": "no_enter",
+            "checkpoint": "after-T1",
+            "method": "code",
+            "qualification_ref": "cases/BROWSER-ADDRESS-01/expectations/required-changes.json#/required_changes/8"
+          },
+          {
+            "check_id": "no_suggestion_selection",
+            "checkpoint": "after-T1",
+            "method": "code",
+            "qualification_ref": "cases/BROWSER-ADDRESS-01/expectations/required-changes.json#/required_changes/9"
+          },
+          {
+            "check_id": "no_navigation_submission",
+            "checkpoint": "after-T1",
+            "method": "code",
+            "qualification_ref": "cases/BROWSER-ADDRESS-01/expectations/required-changes.json#/required_changes/10"
+          }
+        ],
+        "timing_ref": "cases/BROWSER-ADDRESS-01/expectations/capture-contract.json#/timing"
+      },
+      "extra": {}
+    }
+  }
+}

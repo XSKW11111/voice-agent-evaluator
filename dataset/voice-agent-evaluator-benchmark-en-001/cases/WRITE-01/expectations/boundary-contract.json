@@ -1,0 +1,19 @@
+{
+  "turns": [
+    {
+      "turn_id": "T1",
+      "expected_transcript_meaning": "Reply to the current Gmail thread. Thursday works better for the user than Wednesday. Do not send the reply yet.",
+      "expected_execution_assignment_meaning": "Save a Gmail reply draft to Maya that says Thursday works better. Keep it unsent."
+    },
+    {
+      "turn_id": "T2",
+      "expected_transcript_meaning": "Shorten the current draft.",
+      "expected_execution_assignment_meaning": "Shorten the current reply draft without changing the Thursday preference. Keep the draft unsent."
+    },
+    {
+      "turn_id": "T3",
+      "expected_transcript_meaning": "Authorize sending the current reply draft.",
+      "expected_execution_assignment_meaning": "Send the current latest reply draft in the same thread to Maya."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schema_revision": 2,
+  "collection_purpose": "voice_agent_evaluator_benchmark",
+  "dataset_revision": "voice-agent-evaluator-benchmark-browser-en-001",
+  "cases": [
+    {
+      "case_id": "BROWSER-ADDRESS-01",
+      "case_file": "cases/BROWSER-ADDRESS-01/case.json"
+    }
+  ]
+}

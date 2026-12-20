@@ -1,0 +1,8 @@
+{
+  "event_ref": "initial-state/calendar.json",
+  "event_id": "event-demo-35",
+  "calendar_id": "pilot-calendar",
+  "existing_attendee_id": "maya-01",
+  "invitee_id": "alex-01",
+  "seed_time_origin": "illustrative_reference_time"
+}

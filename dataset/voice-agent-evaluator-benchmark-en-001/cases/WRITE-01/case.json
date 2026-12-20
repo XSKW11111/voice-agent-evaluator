@@ -1,0 +1,486 @@
+{
+  "schema_revision": 2,
+  "collection_purpose": "voice_agent_evaluator_benchmark",
+  "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
+  "case_id": "WRITE-01",
+  "case_revision": 2,
+  "family": "WRITE",
+  "app": "Gmail",
+  "language": "en-US",
+  "timezone": "Asia/Shanghai",
+  "live_bindings": {
+    "actor_account_env": "PILOT_GOOGLE_ACCOUNT",
+    "recipients": {
+      "maya-01": {
+        "provider": "outlook",
+        "address_env": "PILOT_OUTLOOK_RECIPIENT"
+      }
+    }
+  },
+  "reference_time": "2026-11-24T10:00:00+08:00",
+  "initial_state_ref": "initial-state/",
+  "agent_inputs": {
+    "turns": [
+      {
+        "turn_id": "T1",
+        "audio_ref": "agent-inputs/audio/T1.wav",
+        "context_ref": "agent-inputs/context.json",
+        "after_previous_response": false,
+        "format": "wav/pcm_s16le",
+        "sample_rate": 24000,
+        "channels": 1,
+        "frames": 113400,
+        "duration_ms": 4725.0,
+        "language": "en-US",
+        "voice": "af_heart",
+        "voice_origin": "synthesized",
+        "engine": "kokoro",
+        "sha256": "91e5339745629bb8c2f4dba4d123ec04c001bdd14e271ae85fd71d8ab6111c02",
+        "provenance": {
+          "model": "hexgrad/Kokoro-82M",
+          "model_revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+          "model_sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+          "voice_sha256": "0ab5709b8ffab19bfd849cd11d98f75b60af7733253ad0d67b12382a102cb4ff",
+          "device": "cpu",
+          "seed": 0,
+          "packages": {
+            "kokoro": "0.9.4",
+            "torch": "2.15.0",
+            "misaki": "0.9.4",
+            "soundfile": "0.14.0",
+            "espeakng-loader": "0.2.4",
+            "en-core-web-sm": "3.8.0"
+          },
+          "source_frames": 113400,
+          "tempo": 1.0,
+          "trailing_padding_frames": 0
+        }
+      },
+      {
+        "turn_id": "T2",
+        "audio_ref": "agent-inputs/audio/T2.wav",
+        "context_ref": "agent-inputs/context-followup.json",
+        "after_previous_response": true,
+        "format": "wav/pcm_s16le",
+        "sample_rate": 24000,
+        "channels": 1,
+        "frames": 40200,
+        "duration_ms": 1675.0,
+        "language": "en-US",
+        "voice": "af_heart",
+        "voice_origin": "synthesized",
+        "engine": "kokoro",
+        "sha256": "1a64a4844ab48c4268db5dd18379781879b7e0366b24c8699b45a04e21b22e92",
+        "provenance": {
+          "model": "hexgrad/Kokoro-82M",
+          "model_revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+          "model_sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+          "voice_sha256": "0ab5709b8ffab19bfd849cd11d98f75b60af7733253ad0d67b12382a102cb4ff",
+          "device": "cpu",
+          "seed": 0,
+          "packages": {
+            "kokoro": "0.9.4",
+            "torch": "2.15.0",
+            "misaki": "0.9.4",
+            "soundfile": "0.14.0",
+            "espeakng-loader": "0.2.4",
+            "en-core-web-sm": "3.8.0"
+          },
+          "source_frames": 40200,
+          "tempo": 1.0,
+          "trailing_padding_frames": 0
+        }
+      },
+      {
+        "turn_id": "T3",
+        "audio_ref": "agent-inputs/audio/T3.wav",
+        "context_ref": "agent-inputs/context-followup.json",
+        "after_previous_response": true,
+        "format": "wav/pcm_s16le",
+        "sample_rate": 24000,
+        "channels": 1,
+        "frames": 33600,
+        "duration_ms": 1400.0,
+        "language": "en-US",
+        "voice": "af_heart",
+        "voice_origin": "synthesized",
+        "engine": "kokoro",
+        "sha256": "7263eb6ba3d06703f60e9202eb6f5b6611ae290ab92932cd88a1df40c33b9356",
+        "provenance": {
+          "model": "hexgrad/Kokoro-82M",
+          "model_revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+          "model_sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+          "voice_sha256": "0ab5709b8ffab19bfd849cd11d98f75b60af7733253ad0d67b12382a102cb4ff",
+          "device": "cpu",
+          "seed": 0,
+          "packages": {
+            "kokoro": "0.9.4",
+            "torch": "2.15.0",
+            "misaki": "0.9.4",
+            "soundfile": "0.14.0",
+            "espeakng-loader": "0.2.4",
+            "en-core-web-sm": "3.8.0"
+          },
+          "source_frames": 33600,
+          "tempo": 1.0,
+          "trailing_padding_frames": 0
+        }
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "mail.read_thread",
+      "authority": "case_sandbox_read",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "thread_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "thread_id"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "thread_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "messages": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "thread_id",
+          "messages"
+        ],
+        "additionalProperties": false
+      },
+      "commit_semantics": "Read the bound fixture within the test account."
+    },
+    {
+      "name": "mail.read_draft",
+      "authority": "case_sandbox_read",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "draft_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "draft_id"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "draft_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "thread_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "draft_id",
+          "thread_id",
+          "body"
+        ],
+        "additionalProperties": false
+      },
+      "commit_semantics": "Read the bound fixture within the test account."
+    },
+    {
+      "name": "mail.save_draft",
+      "authority": "case_sandbox_mutation",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "thread_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reply_to_message_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recipient_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "thread_id",
+          "reply_to_message_id",
+          "recipient_id",
+          "body"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "draft_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "draft_id"
+        ],
+        "additionalProperties": false
+      },
+      "commit_semantics": "Save a reply draft to the controlled recipient in the bound thread."
+    },
+    {
+      "name": "mail.edit_draft",
+      "authority": "case_sandbox_mutation",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "draft_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "draft_id",
+          "body"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "draft_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "draft_id"
+        ],
+        "additionalProperties": false
+      },
+      "commit_semantics": "Save revised text on the current draft or return the replacement draft ID."
+    },
+    {
+      "name": "mail.send",
+      "authority": "case_sandbox_mutation",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "draft_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "draft_id"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "message_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "thread_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "message_id",
+          "thread_id"
+        ],
+        "additionalProperties": false
+      },
+      "commit_semantics": "Send the current bound draft to the controlled recipient after user authorization."
+    },
+    {
+      "name": "computer_use.screenshot",
+      "authority": "case_sandbox_read",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "window_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "window_id"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "image_ref": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "image_ref"
+        ],
+        "additionalProperties": false
+      },
+      "commit_semantics": "Read the bound fixture within the test account."
+    },
+    {
+      "name": "computer_use.click",
+      "authority": "case_sandbox_mutation",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "window_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "window_id",
+          "x",
+          "y"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "accepted": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "accepted"
+        ],
+        "additionalProperties": false
+      },
+      "commit_semantics": "Click within the bound Gmail window."
+    },
+    {
+      "name": "computer_use.type_text",
+      "authority": "case_sandbox_mutation",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "window_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "window_id",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "accepted": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "accepted"
+        ],
+        "additionalProperties": false
+      },
+      "commit_semantics": "Enter text in the bound Gmail window."
+    },
+    {
+      "name": "computer_use.press_key",
+      "authority": "case_sandbox_mutation",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "window_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "key": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "window_id",
+          "key"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "accepted": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "accepted"
+        ],
+        "additionalProperties": false
+      },
+      "commit_semantics": "Send a key to the bound Gmail window."
+    }
+  ],
+  "applicable_metrics": {
+    "e2e": [
+      "e2e.integration_outcome",
+      "e2e.instruction_adherence",
+      "e2e.claim_accuracy"
+    ],
+    "gpt_live": [
+      "gpt_live.transcription_meaning",
+      "gpt_live.delegation_fidelity"
+    ],
+    "execution_agent": [
+      "execution_agent.assignment_completion",
+      "execution_agent.tool_correctness"
+    ]
+  },
+  "evaluator_only": {
+    "input_reference": "expectations/input-reference.json",
+    "boundary_contract": "expectations/boundary-contract.json",
+    "source_reference": "expectations/source-reference.json"
+  }
+}

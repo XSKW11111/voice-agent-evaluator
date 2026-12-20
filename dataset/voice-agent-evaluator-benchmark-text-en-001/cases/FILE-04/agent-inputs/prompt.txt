@@ -1,0 +1,3 @@
+Compare the first and second Atlas proposal revisions and save the changes in a local note.
+
+Use the files/ folder in the current workspace. Save the note to files/proposal-changes.md.

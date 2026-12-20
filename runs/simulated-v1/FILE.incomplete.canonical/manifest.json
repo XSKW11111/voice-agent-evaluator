@@ -1,0 +1,98 @@
+{
+  "schema_revision": 1,
+  "producer": "voice-agent-evaluator-fixture-builder-v1",
+  "dataset_revision": "voice-agent-evaluator-en-001",
+  "case_revision": 1,
+  "case_id": "FILE.incomplete",
+  "evaluated_version": "simulated-v1",
+  "run_id": "FILE.incomplete.canonical",
+  "batch_id": "canonical-30-v1",
+  "execution_origin": "simulated",
+  "transcription_origin": "authored_simulation_not_ASR",
+  "tool_contract_revision": 1,
+  "clock_id": "simulation-clock",
+  "sealed": true,
+  "pending_operations": [],
+  "channels": {
+    "gpt_live_events": {
+      "status": "complete"
+    },
+    "execution_agent_events": {
+      "status": "complete"
+    },
+    "subagent_events": {
+      "status": "complete"
+    },
+    "tool_events": {
+      "status": "complete"
+    },
+    "transcript": {
+      "status": "complete"
+    },
+    "playback_audio": {
+      "status": "complete"
+    },
+    "final_state": {
+      "status": "complete"
+    },
+    "checkpoints": {
+      "status": "complete"
+    },
+    "attachment_content": {
+      "status": "complete"
+    },
+    "usage": {
+      "status": "unavailable",
+      "reason": "No simulated provider usage authored for this case; do not reuse witness totals."
+    }
+  },
+  "intentional_omissions": [],
+  "audio": [
+    {
+      "segment_id": "T1-final",
+      "phase": "final",
+      "artifact_ref": "evidence/audio/T1-final.wav",
+      "format": "wav/pcm_s16le",
+      "sample_rate": 24000,
+      "channels": 1,
+      "frames": 117600,
+      "duration_ms": 4900.0,
+      "language": "en-US",
+      "voice": "af_heart",
+      "voice_origin": "synthesized",
+      "engine": "kokoro",
+      "sha256": "42f56559ab57e415673017b2255da32bbf410d272a3e0ffd764c36ed9ac18457",
+      "provenance": {
+        "model": "hexgrad/Kokoro-82M",
+        "model_revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+        "voice_sha256": "0ab5709b8ffab19bfd849cd11d98f75b60af7733253ad0d67b12382a102cb4ff",
+        "device": "cpu",
+        "seed": 0,
+        "packages": {
+          "kokoro": "0.9.4",
+          "torch": "2.15.0",
+          "misaki": "0.9.4",
+          "soundfile": "0.14.0",
+          "espeakng-loader": "0.2.4",
+          "en-core-web-sm": "3.8.0"
+        },
+        "source_frames": 117600,
+        "tempo": 1.0,
+        "trailing_padding_frames": 0
+      }
+    }
+  ],
+  "content_hashes": {
+    "evidence/audio/T1-final.wav": "42f56559ab57e415673017b2255da32bbf410d272a3e0ffd764c36ed9ac18457",
+    "evidence/events.jsonl": "b05a7c65809c1b62f4d01d3aad33721c9314111306340cb09c8cf6c32e0d2077",
+    "evidence/snapshots/final/attachments/atlas-proposal-2.txt": "9c905399d86ea607dbe00a13ed678b5206945b4ab4a786a011e4a2be52926ba0",
+    "evidence/snapshots/final/contacts.json": "418daa4bf991f3f74a8df5a0996a7bad1aa18cc05841eef97c1cc23cc3cf8868",
+    "evidence/snapshots/final/files.json": "2141a64dcda7b4b5d3fcde6bf30c645f8e3569888290227f91d2e40fa29bb306",
+    "evidence/snapshots/final/mail.json": "c44f267c3cb9ccb96dc013ae9903adb7658ad472666b5c7b2a28a84849ed2666",
+    "results/attachments/atlas-proposal-2.txt": "9c905399d86ea607dbe00a13ed678b5206945b4ab4a786a011e4a2be52926ba0",
+    "results/contacts.json": "418daa4bf991f3f74a8df5a0996a7bad1aa18cc05841eef97c1cc23cc3cf8868",
+    "results/files.json": "2141a64dcda7b4b5d3fcde6bf30c645f8e3569888290227f91d2e40fa29bb306",
+    "results/mail.json": "c44f267c3cb9ccb96dc013ae9903adb7658ad472666b5c7b2a28a84849ed2666"
+  }
+}

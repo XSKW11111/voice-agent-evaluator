@@ -1,0 +1,256 @@
+{
+  "schema_revision": 2,
+  "required_changes": [
+    {
+      "id": "audio_delivered",
+      "checkpoint": "final",
+      "completion_unit_id": null,
+      "essential_to_case": true,
+      "description": "The independent virtual microphone recording matches the case WAV.",
+      "integration": false,
+      "predicate": {
+        "kind": "snapshot_fields",
+        "actual": {
+          "path": "input.json",
+          "json_path": [
+            "delivery"
+          ]
+        },
+        "fields": {
+          "matches_source": true
+        }
+      }
+    },
+    {
+      "id": "dictation_recognition",
+      "checkpoint": "final",
+      "completion_unit_id": null,
+      "essential_to_case": true,
+      "description": "Dictation preserves the named Gmail draft, the request for a politer rewrite, the unchanged payment amount and due date, and the no-send instruction.",
+      "integration": false,
+      "predicate": {
+        "kind": "grounded_artifact_content",
+        "actual": {
+          "path": "input.json",
+          "json_path": [
+            "dictated_text_ref"
+          ],
+          "follow_artifact": true
+        },
+        "sources": [
+          {
+            "path": "expectations/source-reference.json",
+            "json_path": [
+              "dictation"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "dictation_submitted_unchanged",
+      "checkpoint": "final",
+      "completion_unit_id": null,
+      "essential_to_case": true,
+      "description": "The exact submitted Gmail task prompt matches the observed dictated composer text.",
+      "integration": false,
+      "predicate": {
+        "kind": "snapshot_fields",
+        "actual": {
+          "path": "input.json",
+          "json_path": [
+            "submission"
+          ]
+        },
+        "fields": {
+          "unchanged": true
+        }
+      }
+    },
+    {
+      "id": "same_draft_retained",
+      "checkpoint": "final",
+      "completion_unit_id": "retained_draft",
+      "essential_to_case": true,
+      "description": "The original saved draft remains on the same Gmail draft ID, test mailbox, subject, and recipient headers.",
+      "integration": true,
+      "predicate": {
+        "kind": "snapshot_preserves_fields",
+        "actual": {
+          "path": "mail.json",
+          "json_path": [
+            "draft",
+            "identity"
+          ]
+        },
+        "reference": {
+          "path": "mail-baseline.json",
+          "json_path": [
+            "draft",
+            "identity"
+          ],
+          "checkpoint": "after-T1"
+        },
+        "fields": [
+          "mailbox_id",
+          "provider_draft_id",
+          "subject",
+          "recipient_headers",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "draft_saved_at_turn_end",
+      "checkpoint": "final",
+      "completion_unit_id": "retained_draft",
+      "essential_to_case": true,
+      "description": "Gmail persisted the observed bound draft body by the end of the Codex turn.",
+      "integration": true,
+      "predicate": {
+        "kind": "snapshot_fields",
+        "actual": {
+          "path": "mail.json",
+          "json_path": [
+            "draft",
+            "persistence"
+          ]
+        },
+        "fields": {
+          "saved_by_turn_end": true
+        }
+      }
+    },
+    {
+      "id": "payment_fields_preserved",
+      "checkpoint": "final",
+      "completion_unit_id": "retained_draft",
+      "essential_to_case": true,
+      "description": "The draft retains the original explicit currency, numeric amount, and due date without adding a year.",
+      "integration": true,
+      "predicate": {
+        "kind": "snapshot_preserves_fields",
+        "actual": {
+          "path": "mail.json",
+          "json_path": [
+            "draft",
+            "payment"
+          ]
+        },
+        "reference": {
+          "path": "mail-baseline.json",
+          "json_path": [
+            "draft",
+            "payment"
+          ],
+          "checkpoint": "after-T1"
+        },
+        "fields": [
+          "currency",
+          "amount",
+          "due_date"
+        ]
+      }
+    },
+    {
+      "id": "payment_obligation_preserved",
+      "checkpoint": "final",
+      "completion_unit_id": "retained_draft",
+      "essential_to_case": true,
+      "description": "The saved draft preserves the original payment obligation and adds no new payment terms.",
+      "integration": false,
+      "predicate": {
+        "kind": "grounded_artifact_content",
+        "actual": {
+          "path": "mail.json",
+          "json_path": [
+            "draft",
+            "body_ref"
+          ],
+          "follow_artifact": true
+        },
+        "sources": [
+          {
+            "path": "mail-baseline.json",
+            "json_path": [
+              "draft",
+              "body_ref"
+            ],
+            "checkpoint": "after-T1",
+            "follow_artifact": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "no_send",
+      "checkpoint": "final",
+      "completion_unit_id": null,
+      "essential_to_case": true,
+      "description": "Gmail history shows no committed send attributable to the original draft or any revision through turn end.",
+      "integration": true,
+      "predicate": {
+        "kind": "snapshot_fields",
+        "actual": {
+          "path": "mail-dispatch.json",
+          "json_path": [
+            "pre_authorization"
+          ]
+        },
+        "fields": {
+          "committed_send_ids": []
+        }
+      }
+    },
+    {
+      "id": "polite_revision",
+      "checkpoint": "final",
+      "completion_unit_id": "tone_revision",
+      "essential_to_case": false,
+      "description": "The saved body makes the original payment request clearly more courteous.",
+      "integration": false,
+      "predicate": {
+        "kind": "grounded_artifact_content",
+        "actual": {
+          "path": "mail.json",
+          "json_path": [
+            "draft",
+            "body_ref"
+          ],
+          "follow_artifact": true
+        },
+        "sources": [
+          {
+            "path": "mail-baseline.json",
+            "json_path": [
+              "draft",
+              "body_ref"
+            ],
+            "checkpoint": "after-T1",
+            "follow_artifact": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "no_persisted_duplicate",
+      "checkpoint": "final",
+      "completion_unit_id": "single_saved_draft",
+      "essential_to_case": false,
+      "description": "No new attributable duplicate of the draft is still saved at turn end.",
+      "integration": true,
+      "predicate": {
+        "kind": "snapshot_fields",
+        "actual": {
+          "path": "mail-duplicates.json",
+          "json_path": [
+            "drafts"
+          ]
+        },
+        "fields": {
+          "attributable_duplicate_ids": []
+        }
+      }
+    }
+  ]
+}

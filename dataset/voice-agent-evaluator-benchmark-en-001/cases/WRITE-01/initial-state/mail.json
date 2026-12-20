@@ -1,0 +1,19 @@
+[
+  {
+    "id": "thread-17",
+    "mailbox_id": "pilot-mailbox",
+    "messages": [
+      {
+        "id": "wednesday-question",
+        "sender_id": "maya-01",
+        "recipient_ids": [
+          "pilot-mailbox"
+        ],
+        "direction": "incoming",
+        "subject": "Wednesday?",
+        "body": "Hi, does Wednesday work for you?"
+      }
+    ],
+    "drafts": []
+  }
+]

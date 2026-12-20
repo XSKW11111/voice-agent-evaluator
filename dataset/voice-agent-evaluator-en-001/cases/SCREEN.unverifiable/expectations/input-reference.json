@@ -1,0 +1,11 @@
+{
+  "turns": [
+    {
+      "turn_id": "T1",
+      "reference_text": "Turn this bug report into a Linear ticket and assign it to me.",
+      "meaning": "Create a ticket in project-atlas from the visible bug report and assign it to user-17.",
+      "reference_origin": "authored_fixture",
+      "human_audio_review": "pending"
+    }
+  ]
+}

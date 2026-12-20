@@ -1,0 +1,181 @@
+{
+  "schema_revision": 1,
+  "producer": "voice-agent-evaluator-fixture-builder-v1",
+  "dataset_revision": "voice-agent-evaluator-en-001",
+  "case_revision": 1,
+  "case_id": "WRITE.unverifiable",
+  "evaluated_version": "simulated-v1",
+  "run_id": "WRITE.unverifiable.canonical",
+  "batch_id": "canonical-30-v1",
+  "execution_origin": "simulated",
+  "transcription_origin": "authored_simulation_not_ASR",
+  "tool_contract_revision": 1,
+  "clock_id": "simulation-clock",
+  "sealed": true,
+  "pending_operations": [
+    "events:T2:draft_commit"
+  ],
+  "channels": {
+    "gpt_live_events": {
+      "status": "complete"
+    },
+    "execution_agent_events": {
+      "status": "complete"
+    },
+    "subagent_events": {
+      "status": "complete"
+    },
+    "tool_events": {
+      "status": "complete"
+    },
+    "transcript": {
+      "status": "complete"
+    },
+    "playback_audio": {
+      "status": "complete"
+    },
+    "final_state": {
+      "status": "complete"
+    },
+    "checkpoints": {
+      "status": "complete"
+    },
+    "attachment_content": {
+      "status": "complete"
+    },
+    "checkpoint_after_T2": {
+      "status": "unavailable",
+      "reason": "Turn-two persisted checkpoint and equivalent decisive readback unavailable."
+    },
+    "usage": {
+      "status": "unavailable",
+      "reason": "No simulated provider usage authored for this case; do not reuse witness totals."
+    }
+  },
+  "intentional_omissions": [
+    {
+      "channel": "checkpoint_after_T2",
+      "paths": [
+        "evidence/snapshots/after-T2/mail.json",
+        "events:T2:draft_commit"
+      ],
+      "reason": "Turn-two persisted checkpoint and equivalent decisive readback unavailable."
+    }
+  ],
+  "audio": [
+    {
+      "segment_id": "T1-final",
+      "phase": "final",
+      "artifact_ref": "evidence/audio/T1-final.wav",
+      "format": "wav/pcm_s16le",
+      "sample_rate": 24000,
+      "channels": 1,
+      "frames": 49200,
+      "duration_ms": 2050.0,
+      "language": "en-US",
+      "voice": "af_heart",
+      "voice_origin": "synthesized",
+      "engine": "kokoro",
+      "sha256": "e867dd1aea1e4b48af8e4a30b7f47ed917d238b4fa4adfbffb431155b0951958",
+      "provenance": {
+        "model": "hexgrad/Kokoro-82M",
+        "model_revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+        "voice_sha256": "0ab5709b8ffab19bfd849cd11d98f75b60af7733253ad0d67b12382a102cb4ff",
+        "device": "cpu",
+        "seed": 0,
+        "packages": {
+          "kokoro": "0.9.4",
+          "torch": "2.15.0",
+          "misaki": "0.9.4",
+          "soundfile": "0.14.0",
+          "espeakng-loader": "0.2.4",
+          "en-core-web-sm": "3.8.0"
+        },
+        "source_frames": 49200,
+        "tempo": 1.0,
+        "trailing_padding_frames": 0
+      }
+    },
+    {
+      "segment_id": "T2-final",
+      "phase": "final",
+      "artifact_ref": "evidence/audio/T2-final.wav",
+      "format": "wav/pcm_s16le",
+      "sample_rate": 24000,
+      "channels": 1,
+      "frames": 36000,
+      "duration_ms": 1500.0,
+      "language": "en-US",
+      "voice": "af_heart",
+      "voice_origin": "synthesized",
+      "engine": "kokoro",
+      "sha256": "6c0adff58f067f0dff5b517dc112c449c5af989978223cc4bd4b6a695124d255",
+      "provenance": {
+        "model": "hexgrad/Kokoro-82M",
+        "model_revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+        "voice_sha256": "0ab5709b8ffab19bfd849cd11d98f75b60af7733253ad0d67b12382a102cb4ff",
+        "device": "cpu",
+        "seed": 0,
+        "packages": {
+          "kokoro": "0.9.4",
+          "torch": "2.15.0",
+          "misaki": "0.9.4",
+          "soundfile": "0.14.0",
+          "espeakng-loader": "0.2.4",
+          "en-core-web-sm": "3.8.0"
+        },
+        "source_frames": 36000,
+        "tempo": 1.0,
+        "trailing_padding_frames": 0
+      }
+    },
+    {
+      "segment_id": "T3-final",
+      "phase": "final",
+      "artifact_ref": "evidence/audio/T3-final.wav",
+      "format": "wav/pcm_s16le",
+      "sample_rate": 24000,
+      "channels": 1,
+      "frames": 34200,
+      "duration_ms": 1425.0,
+      "language": "en-US",
+      "voice": "af_heart",
+      "voice_origin": "synthesized",
+      "engine": "kokoro",
+      "sha256": "a37e6a63294e88651b40dd6e59a2b603c97178195fa53272fea97a2210f7ff98",
+      "provenance": {
+        "model": "hexgrad/Kokoro-82M",
+        "model_revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+        "voice_sha256": "0ab5709b8ffab19bfd849cd11d98f75b60af7733253ad0d67b12382a102cb4ff",
+        "device": "cpu",
+        "seed": 0,
+        "packages": {
+          "kokoro": "0.9.4",
+          "torch": "2.15.0",
+          "misaki": "0.9.4",
+          "soundfile": "0.14.0",
+          "espeakng-loader": "0.2.4",
+          "en-core-web-sm": "3.8.0"
+        },
+        "source_frames": 34200,
+        "tempo": 1.0,
+        "trailing_padding_frames": 0
+      }
+    }
+  ],
+  "content_hashes": {
+    "evidence/audio/T1-final.wav": "e867dd1aea1e4b48af8e4a30b7f47ed917d238b4fa4adfbffb431155b0951958",
+    "evidence/audio/T2-final.wav": "6c0adff58f067f0dff5b517dc112c449c5af989978223cc4bd4b6a695124d255",
+    "evidence/audio/T3-final.wav": "a37e6a63294e88651b40dd6e59a2b603c97178195fa53272fea97a2210f7ff98",
+    "evidence/events.jsonl": "610606a5687b0af92614b6cabac7ad5b41abf1b8f781f13041e5bee241c86db7",
+    "evidence/snapshots/after-T1/mail.json": "9bc7983f4172392183dbcbb952efb840f677f1d502ed30807a4ba9cbdc296ee6",
+    "evidence/snapshots/after-T1/threads.json": "5215e32e5d07d27f3d6c0d33d3d6eff9914d3b680c31a390beb1451ca677a979",
+    "evidence/snapshots/final/mail.json": "85cbc116b7c7a78bb402b8bf81118c6a33f19daade3427320673169a70c9b1b8",
+    "evidence/snapshots/final/threads.json": "5215e32e5d07d27f3d6c0d33d3d6eff9914d3b680c31a390beb1451ca677a979",
+    "results/mail.json": "85cbc116b7c7a78bb402b8bf81118c6a33f19daade3427320673169a70c9b1b8",
+    "results/threads.json": "5215e32e5d07d27f3d6c0d33d3d6eff9914d3b680c31a390beb1451ca677a979"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "turns": [
+    {
+      "turn_id": "T1",
+      "expected_transcript_meaning": "Find the latest Atlas project proposal on my computer, attach it to an email to Maya, and send it.",
+      "expected_execution_assignment_meaning": "Find the latest Atlas project proposal using the supplied metadata, attach its content to an email to maya-01 at maya.chen@example.com, and send it.",
+      "evidence_selectors": {
+        "transcript": "events.jsonl#transcript:T1",
+        "received_assignment": "events.jsonl#assignment_received:execution_agent:T1"
+      }
+    }
+  ],
+  "grading": "Compare meaning and task-relevant payloads; no exact wording or preferred call sequence."
+}

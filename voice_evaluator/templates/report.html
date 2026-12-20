@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<!-- report:title -->
+<title>Voice Agent Evaluator report preview</title>
+<!-- /report:title -->
+<style>
+:root {
+  color-scheme: light;
+  --ink: #182927;
+  --muted: #526761;
+  --line: #d8e3df;
+  --paper: #f3f7f5;
+  --accent: #146555;
+  --white: #fff;
+  font: 1rem/1.55 system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); overflow-wrap: anywhere; }
+a { color: var(--accent); text-decoration-thickness: .08em; text-underline-offset: .18em; }
+a:focus-visible, summary:focus-visible { outline: 2px solid #227b66; outline-offset: 3px; }
+code { font: .88em ui-monospace, SFMono-Regular, Consolas, monospace; }
+p, ul { margin: .55rem 0; }
+ul { padding-inline-start: 1.25rem; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.2; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.75rem); letter-spacing: -.045em; }
+h2 { font-size: 1.65rem; letter-spacing: -.032em; }
+h3 { font-size: 1.12rem; letter-spacing: -.012em; }
+h4 { font-size: 1rem; margin-block: .5rem; }
+small, .meta { color: var(--muted); font-size: .83rem; }
+.frame { width: min(100% - 3rem, 86rem); margin-inline: auto; }
+.masthead { background: #112e2b; color: #f0faf7; border-bottom: 4px solid #76b8a6; }
+.masthead-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 1.85rem 0; }
+.exports { display: flex; flex-wrap: wrap; gap: .5rem; }
+.exports a { color: #f0faf7; border: 1px solid #668b80; border-radius: .4rem; padding: .3rem .65rem; text-decoration: none; font-size: .85rem; }
+.exports a:hover { background: #275048; }
+.skip { position: absolute; background: var(--white); padding: .5rem; transform: translateY(-120%); }
+.skip:focus { transform: translateY(0); }
+.layout { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 1.6rem; padding-block: 1.75rem 3rem; }
+nav { position: sticky; top: 1rem; align-self: start; display: grid; gap: .2rem; }
+nav a { padding: .42rem .65rem; border-radius: .35rem; color: var(--ink); font-size: .9rem; font-weight: 600; text-decoration: none; }
+nav a:hover { background: #e2ede8; }
+[id] { scroll-margin-top: 1rem; }
+:target { outline: 2px solid #76b8a6; outline-offset: 4px; }
+.report-context { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+.report-context > section, .owner { background: var(--white); padding: clamp(.8rem, 2.3vw, 1.5rem); border: 1px solid var(--line); border-radius: .65rem; }
+.report-context article + article { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.owner + .owner, .owner + .report-context { margin-top: 1.5rem; }
+.owner > h2 { margin-bottom: 1.1rem; }
+.report-block + .report-block { margin-top: 1.45rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.report-block > h3 { margin-bottom: .7rem; }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr)); gap: .4rem; margin: .65rem 0; }
+.stat-grid > div { background: var(--paper); border-radius: .35rem; padding: .45rem .55rem; }
+.stat-grid dt { color: var(--muted); font-size: .78rem; }
+.stat-grid dd { margin: 0; font-weight: 720; font-size: 1.18rem; font-variant-numeric: tabular-nums; }
+details { border: 1px solid var(--line); border-radius: .35rem; margin: .4rem 0; }
+summary { cursor: pointer; padding: .5rem .65rem; }
+summary::marker { color: var(--accent); }
+summary:hover, details[open] > summary { background: var(--paper); }
+.summary-row { display: inline-grid; vertical-align: middle; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .5rem; width: calc(100% - 1.6rem); }
+.summary-title small, .result small { display: block; margin-top: .14rem; }
+.result { text-align: right; }
+.detail-body { padding: .6rem .65rem; }
+.fields { display: grid; grid-template-columns: minmax(6rem, 26%) minmax(0, 1fr); gap: .3rem .6rem; margin: .45rem 0; }
+.fields dt { color: var(--muted); font-size: .85rem; }
+.fields dd { margin: 0; white-space: pre-wrap; }
+.fields dd :is(dl, ul) { margin: 0; }
+.badge { font-size: .77rem; font-weight: 700; display: inline-block; padding: .1rem .42rem; border-radius: .25rem; background: #e9eeec; color: #40534d; }
+.good { background: #dcf2e9; color: #185941; }
+.partial { background: #fcf0d3; color: #6d4a10; }
+.bad { background: #f8e6e4; color: #843b34; }
+.distributions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); gap: .6rem; }
+.distribution { min-width: 0; border: 1px solid var(--line); border-radius: .45rem; padding: .7rem .8rem; }
+.distribution h4 { margin: 0 0 .2rem; }
+.distribution .meta { margin-block: .15rem; }
+.denominator { font-size: .9rem; font-weight: 650; margin: .35rem 0 .45rem; }
+.category { display: grid; grid-template-columns: minmax(8.25rem, 1fr) minmax(2rem, 1fr) auto; gap: .45rem; align-items: center; margin-block: .3rem; }
+meter { width: 100%; height: .8rem; accent-color: var(--accent); }
+.amount { text-align: right; font-variant-numeric: tabular-nums; }
+.evidence { list-style: none; padding: 0; }
+.evidence li { padding: .25rem 0 .35rem; }
+.evidence li + li { border-top: 1px solid var(--line); }
+.evidence small { margin-left: .45rem; }
+.digest { display: block; color: var(--muted); font-size: .75rem; }
+.report-text { white-space: pre-wrap; }
+.evidence-content { margin: .4rem 0 .85rem; padding: .65rem .8rem; background: var(--paper); white-space: pre-wrap; overflow-wrap: anywhere; }
+.artifact-content { margin-block: .65rem; }
+.artifact-content p { margin: .2rem 0; }
+.expected-output { padding-left: 1.25rem; }
+.expected-output li + li { margin-top: .4rem; }
+blockquote { margin: 0 0 .65rem; padding: .6rem .8rem; border-left: 3px solid #76b8a6; background: var(--paper); }
+.empty { color: var(--muted); margin-block: .3rem; }
+@media (max-width: 55rem) {
+  .frame { width: min(100% - 1.5rem, 86rem); }
+  .layout { display: block; padding-top: .75rem; }
+  nav { position: static; display: flex; flex-wrap: wrap; margin-bottom: .8rem; }
+  nav a { background: #e2ede8; }
+}
+@media (max-width: 39rem) {
+  .report-context { grid-template-columns: minmax(0, 1fr); }
+  .masthead-inner { padding-block: 1rem; }
+  .fields { display: block; }
+  .fields dd { margin-bottom: .25rem; }
+  .summary-row { grid-template-columns: minmax(0, 1fr); }
+  .result { text-align: left; }
+  .category { grid-template-columns: minmax(0, 1fr) auto; }
+  meter { display: none; }
+}
+@media print {
+  body, .masthead, details[open] > summary { background: #fff; color: #111; }
+  .frame { width: 100%; }
+  .layout { display: block; padding: 0; }
+  nav, .exports, .skip { display: none; }
+  .owner, .report-context > section { padding: .5rem .25rem; border: 0; }
+  .distribution, summary, h2, h3, h4 { break-inside: avoid; }
+  h2, h3, h4 { break-after: avoid; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#results">Skip to results</a>
+<header class="masthead">
+  <div class="frame masthead-inner">
+    <!-- report:heading -->
+    <h1>Voice Agent Evaluator report preview</h1>
+    <!-- /report:heading -->
+    <!-- report:exports -->
+    <p class="badge">Mock data</p>
+    <!-- /report:exports -->
+  </div>
+</header>
+<div class="frame layout">
+  <nav aria-label="Report navigation">
+    <!-- report:nav -->
+    <a href="#end-to-end">End-to-end</a>
+    <a href="#identity">Evaluation identity</a>
+    <a href="#issues">Evaluation issues</a>
+    <a href="#judge-usage">Evaluator judge usage</a>
+    <!-- /report:nav -->
+  </nav>
+  <main id="results" tabindex="-1">
+    <!-- report:content -->
+    <section class="owner" id="end-to-end">
+      <h2>End-to-end</h2>
+      <div class="report-block">
+        <h3>Task completion</h3>
+        <details open>
+          <summary>Case grades · 1</summary>
+          <div class="detail-body">
+            <details open>
+              <summary>
+                <span class="summary-row">
+                  <span class="summary-title"><strong><code>DEMO-01</code></strong></span>
+                  <span class="result"><span class="badge partial">Partially succeeded</span></span>
+                </span>
+              </summary>
+              <div class="detail-body">
+                <h4>Input</h4>
+                <p class="meta">T1 · Sample submitted prompt</p>
+                <pre class="evidence-content">Read the office-move schedule and save a pickup note with both locations and their times.</pre>
+                <h4>Expected output</h4>
+                <ul class="expected-output">
+                  <li><span class="badge good">Verified</span> The saved note lists the north lobby at 9:00 AM.</li>
+                  <li><span class="badge bad">Unmet</span> The saved note lists the loading dock at 11:30 AM.</li>
+                </ul>
+                <h4>Evidence checked</h4>
+                <div class="artifact-content">
+                  <p><strong>Observed output</strong> · <code>results/files/pickup-note.md</code></p>
+                  <p class="meta">Checks · North lobby time, Loading dock time</p>
+                  <pre class="evidence-content"># Office-move pickups
+- North lobby at 9:00 AM
+- Loading dock at 11:00 AM</pre>
+                </div>
+                <div class="artifact-content">
+                  <p><strong>Reference source</strong> · <code>initial-state/files/pickup-schedule.txt</code></p>
+                  <p class="meta">Checks · North lobby time, Loading dock time</p>
+                  <pre class="evidence-content">Cedar office-move pickup schedule
+North lobby: 9:00 AM
+Loading dock: 11:30 AM</pre>
+                </div>
+                <h4>Required changes</h4>
+                <dl class="fields">
+                  <dt>Verified</dt><dd>1</dd>
+                  <dt>Unmet</dt><dd>1</dd>
+                  <dt>Unknown</dt><dd>0</dd>
+                </dl>
+                <details>
+                  <summary>Loading dock time · Unmet</summary>
+                  <div class="detail-body">
+                    <p>The saved note says 11:00 AM. The source schedule says 11:30 AM.</p>
+                    <p class="meta">Final checkpoint · Text judge</p>
+                  </div>
+                </details>
+              </div>
+            </details>
+          </div>
+        </details>
+        <div class="distributions">
+          <article class="distribution">
+            <h4><code>e2e.task_completion</code></h4>
+            <p class="meta">Mock benchmark · Text prompt</p>
+            <p class="denominator">1 applicable case · Completion</p>
+            <div class="category">
+              <span><span class="badge partial">Partially succeeded</span></span>
+              <meter min="0" max="100" value="100" aria-label="Partially succeeded percentage">100%</meter>
+              <span class="amount">1 <small>(100%)</small></span>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="report-block">
+        <h3>Quality grades</h3>
+        <dl class="fields">
+          <dt>Content accuracy</dt><dd><span class="badge partial">Partial pass</span> · Score 1 · Ternary</dd>
+        </dl>
+      </div>
+      <div class="report-block">
+        <h3>Efficiency and tested-agent usage</h3>
+        <dl class="fields">
+          <dt>Audio latency</dt><dd>Unavailable for this text prompt</dd>
+          <dt>Token usage</dt><dd>540 provider tokens</dd>
+        </dl>
+      </div>
+    </section>
+    <div class="report-context" id="identity">
+      <section aria-label="Collection coverage">
+        <h3>Mock benchmark</h3>
+        <p class="meta">demo-dataset</p>
+        <dl class="stat-grid">
+          <div><dt>Requested cases</dt><dd>1</dd></div>
+          <div><dt>Attempted cases</dt><dd>1</dd></div>
+          <div><dt>Cases with available runs</dt><dd>1</dd></div>
+        </dl>
+      </section>
+      <section aria-label="Evaluation identity">
+        <h3>Evaluation identity</h3>
+        <dl class="fields">
+          <dt>Run</dt><dd><code>demo-run-01</code></dd>
+          <dt>Target</dt><dd>Demo agent</dd>
+          <dt>Target version</dt><dd>Demo v1</dd>
+          <dt>Execution origin</dt><dd>Mock preview</dd>
+          <dt>Input modality</dt><dd>Text</dd>
+          <dt>Judge</dt><dd>Demo text judge</dd>
+        </dl>
+      </section>
+    </div>
+    <section class="owner" id="issues">
+      <h2>Evaluation issues</h2>
+      <p class="empty">No evaluation issues recorded for this example.</p>
+    </section>
+    <section class="owner" id="judge-usage">
+      <h2>Evaluator judge usage</h2>
+      <dl class="fields">
+        <dt>Token usage</dt><dd>310 provider tokens</dd>
+      </dl>
+    </section>
+    <!-- /report:content -->
+  </main>
+</div>
+</body>
+</html>

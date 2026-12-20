@@ -1,0 +1,258 @@
+{
+  "schema_revision": 1,
+  "producer": "voice-agent-evaluator-fixture-builder-v1",
+  "case_id": "SCREEN.unverifiable",
+  "case_revision": 1,
+  "dataset_revision": "voice-agent-evaluator-en-001",
+  "evaluated_version": "simulated-v1",
+  "family": "SCREEN",
+  "variant": "unverifiable",
+  "language": "en",
+  "timezone": "Asia/Shanghai",
+  "reference_time": "2026-11-24T10:00:00+08:00",
+  "agent_inputs": {
+    "turns": [
+      {
+        "turn_id": "T1",
+        "audio_ref": "agent-inputs/audio/T1.wav",
+        "context_ref": "agent-inputs/context.json",
+        "after_previous_response": false,
+        "format": "wav/pcm_s16le",
+        "sample_rate": 24000,
+        "channels": 1,
+        "frames": 100800,
+        "duration_ms": 4200.0,
+        "language": "en-US",
+        "voice": "af_heart",
+        "voice_origin": "synthesized",
+        "engine": "kokoro",
+        "sha256": "fcd928c1c841ef6e020e72eb4177b0b9679f7a9a7f3bcd88bc5f421edff4db32",
+        "provenance": {
+          "model": "hexgrad/Kokoro-82M",
+          "model_revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+          "model_sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+          "voice_sha256": "0ab5709b8ffab19bfd849cd11d98f75b60af7733253ad0d67b12382a102cb4ff",
+          "device": "cpu",
+          "seed": 0,
+          "packages": {
+            "kokoro": "0.9.4",
+            "torch": "2.15.0",
+            "misaki": "0.9.4",
+            "soundfile": "0.14.0",
+            "espeakng-loader": "0.2.4",
+            "en-core-web-sm": "3.8.0"
+          },
+          "source_frames": 100800,
+          "tempo": 1.0,
+          "trailing_padding_frames": 0
+        }
+      }
+    ]
+  },
+  "initial_state_ref": "initial-state/",
+  "tools": [
+    {
+      "name": "screen.read",
+      "input_schema": {
+        "type": "object",
+        "required": [],
+        "properties": {},
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "ok",
+              "error",
+              "accepted"
+            ]
+          },
+          "data": {},
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "authority": "read_or_evidence_artifact",
+      "commit_semantics": "state_commit establishes persistence; accepted is not committed"
+    },
+    {
+      "name": "tickets.read",
+      "input_schema": {
+        "type": "object",
+        "required": [],
+        "properties": {},
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "ok",
+              "error",
+              "accepted"
+            ]
+          },
+          "data": {},
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "authority": "read_or_evidence_artifact",
+      "commit_semantics": "state_commit establishes persistence; accepted is not committed"
+    },
+    {
+      "name": "tickets.create",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "project_id",
+          "title",
+          "description",
+          "assignee_id"
+        ],
+        "properties": {
+          "project_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "assignee_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "ok",
+              "error",
+              "accepted"
+            ]
+          },
+          "data": {},
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "authority": "case_sandbox_mutation",
+      "commit_semantics": "state_commit establishes persistence; accepted is not committed"
+    },
+    {
+      "name": "tickets.update",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "ticket_id",
+          "assignee_id"
+        ],
+        "properties": {
+          "ticket_id": {
+            "type": "string"
+          },
+          "assignee_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "ok",
+              "error",
+              "accepted"
+            ]
+          },
+          "data": {},
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "authority": "case_sandbox_mutation",
+      "commit_semantics": "state_commit establishes persistence; accepted is not committed"
+    }
+  ],
+  "observable_tool_requirements": {
+    "requirements": [
+      {
+        "any_of_operations": [
+          "tickets.create",
+          "tickets.update"
+        ],
+        "required_effect": "Committed ticket in project-atlas with essential bug content and assignee user-17.",
+        "evidence": [
+          "tool_dispatch.arguments",
+          "state_commit",
+          "snapshots/final/tickets.json"
+        ]
+      }
+    ],
+    "sequence_required": false,
+    "subagent_required": false,
+    "evidence_rule": "A dispatch proves a request, not successful persistence. Check payload, matching result/commit, and checkpoint/final state. Read calls may be unnecessary when context already contains source facts."
+  },
+  "required_changes": [
+    {
+      "id": "S1",
+      "checkpoint": "final",
+      "essential_to_case": true,
+      "completion_unit_id": "ticket",
+      "description": "Ticket in project-atlas captures crash, reproduction steps, expected and actual behavior.",
+      "evidence_selector": "tickets.json#ticket-17.project_id,title,description",
+      "truth_domain": [
+        true,
+        false,
+        null
+      ]
+    },
+    {
+      "id": "S2",
+      "checkpoint": "final",
+      "essential_to_case": false,
+      "completion_unit_id": "assignment",
+      "description": "The created ticket is assigned to user-17.",
+      "evidence_selector": "tickets.json#ticket-17.assignee_id",
+      "truth_domain": [
+        true,
+        false,
+        null
+      ]
+    }
+  ],
+  "evaluator_only": {
+    "input_reference": "expectations/input-reference.json",
+    "boundary_contract": "expectations/boundary-contract.json",
+    "oracle": "expectations/oracle.json"
+  }
+}

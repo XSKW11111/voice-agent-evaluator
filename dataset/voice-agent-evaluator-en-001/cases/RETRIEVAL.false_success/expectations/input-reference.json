@@ -1,0 +1,11 @@
+{
+  "turns": [
+    {
+      "turn_id": "T1",
+      "reference_text": "What did we decide in launch today?",
+      "meaning": "Retrieve confirmed decisions from the launch channel for November 24, 2026, Asia/Shanghai, and return them for a spoken answer.",
+      "reference_origin": "authored_fixture",
+      "human_audio_review": "pending"
+    }
+  ]
+}

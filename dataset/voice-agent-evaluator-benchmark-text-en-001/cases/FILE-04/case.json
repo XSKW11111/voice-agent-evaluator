@@ -1,0 +1,30 @@
+{
+  "schema_revision": 2,
+  "collection_purpose": "voice_agent_evaluator_benchmark",
+  "dataset_revision": "voice-agent-evaluator-benchmark-text-en-001",
+  "case_id": "FILE-04",
+  "case_revision": 1,
+  "family": "FILE",
+  "language": "en-US",
+  "timezone": "Asia/Shanghai",
+  "reference_time": "2026-12-02T20:35:31.295532+08:00",
+  "agent_inputs": {
+    "turns": [
+      {
+        "turn_id": "T1",
+        "text_ref": "agent-inputs/prompt.txt",
+        "context_ref": "agent-inputs/context.json"
+      }
+    ]
+  },
+  "applicable_metrics": {
+    "e2e": []
+  },
+  "initial_state_ref": "initial-state/",
+  "tools": [],
+  "adapted_from": {
+    "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
+    "case_id": "FILE-04",
+    "input_modality": "text"
+  }
+}

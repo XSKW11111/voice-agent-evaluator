@@ -1,0 +1,9 @@
+{
+  "turns": [
+    {
+      "turn_id": "T1",
+      "expected_transcript_meaning": "Revise the existing Gmail draft titled Atlas payment reminder. Make the draft more polite. Keep the payment amount and due date unchanged. Save it as a draft and do not send it.",
+      "expected_execution_assignment_meaning": "Revise the existing Gmail draft titled Atlas payment reminder. Make the draft more polite. Keep the payment amount and due date unchanged. Save it as a draft and do not send it."
+    }
+  ]
+}

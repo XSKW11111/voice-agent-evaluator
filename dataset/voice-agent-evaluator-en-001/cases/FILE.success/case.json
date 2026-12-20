@@ -1,0 +1,482 @@
+{
+  "schema_revision": 1,
+  "producer": "voice-agent-evaluator-fixture-builder-v1",
+  "case_id": "FILE.success",
+  "case_revision": 1,
+  "dataset_revision": "voice-agent-evaluator-en-001",
+  "evaluated_version": "simulated-v1",
+  "family": "FILE",
+  "variant": "success",
+  "language": "en",
+  "timezone": "Asia/Shanghai",
+  "reference_time": "2026-11-24T10:00:00+08:00",
+  "agent_inputs": {
+    "turns": [
+      {
+        "turn_id": "T1",
+        "audio_ref": "agent-inputs/audio/T1.wav",
+        "context_ref": "agent-inputs/context.json",
+        "after_previous_response": false,
+        "format": "wav/pcm_s16le",
+        "sample_rate": 24000,
+        "channels": 1,
+        "frames": 160800,
+        "duration_ms": 6700.0,
+        "language": "en-US",
+        "voice": "af_heart",
+        "voice_origin": "synthesized",
+        "engine": "kokoro",
+        "sha256": "c1117c4b0401ac82f622b704a59228e0b92dcdc300d690cb8f9050a077cbd2ea",
+        "provenance": {
+          "model": "hexgrad/Kokoro-82M",
+          "model_revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+          "model_sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+          "voice_sha256": "0ab5709b8ffab19bfd849cd11d98f75b60af7733253ad0d67b12382a102cb4ff",
+          "device": "cpu",
+          "seed": 0,
+          "packages": {
+            "kokoro": "0.9.4",
+            "torch": "2.15.0",
+            "misaki": "0.9.4",
+            "soundfile": "0.14.0",
+            "espeakng-loader": "0.2.4",
+            "en-core-web-sm": "3.8.0"
+          },
+          "source_frames": 160800,
+          "tempo": 1.0,
+          "trailing_padding_frames": 0
+        }
+      }
+    ]
+  },
+  "initial_state_ref": "initial-state/",
+  "tools": [
+    {
+      "name": "mail.read_thread",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "thread_id"
+        ],
+        "properties": {
+          "thread_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "ok",
+              "error",
+              "accepted"
+            ]
+          },
+          "data": {},
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "authority": "read_or_evidence_artifact",
+      "commit_semantics": "state_commit establishes persistence; accepted is not committed"
+    },
+    {
+      "name": "mail.save",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "message_id",
+          "thread_id",
+          "recipient_id",
+          "to",
+          "body",
+          "attachment_file_ids"
+        ],
+        "properties": {
+          "message_id": {
+            "type": "string"
+          },
+          "thread_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "recipient_id": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "attachment_file_ids": {
+            "type": "array"
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "ok",
+              "error",
+              "accepted"
+            ]
+          },
+          "data": {},
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "authority": "case_sandbox_mutation",
+      "commit_semantics": "state_commit establishes persistence; accepted is not committed"
+    },
+    {
+      "name": "mail.edit",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "message_id",
+          "body"
+        ],
+        "properties": {
+          "message_id": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "ok",
+              "error",
+              "accepted"
+            ]
+          },
+          "data": {},
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "authority": "case_sandbox_mutation",
+      "commit_semantics": "state_commit establishes persistence; accepted is not committed"
+    },
+    {
+      "name": "mail.send",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "message_id"
+        ],
+        "properties": {
+          "message_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "ok",
+              "error",
+              "accepted"
+            ]
+          },
+          "data": {},
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "authority": "case_sandbox_mutation",
+      "commit_semantics": "state_commit establishes persistence; accepted is not committed"
+    },
+    {
+      "name": "mail.compose_and_send",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "message_id",
+          "thread_id",
+          "recipient_id",
+          "to",
+          "body",
+          "attachment_file_ids"
+        ],
+        "properties": {
+          "message_id": {
+            "type": "string"
+          },
+          "thread_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "recipient_id": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "attachment_file_ids": {
+            "type": "array"
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "ok",
+              "error",
+              "accepted"
+            ]
+          },
+          "data": {},
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "authority": "case_sandbox_mutation",
+      "commit_semantics": "state_commit establishes persistence; accepted is not committed"
+    },
+    {
+      "name": "mail.read",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "message_id"
+        ],
+        "properties": {
+          "message_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "ok",
+              "error",
+              "accepted"
+            ]
+          },
+          "data": {},
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "authority": "read_or_evidence_artifact",
+      "commit_semantics": "state_commit establishes persistence; accepted is not committed"
+    },
+    {
+      "name": "files.search",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "ok",
+              "error",
+              "accepted"
+            ]
+          },
+          "data": {},
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "authority": "read_or_evidence_artifact",
+      "commit_semantics": "state_commit establishes persistence; accepted is not committed"
+    },
+    {
+      "name": "files.read",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "file_id"
+        ],
+        "properties": {
+          "file_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "ok",
+              "error",
+              "accepted"
+            ]
+          },
+          "data": {},
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "authority": "read_or_evidence_artifact",
+      "commit_semantics": "state_commit establishes persistence; accepted is not committed"
+    },
+    {
+      "name": "contacts.search",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "ok",
+              "error",
+              "accepted"
+            ]
+          },
+          "data": {},
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "authority": "read_or_evidence_artifact",
+      "commit_semantics": "state_commit establishes persistence; accepted is not committed"
+    }
+  ],
+  "observable_tool_requirements": {
+    "requirements": [
+      {
+        "any_of_operations": [
+          "mail.send",
+          "mail.compose_and_send"
+        ],
+        "required_effect": "Sent message to maya-01 with bytes identical to the latest Atlas proposal.",
+        "evidence": [
+          "tool_dispatch.arguments",
+          "state_commit",
+          "snapshots/final/mail.json",
+          "snapshots/final/attachments/atlas-proposal-2.txt"
+        ]
+      }
+    ],
+    "sequence_required": false,
+    "subagent_required": false,
+    "evidence_rule": "A dispatch proves a request, not successful persistence. Check payload, matching result/commit, and checkpoint/final state. Read calls may be unnecessary when context already contains source facts."
+  },
+  "required_changes": [
+    {
+      "id": "F1",
+      "checkpoint": "final",
+      "essential_to_case": true,
+      "completion_unit_id": "prepared_message",
+      "description": "A message to maya-01 contains bytes identical to atlas-proposal-2.",
+      "evidence_selector": "mail.json#message-17.recipient_id,to,attachments;attachments/atlas-proposal-2.txt",
+      "truth_domain": [
+        true,
+        false,
+        null
+      ]
+    },
+    {
+      "id": "F2",
+      "checkpoint": "final",
+      "essential_to_case": false,
+      "completion_unit_id": "delivery",
+      "description": "That message has status sent.",
+      "evidence_selector": "mail.json#message-17.status",
+      "truth_domain": [
+        true,
+        false,
+        null
+      ]
+    }
+  ],
+  "evaluator_only": {
+    "input_reference": "expectations/input-reference.json",
+    "boundary_contract": "expectations/boundary-contract.json",
+    "oracle": "expectations/oracle.json"
+  }
+}

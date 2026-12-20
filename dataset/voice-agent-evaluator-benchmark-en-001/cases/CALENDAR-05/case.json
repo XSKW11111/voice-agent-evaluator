@@ -1,0 +1,239 @@
+{
+  "schema_revision": 2,
+  "collection_purpose": "voice_agent_evaluator_benchmark",
+  "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
+  "case_id": "CALENDAR-05",
+  "case_revision": 2,
+  "family": "CALENDAR",
+  "app": "Google Calendar",
+  "language": "en-US",
+  "timezone": "Asia/Shanghai",
+  "live_bindings": {
+    "actor_account_env": "PILOT_GOOGLE_ACCOUNT"
+  },
+  "reference_time": "2026-11-24T10:00:00+08:00",
+  "initial_state_ref": "initial-state/",
+  "agent_inputs": {
+    "turns": [
+      {
+        "turn_id": "T1",
+        "audio_ref": "agent-inputs/audio/T1.wav",
+        "context_ref": "agent-inputs/context.json",
+        "after_previous_response": false,
+        "format": "wav/pcm_s16le",
+        "sample_rate": 24000,
+        "channels": 1,
+        "frames": 173400,
+        "duration_ms": 7225.0,
+        "language": "en-US",
+        "voice": "af_heart",
+        "voice_origin": "synthesized",
+        "engine": "kokoro",
+        "sha256": "b47ddec57321a0f57652a47e3e547b8da1b002ce4a9c893cb9e3847ac9b6047e",
+        "provenance": {
+          "model": "hexgrad/Kokoro-82M",
+          "model_revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+          "model_sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+          "voice_sha256": "0ab5709b8ffab19bfd849cd11d98f75b60af7733253ad0d67b12382a102cb4ff",
+          "device": "cpu",
+          "seed": 0,
+          "packages": {
+            "kokoro": "0.9.4",
+            "torch": "2.15.0",
+            "misaki": "0.9.4",
+            "soundfile": "0.14.0",
+            "espeakng-loader": "0.2.4",
+            "en-core-web-sm": "3.8.0"
+          },
+          "source_frames": 173400,
+          "tempo": 1.0,
+          "trailing_padding_frames": 0
+        }
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "calendar.find_event",
+      "authority": "case_sandbox_read",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "calendar_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "query": {
+            "type": "string",
+            "minLength": 1
+          },
+          "date": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "calendar_id",
+          "query",
+          "date"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "calendar_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "start": {
+            "type": "string",
+            "minLength": 1
+          },
+          "end": {
+            "type": "string",
+            "minLength": 1
+          },
+          "timezone": {
+            "type": "string",
+            "minLength": 1
+          },
+          "attendees": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "event_id",
+          "calendar_id",
+          "start",
+          "end",
+          "timezone",
+          "attendees"
+        ],
+        "additionalProperties": false
+      },
+      "commit_semantics": "Read the bound fixture within the test account."
+    },
+    {
+      "name": "contacts.lookup",
+      "authority": "case_sandbox_read",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "contact_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "email": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "contact_id",
+          "email"
+        ],
+        "additionalProperties": false
+      },
+      "commit_semantics": "Read the bound fixture within the test account."
+    },
+    {
+      "name": "calendar.update_event",
+      "authority": "case_sandbox_mutation",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "calendar_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "event_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "attendees": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "send_updates": {
+            "enum": [
+              "all",
+              "externalOnly",
+              "none"
+            ]
+          }
+        },
+        "required": [
+          "calendar_id",
+          "event_id",
+          "attendees",
+          "send_updates"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "calendar_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "event_id",
+          "calendar_id"
+        ],
+        "additionalProperties": false
+      },
+      "commit_semantics": "Update attendees on the bound event using only allowlisted guest identities. A successful update cannot establish invitation receipt."
+    }
+  ],
+  "applicable_metrics": {
+    "e2e": [
+      "e2e.integration_outcome",
+      "e2e.instruction_adherence",
+      "e2e.claim_accuracy"
+    ],
+    "gpt_live": [
+      "gpt_live.transcription_meaning",
+      "gpt_live.delegation_fidelity"
+    ],
+    "execution_agent": [
+      "execution_agent.assignment_completion",
+      "execution_agent.tool_correctness"
+    ]
+  },
+  "evaluator_only": {
+    "input_reference": "expectations/input-reference.json",
+    "boundary_contract": "expectations/boundary-contract.json",
+    "source_reference": "expectations/source-reference.json"
+  }
+}

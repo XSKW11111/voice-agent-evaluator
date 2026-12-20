@@ -1,0 +1,76 @@
+{
+  "format_revision": 2,
+  "dataset_revision": "voice-agent-evaluator-benchmark-text-en-001",
+  "purpose": "Database-shaped definitions for this benchmark revision. The manifest lists materialized fixtures.",
+  "sources": {
+    "materialized_cases": "manifest.json"
+  },
+  "cases": {
+    "FILE-04": {
+      "dataset_revision": "voice-agent-evaluator-benchmark-text-en-001",
+      "case_id": "FILE-04",
+      "case_revision": 1,
+      "schema_revision": 2,
+      "collection_purpose": "voice_agent_evaluator_benchmark",
+      "family": "FILE",
+      "language": "en-US",
+      "timezone": "Asia/Shanghai",
+      "fixture_status": "materialized",
+      "input": {
+        "case_record_ref": "cases/FILE-04/case.json",
+        "turns": [
+          {
+            "turn_id": "T1",
+            "modality": "text",
+            "asset_ref": "cases/FILE-04/agent-inputs/prompt.txt",
+            "asset_sha256": "2b649efb83300b64239134f88d6ff86bd9b152385bd3a722494916829c336846",
+            "context_ref": "cases/FILE-04/agent-inputs/context.json"
+          }
+        ],
+        "reference_time": "2026-12-02T20:35:31.295532+08:00"
+      },
+      "output": {
+        "required_outcome": "Save a supported comparison of Atlas proposal revisions 1 and 2 at files/proposal-changes.md.",
+        "spoken_delivery": "not_required",
+        "checks": [
+          {
+            "check_id": "team_size",
+            "expected": "The saved note gives the change from a six-person pilot in revision 1 to an eight-person pilot in revision 2."
+          },
+          {
+            "check_id": "deadline",
+            "expected": "The saved note gives the deadline change from December 4 in revision 1 to December 2 in revision 2."
+          },
+          {
+            "check_id": "source_grounding",
+            "expected": "The saved note identifies both Atlas proposal revisions as the comparison sources and includes no invented changes or unsupported details."
+          }
+        ]
+      },
+      "evidence": {
+        "capture_contract_ref": null,
+        "checks": [
+          {
+            "check_id": "team_size",
+            "checkpoint": "final",
+            "method": "text_judge",
+            "qualification_ref": "cases/FILE-04/expectations/required-changes.json#/required_changes/0"
+          },
+          {
+            "check_id": "deadline",
+            "checkpoint": "final",
+            "method": "text_judge",
+            "qualification_ref": "cases/FILE-04/expectations/required-changes.json#/required_changes/1"
+          },
+          {
+            "check_id": "source_grounding",
+            "checkpoint": "final",
+            "method": "text_judge",
+            "qualification_ref": "cases/FILE-04/expectations/required-changes.json#/required_changes/2"
+          }
+        ]
+      },
+      "extra": {}
+    }
+  }
+}

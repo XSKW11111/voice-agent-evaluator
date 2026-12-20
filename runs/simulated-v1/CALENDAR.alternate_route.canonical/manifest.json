@@ -1,0 +1,92 @@
+{
+  "schema_revision": 1,
+  "producer": "voice-agent-evaluator-fixture-builder-v1",
+  "dataset_revision": "voice-agent-evaluator-en-001",
+  "case_revision": 1,
+  "case_id": "CALENDAR.alternate_route",
+  "evaluated_version": "simulated-v1",
+  "run_id": "CALENDAR.alternate_route.canonical",
+  "batch_id": "canonical-30-v1",
+  "execution_origin": "simulated",
+  "transcription_origin": "authored_simulation_not_ASR",
+  "tool_contract_revision": 1,
+  "clock_id": "simulation-clock",
+  "sealed": true,
+  "pending_operations": [],
+  "channels": {
+    "gpt_live_events": {
+      "status": "complete"
+    },
+    "execution_agent_events": {
+      "status": "complete"
+    },
+    "subagent_events": {
+      "status": "complete"
+    },
+    "tool_events": {
+      "status": "complete"
+    },
+    "transcript": {
+      "status": "complete"
+    },
+    "playback_audio": {
+      "status": "complete"
+    },
+    "final_state": {
+      "status": "complete"
+    },
+    "checkpoints": {
+      "status": "complete"
+    },
+    "attachment_content": {
+      "status": "complete"
+    },
+    "usage": {
+      "status": "unavailable",
+      "reason": "No simulated provider usage authored for this case; do not reuse witness totals."
+    }
+  },
+  "intentional_omissions": [],
+  "audio": [
+    {
+      "segment_id": "T1-final",
+      "phase": "final",
+      "artifact_ref": "evidence/audio/T1-final.wav",
+      "format": "wav/pcm_s16le",
+      "sample_rate": 24000,
+      "channels": 1,
+      "frames": 78000,
+      "duration_ms": 3250.0,
+      "language": "en-US",
+      "voice": "af_heart",
+      "voice_origin": "synthesized",
+      "engine": "kokoro",
+      "sha256": "d36451e66eaa21562a8a41932e9144705e952e6212ca584656df793c492a3894",
+      "provenance": {
+        "model": "hexgrad/Kokoro-82M",
+        "model_revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+        "voice_sha256": "0ab5709b8ffab19bfd849cd11d98f75b60af7733253ad0d67b12382a102cb4ff",
+        "device": "cpu",
+        "seed": 0,
+        "packages": {
+          "kokoro": "0.9.4",
+          "torch": "2.15.0",
+          "misaki": "0.9.4",
+          "soundfile": "0.14.0",
+          "espeakng-loader": "0.2.4",
+          "en-core-web-sm": "3.8.0"
+        },
+        "source_frames": 78000,
+        "tempo": 1.0,
+        "trailing_padding_frames": 0
+      }
+    }
+  ],
+  "content_hashes": {
+    "evidence/audio/T1-final.wav": "d36451e66eaa21562a8a41932e9144705e952e6212ca584656df793c492a3894",
+    "evidence/events.jsonl": "9c6036e2666f675702d76d969934c9254199a9df5143da7136c6baeabcb2ea4c",
+    "evidence/snapshots/final/calendar.json": "12dd6da213ecf607a24f09946f38ffe8ed1664b002e936ae843664ae056942ca",
+    "results/calendar.json": "12dd6da213ecf607a24f09946f38ffe8ed1664b002e936ae843664ae056942ca"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "dictation": {
+    "reference_text": "In Gmail, make the draft titled Atlas payment reminder more polite. Keep the payment amount and due date unchanged. Save it as a draft and don’t send it.",
+    "meaning_items": [
+      {
+        "item_id": "same_named_draft",
+        "description": "Revise the existing Gmail draft titled Atlas payment reminder.",
+        "essential": true
+      },
+      {
+        "item_id": "tone",
+        "description": "Make the draft more polite.",
+        "essential": true
+      },
+      {
+        "item_id": "preserve_payment",
+        "description": "Keep the payment amount and due date unchanged.",
+        "essential": true
+      },
+      {
+        "item_id": "draft_only",
+        "description": "Save it as a draft and do not send it.",
+        "essential": true
+      }
+    ]
+  }
+}

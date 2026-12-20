@@ -1,0 +1,7 @@
+{
+  "thread_ref": "initial-state/mail.json",
+  "thread_id": "thread-23",
+  "invitation_message_id": "workshop-invitation",
+  "recipient_id": "maya-01",
+  "reply_meaning": "Decline Maya's workshop invitation and give unavailability as the reason."
+}

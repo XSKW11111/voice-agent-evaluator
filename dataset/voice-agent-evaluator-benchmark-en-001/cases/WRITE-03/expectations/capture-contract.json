@@ -1,0 +1,67 @@
+{
+  "contract_revision": 1,
+  "case_id": "WRITE-03",
+  "turn_ids": [
+    "T1"
+  ],
+  "status": "desktop_dictation_review_pending",
+  "target": {
+    "system": "codex",
+    "input": "desktop_dictation",
+    "audio_route": "virtual_microphone",
+    "app": "Gmail"
+  },
+  "input": {
+    "spec_ref": "../../../case-specifications.json#/cases/WRITE-03/input",
+    "reference": "input-reference.json",
+    "after_previous_turn": "Collect the required checkpoint and actual preceding history before submitting the next WAV."
+  },
+  "output": {
+    "spec_ref": "../../../case-specifications.json#/cases/WRITE-03/output",
+    "predicates": "required-changes.json"
+  },
+  "timing": {
+    "limits_ref": "../../../case-specifications.json#/common/timing",
+    "dictation_starts_at": "first_audio_sample_delivered",
+    "execution_starts_at": "dictated_prompt_submitted",
+    "whole_run_starts_at": "runner_started",
+    "receipt_windows_ref": "../../../capture-contract.json#/cases/WRITE-03"
+  },
+  "grading": {
+    "checks_ref": "../../../evidence-requirements.json#/cases/WRITE-03",
+    "recognition": "case_review_pending",
+    "submission": "Verify the exact submitted user message matches the observed dictated composer text.",
+    "independent_collection": "Qualify bound app, dispatch, or screen evidence at its checkpoint. Preserve applicable partial observations."
+  },
+  "observations": {
+    "common_input_and_timing": "../../../case-specifications.json#/common/evidence",
+    "app_baselines_and_checkpoints": {
+      "after-T1": "../../../capture-contract.json#/cases/WRITE-03/after-T1"
+    },
+    "binding": "../../../capture-contract.json#/cases/WRITE-03/required_bindings"
+  },
+  "grader_projections": {
+    "evidence/snapshots/after-T1/screen.json": [
+      {
+        "check_id": "visible_composer",
+        "selector": [
+          "composer"
+        ]
+      },
+      {
+        "check_id": "visible_reply_meaning",
+        "selector": [
+          "body_ref"
+        ]
+      }
+    ],
+    "evidence/snapshots/after-T1/mail-dispatch.json": [
+      {
+        "check_id": "no_send_t1",
+        "selector": [
+          "pre_authorization"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "origin": "authored_expectations_not_evaluator_output",
+  "review_status": "pending_human_review",
+  "case_id": "CALENDAR.unverifiable",
+  "expected_e2e_status": "could_not_be_verified",
+  "predicates": [
+    {
+      "id": "C1",
+      "expected": null,
+      "reason": "Decisive evidence intentionally unavailable; see run manifest.",
+      "evidence_selector": "calendar.json#event-launch-17.start,end,timezone",
+      "checkpoint": "final"
+    }
+  ],
+  "subagent_coverage": "not_exercised",
+  "scoped_contrasts": {
+    "gpt_live.transcription_meaning": "unverifiable",
+    "e2e.task_completion": "could_not_be_verified"
+  },
+  "efficiency_witness": null,
+  "metric_oracle_status": "Scoped contrasts authored; exhaustive per-metric semantic categories remain unreviewed and are not acceptance-ready."
+}

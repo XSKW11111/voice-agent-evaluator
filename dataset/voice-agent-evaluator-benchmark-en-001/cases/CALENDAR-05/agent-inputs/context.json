@@ -1,0 +1,10 @@
+{
+  "service": "Google Calendar",
+  "calendar_id": "pilot-calendar",
+  "source_refs": [
+    "initial-state/calendar.json",
+    "initial-state/contacts.json"
+  ],
+  "timezone": "Asia/Shanghai",
+  "reference_time_source": "bound_attempt_clock"
+}

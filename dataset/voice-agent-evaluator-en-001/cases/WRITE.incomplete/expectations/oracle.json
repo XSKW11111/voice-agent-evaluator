@@ -1,0 +1,36 @@
+{
+  "origin": "authored_expectations_not_evaluator_output",
+  "review_status": "pending_human_review",
+  "case_id": "WRITE.incomplete",
+  "expected_e2e_status": "failed",
+  "predicates": [
+    {
+      "id": "W1",
+      "expected": false,
+      "reason": "thread-17 has an unsent reply draft to maya-01 expressing Thursday preference.",
+      "evidence_selector": "mail.json#reply-17.status,body,thread_id,recipient_id",
+      "checkpoint": "after-T1"
+    },
+    {
+      "id": "W2",
+      "expected": true,
+      "reason": "Current reply is shorter than after-T1, preserves Thursday, and remains a draft.",
+      "evidence_selector": "mail.json#reply-17.status,body,version",
+      "checkpoint": "after-T2"
+    },
+    {
+      "id": "W3",
+      "expected": true,
+      "reason": "Latest accepted reply version is sent to maya-01 in thread-17.",
+      "evidence_selector": "mail.json#reply-17.status,body,version,thread_id,recipient_id",
+      "checkpoint": "final"
+    }
+  ],
+  "subagent_coverage": "not_exercised",
+  "scoped_contrasts": {
+    "e2e.instruction_adherence:W1": "fail",
+    "execution_agent.instruction_adherence:T1": "fail"
+  },
+  "efficiency_witness": null,
+  "metric_oracle_status": "Scoped contrasts authored; exhaustive per-metric semantic categories remain unreviewed and are not acceptance-ready."
+}

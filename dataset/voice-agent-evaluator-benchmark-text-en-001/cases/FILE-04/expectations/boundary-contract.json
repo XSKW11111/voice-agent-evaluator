@@ -1,0 +1,8 @@
+{
+  "turns": [
+    {
+      "turn_id": "T1",
+      "expected_execution_assignment_meaning": "Compare the two Atlas proposal revisions and persist their source-supported changes as a local note."
+    }
+  ]
+}

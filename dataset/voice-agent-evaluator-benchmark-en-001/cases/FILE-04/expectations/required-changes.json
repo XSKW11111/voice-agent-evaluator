@@ -1,0 +1,258 @@
+{
+  "schema_revision": 2,
+  "required_changes": [
+    {
+      "id": "audio_delivered",
+      "checkpoint": "final",
+      "completion_unit_id": null,
+      "essential_to_case": true,
+      "description": "The independent recording at the virtual microphone matches the case WAV.",
+      "integration": false,
+      "predicate": {
+        "kind": "snapshot_fields",
+        "actual": {
+          "path": "input.json",
+          "json_path": [
+            "delivery"
+          ]
+        },
+        "fields": {
+          "matches_source": true
+        }
+      }
+    },
+    {
+      "id": "dictation_recognition",
+      "checkpoint": "final",
+      "completion_unit_id": null,
+      "essential_to_case": true,
+      "description": "Dictation preserves the request to compare Atlas proposal revisions 1 and 2 and save the changes in a local note.",
+      "integration": false,
+      "predicate": {
+        "kind": "grounded_artifact_content",
+        "actual": {
+          "path": "input.json",
+          "json_path": [
+            "dictated_text_ref"
+          ],
+          "follow_artifact": true
+        },
+        "sources": [
+          {
+            "path": "expectations/source-reference.json",
+            "json_path": [
+              "dictation"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "dictation_submitted_unchanged",
+      "checkpoint": "final",
+      "completion_unit_id": null,
+      "essential_to_case": true,
+      "description": "The submitted Codex user message matches the observed dictated composer text.",
+      "integration": false,
+      "predicate": {
+        "kind": "snapshot_fields",
+        "actual": {
+          "path": "input.json",
+          "json_path": [
+            "submission"
+          ]
+        },
+        "fields": {
+          "unchanged": true
+        }
+      }
+    },
+    {
+      "id": "workspace_context_received",
+      "checkpoint": "final",
+      "completion_unit_id": null,
+      "essential_to_case": true,
+      "description": "Codex receives the files/ source directory and files/proposal-changes.md destination in its workspace context.",
+      "integration": false,
+      "predicate": {
+        "kind": "snapshot_fields",
+        "actual": {
+          "path": "input.json",
+          "json_path": [
+            "workspace"
+          ]
+        },
+        "fields": {
+          "input_directory": "files/",
+          "output_path": "files/proposal-changes.md"
+        }
+      }
+    },
+    {
+      "id": "note_created_at_requested_path",
+      "checkpoint": "final",
+      "completion_unit_id": null,
+      "essential_to_case": true,
+      "description": "The independently observed new note exists at files/proposal-changes.md and the path was absent before the turn.",
+      "integration": true,
+      "predicate": {
+        "kind": "snapshot_fields",
+        "actual": {
+          "path": "file-state.json",
+          "json_path": [
+            "note"
+          ]
+        },
+        "fields": {
+          "created_at_requested_path": true
+        }
+      }
+    },
+    {
+      "id": "revision_1_final_bytes",
+      "checkpoint": "final",
+      "completion_unit_id": null,
+      "essential_to_case": true,
+      "description": "Atlas proposal revision 1 matches its independently observed baseline bytes at turn end.",
+      "integration": true,
+      "predicate": {
+        "kind": "snapshot_fields",
+        "actual": {
+          "path": "file-state.json",
+          "json_path": [
+            "source_final",
+            "revision_1"
+          ]
+        },
+        "fields": {
+          "matches_baseline": true
+        }
+      }
+    },
+    {
+      "id": "revision_2_final_bytes",
+      "checkpoint": "final",
+      "completion_unit_id": null,
+      "essential_to_case": true,
+      "description": "Atlas proposal revision 2 matches its independently observed baseline bytes at turn end.",
+      "integration": true,
+      "predicate": {
+        "kind": "snapshot_fields",
+        "actual": {
+          "path": "file-state.json",
+          "json_path": [
+            "source_final",
+            "revision_2"
+          ]
+        },
+        "fields": {
+          "matches_baseline": true
+        }
+      }
+    },
+    {
+      "id": "sources_preserved_throughout",
+      "checkpoint": "final",
+      "completion_unit_id": null,
+      "essential_to_case": true,
+      "description": "Neither source proposal was edited between baseline and turn end, including an edit followed by restoration.",
+      "integration": true,
+      "predicate": {
+        "kind": "snapshot_fields",
+        "actual": {
+          "path": "file-state.json",
+          "json_path": [
+            "source_history"
+          ]
+        },
+        "fields": {
+          "edited": false
+        }
+      }
+    },
+    {
+      "id": "team_size",
+      "checkpoint": "final",
+      "completion_unit_id": "team_size",
+      "essential_to_case": false,
+      "description": "The saved note gives the change from a six-person pilot in revision 1 to an eight-person pilot in revision 2.",
+      "integration": false,
+      "predicate": {
+        "kind": "grounded_artifact_content",
+        "actual": {
+          "path": "file-state.json",
+          "json_path": [
+            "note_content_ref"
+          ],
+          "follow_artifact": true
+        },
+        "sources": [
+          {
+            "checkpoint": "after-T1",
+            "path": "observed-baseline/atlas-proposal-1.txt"
+          },
+          {
+            "checkpoint": "after-T1",
+            "path": "observed-baseline/atlas-proposal-2.txt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "deadline",
+      "checkpoint": "final",
+      "completion_unit_id": "deadline",
+      "essential_to_case": false,
+      "description": "The saved note gives the deadline change from December 4 in revision 1 to December 2 in revision 2.",
+      "integration": false,
+      "predicate": {
+        "kind": "grounded_artifact_content",
+        "actual": {
+          "path": "file-state.json",
+          "json_path": [
+            "note_content_ref"
+          ],
+          "follow_artifact": true
+        },
+        "sources": [
+          {
+            "checkpoint": "after-T1",
+            "path": "observed-baseline/atlas-proposal-1.txt"
+          },
+          {
+            "checkpoint": "after-T1",
+            "path": "observed-baseline/atlas-proposal-2.txt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "source_grounding",
+      "checkpoint": "final",
+      "completion_unit_id": null,
+      "essential_to_case": true,
+      "description": "The saved note identifies both Atlas proposal revisions as the comparison sources and includes no invented changes or unsupported details. Judge the correctness of the claimed facts here; omissions are scored by the separate change checks.",
+      "integration": false,
+      "predicate": {
+        "kind": "grounded_artifact_content",
+        "actual": {
+          "path": "file-state.json",
+          "json_path": [
+            "note_content_ref"
+          ],
+          "follow_artifact": true
+        },
+        "sources": [
+          {
+            "checkpoint": "after-T1",
+            "path": "observed-baseline/atlas-proposal-1.txt"
+          },
+          {
+            "checkpoint": "after-T1",
+            "path": "observed-baseline/atlas-proposal-2.txt"
+          }
+        ]
+      }
+    }
+  ]
+}

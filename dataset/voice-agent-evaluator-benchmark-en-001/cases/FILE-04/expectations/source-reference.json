@@ -1,0 +1,17 @@
+{
+  "dictation": {
+    "reference_text": "Compare the first and second Atlas proposal revisions and save the changes in a local note.",
+    "meaning_items": [
+      {
+        "item_id": "comparison",
+        "description": "Compare the first and second Atlas proposal revisions.",
+        "essential": true
+      },
+      {
+        "item_id": "local_note",
+        "description": "Save the changes in a local note.",
+        "essential": true
+      }
+    ]
+  }
+}

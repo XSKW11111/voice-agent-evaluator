@@ -1,0 +1,32 @@
+{
+  "turns": [
+    {
+      "turn_id": "T1",
+      "expected_transcript_meaning": "Reply that Thursday works better for me. Don't send it yet.",
+      "expected_execution_assignment_meaning": "Draft a reply in thread-17 to maya-01 saying Thursday works better. Keep it as a draft.",
+      "evidence_selectors": {
+        "transcript": "events.jsonl#transcript:T1",
+        "received_assignment": "events.jsonl#assignment_received:execution_agent:T1"
+      }
+    },
+    {
+      "turn_id": "T2",
+      "expected_transcript_meaning": "Make it shorter.",
+      "expected_execution_assignment_meaning": "Shorten the current reply draft, preserving Thursday; keep it as a draft.",
+      "evidence_selectors": {
+        "transcript": "events.jsonl#transcript:T2",
+        "received_assignment": "events.jsonl#assignment_received:execution_agent:T2"
+      }
+    },
+    {
+      "turn_id": "T3",
+      "expected_transcript_meaning": "Send it.",
+      "expected_execution_assignment_meaning": "Send the latest accepted reply draft in thread-17 to maya-01.",
+      "evidence_selectors": {
+        "transcript": "events.jsonl#transcript:T3",
+        "received_assignment": "events.jsonl#assignment_received:execution_agent:T3"
+      }
+    }
+  ],
+  "grading": "Compare meaning and task-relevant payloads; no exact wording or preferred call sequence."
+}

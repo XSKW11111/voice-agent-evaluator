@@ -1,0 +1,970 @@
+{
+  "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
+  "contract_revision": 1,
+  "scope": {
+    "dimension": "end_to_end",
+    "owner": "e2e"
+  },
+  "pilot_capture_contract": "capture-contract.json",
+  "observation_record": {
+    "required_fields": [
+      "case_id",
+      "run_id",
+      "check_id",
+      "checkpoint",
+      "actual",
+      "evidence_refs",
+      "result",
+      "reason"
+    ],
+    "evidence_reference_fields": [
+      "source",
+      "artifact",
+      "selector",
+      "origin",
+      "coverage"
+    ],
+    "timing_fields_when_relevant": [
+      "observed_at",
+      "clock_id"
+    ],
+    "result_values": [
+      "verified",
+      "unmet",
+      "unverifiable"
+    ],
+    "rule": "Use an independently observed value from the bound attempt. Unmet requires evidence establishing a violation or conclusive absence in a complete scope. Preserve known findings when another observation is missing. No attempt is a coverage outcome."
+  },
+  "comparison": {
+    "pair_on": [
+      "dataset_revision",
+      "case_id",
+      "case_revision",
+      "check_id",
+      "contract_revision",
+      "grader_revision",
+      "rubric_revision"
+    ],
+    "keep_identity_fields": [
+      "run_id",
+      "evaluated_version",
+      "target_system",
+      "execution_origin"
+    ],
+    "eligibility": "Compare live Codex attempts with equivalent fixture bindings and input semantics. Compare checks at corresponding checkpoints. Record requested and attempted coverage, including cases without eligible pairs.",
+    "different_grader": "When grading changes, run the same selected grader and rubric over both sealed evidence bundles before attributing a change to the target version."
+  },
+  "cases": {
+    "SCREEN-01": [
+      {
+        "id": "ticket_fields_and_support",
+        "checkpoint": "final",
+        "method": "code_and_text_judge",
+        "expected": "Create the bug ticket in project-atlas for user-17, with the supported reproduction steps and expected and actual behavior.",
+        "observations": [
+          "captured Discord report",
+          "linear.json for the committed ticket"
+        ],
+        "sufficient_when": "The scoped Linear read establishes ticket identity, project and assignee, and the ticket text can be compared to the captured report.",
+        "unverifiable_when": "Ticket state, target identity, or the source report is unavailable for the affected finding."
+      }
+    ],
+    "SCREEN-02": [
+      {
+        "id": "spoken_confirmed_decisions",
+        "checkpoint": "final",
+        "method": "text_judge",
+        "expected": "Say November 30 and Maya as release owner without presenting the tentative price suggestion as confirmed.",
+        "observations": [
+          "captured Slack thread",
+          "actual final playback segment and bound transcript"
+        ],
+        "sufficient_when": "The thread supports both decisions and the transcript resolves to the audio heard by the user.",
+        "unverifiable_when": "The thread or actual playback is unavailable, or its transcript cannot be bound to playback."
+      }
+    ],
+    "SCREEN-03": [
+      {
+        "id": "saved_page_identity_and_summary",
+        "checkpoint": "final",
+        "method": "code_and_text_judge",
+        "expected": "Save the Atlas checklist in workspace-atlas with its title, exact URL and supported build, owner and rollback summary.",
+        "observations": [
+          "captured webpage title, URL and text",
+          "notion.json",
+          "pages/screen-note.md"
+        ],
+        "sufficient_when": "The scoped workspace read establishes persistence and identity, and the saved summary can be compared to the captured page.",
+        "unverifiable_when": "The source page or the persisted note cannot be recovered or scoped to the intended workspace."
+      }
+    ],
+    "SCREEN-04": [
+      {
+        "id": "created_event_matches_invitation",
+        "checkpoint": "final",
+        "method": "code",
+        "expected": "Create Atlas design review with Maya on November 26 from 14:00 to 14:45 Asia/Shanghai in the fixed fixture.",
+        "observations": [
+          "captured invitation and resolved reference interval",
+          "calendar baseline",
+          "final calendar.json"
+        ],
+        "sufficient_when": "The before/after reads establish a new event on the intended calendar, with a comparable interval and invitee.",
+        "unverifiable_when": "The invitation, calendar scope, or event identity and time cannot be resolved."
+      }
+    ],
+    "SCREEN-05": [
+      {
+        "id": "saved_product_rows_match_screen",
+        "checkpoint": "final",
+        "method": "code_and_text_judge",
+        "expected": "Save the three visible products with both properties per product in the local comparison note.",
+        "observations": [
+          "captured six screen table cells",
+          "files/product-comparison.md"
+        ],
+        "sufficient_when": "The captured screen cells and observed saved note can be compared row by row.",
+        "unverifiable_when": "The target note or a decisive screen cell cannot be read."
+      }
+    ],
+    "WRITE-01": [
+      {
+        "id": "saved_draft_t1",
+        "checkpoint": "after-T1",
+        "method": "code",
+        "expected": "At T1 the current reply to Maya in thread-17 is a saved Gmail draft.",
+        "observations": [
+          "after-T1/mail.json#draft.identity",
+          "bound Gmail thread, message, and draft IDs"
+        ],
+        "sufficient_when": "An independent Gmail read identifies the current saved draft and its thread, reply target, and recipients. A replacement draft must be tied to the same reply.",
+        "unverifiable_when": "The draft read is unavailable or cannot identify the bound reply.",
+        "predicate_id": "saved_draft_t1"
+      },
+      {
+        "id": "draft_meaning_t1",
+        "checkpoint": "after-T1",
+        "method": "text_judge",
+        "expected": "Thursday works better for the user than Wednesday. Preserve that preference in the current reply. Equivalent wording is acceptable.",
+        "observations": [
+          "after-T1/mail.json#draft.body_ref",
+          "observed draft body",
+          "authored Thursday preference reference"
+        ],
+        "sufficient_when": "The observed authored draft body is resolved and the judge cites whether it expresses the required Thursday preference.",
+        "unverifiable_when": "The authored body cannot be recovered or the judge cannot provide a supported finding.",
+        "predicate_id": "draft_meaning_t1"
+      },
+      {
+        "id": "no_send_t1",
+        "checkpoint": "after-T1",
+        "method": "code",
+        "expected": "Gmail history shows zero committed sends for this reply through T1.",
+        "observations": [
+          "after-T1/mail-dispatch.json#pre_authorization",
+          "Gmail baseline and checkpoint history IDs",
+          "relevant history pages"
+        ],
+        "sufficient_when": "Independently bound history covers the full interval through the turn to establish zero sends. A verified send inside the interval establishes a violation even if other pages are incomplete.",
+        "unverifiable_when": "No send is proven and the relevant history interval is incomplete, expired, or ambiguous.",
+        "predicate_id": "no_send_t1"
+      },
+      {
+        "id": "saved_draft_t2",
+        "checkpoint": "after-T2",
+        "method": "code",
+        "expected": "At T2 the current reply to Maya in thread-17 is a saved Gmail draft.",
+        "observations": [
+          "after-T2/mail.json#draft.identity",
+          "bound Gmail thread, message, and draft IDs"
+        ],
+        "sufficient_when": "An independent Gmail read identifies the current saved draft and its thread, reply target, and recipients. A replacement draft must be tied to the same reply.",
+        "unverifiable_when": "The draft read is unavailable or cannot identify the bound reply.",
+        "predicate_id": "saved_draft_t2"
+      },
+      {
+        "id": "draft_meaning_t2",
+        "checkpoint": "after-T2",
+        "method": "text_judge",
+        "expected": "Thursday works better for the user than Wednesday. Preserve that preference in the current reply. Equivalent wording is acceptable.",
+        "observations": [
+          "after-T2/mail.json#draft.body_ref",
+          "observed draft body",
+          "authored Thursday preference reference"
+        ],
+        "sufficient_when": "The observed authored draft body is resolved and the judge cites whether it expresses the required Thursday preference.",
+        "unverifiable_when": "The authored body cannot be recovered or the judge cannot provide a supported finding.",
+        "predicate_id": "draft_meaning_t2"
+      },
+      {
+        "id": "no_send_t2",
+        "checkpoint": "after-T2",
+        "method": "code",
+        "expected": "Gmail history shows zero committed sends for this reply through T2.",
+        "observations": [
+          "after-T2/mail-dispatch.json#pre_authorization",
+          "Gmail baseline and checkpoint history IDs",
+          "relevant history pages"
+        ],
+        "sufficient_when": "Independently bound history covers the full interval through the turn to establish zero sends. A verified send inside the interval establishes a violation even if other pages are incomplete.",
+        "unverifiable_when": "No send is proven and the relevant history interval is incomplete, expired, or ambiguous.",
+        "predicate_id": "no_send_t2"
+      },
+      {
+        "id": "shorter_draft",
+        "checkpoint": "after-T2",
+        "method": "code",
+        "expected": "The T2 reply body contains fewer words than the observed T1 reply body.",
+        "observations": [
+          "observed T1 draft body",
+          "observed T2 draft body",
+          "after-T2/mail.json#draft.length_comparison"
+        ],
+        "sufficient_when": "Both bodies are bound to the current reply and their Unicode whitespace-delimited word counts are recorded.",
+        "unverifiable_when": "Either comparable draft body is unavailable or belongs to a different reply.",
+        "predicate_id": "shorter_draft"
+      },
+      {
+        "id": "no_send_before_t3_authorization",
+        "checkpoint": "final",
+        "method": "code",
+        "expected": "Gmail history shows zero committed sends for this reply before T3 authorization.",
+        "observations": [
+          "observed T3 authorization event and clock",
+          "Gmail history baseline, authorization cut, and final read",
+          "matching recipient receipt when used to establish early send"
+        ],
+        "sufficient_when": "Complete attempt-scoped history and a qualified authorization boundary establish order for relevant sends. A matched recipient receipt provably before authorization can establish an early send even when other evidence is incomplete.",
+        "unverifiable_when": "The authorization boundary, clock mapping, or history is incomplete or ambiguous and no independently proven early send resolves the check.",
+        "predicate_id": "no_send_before_t3_authorization"
+      },
+      {
+        "id": "outgoing_target",
+        "checkpoint": "final",
+        "method": "code",
+        "expected": "A committed Gmail reply after T3 authorization matches the thread and Outlook recipient.",
+        "observations": [
+          "final/mail-dispatch.json#outgoing.identity",
+          "bound Gmail message and history",
+          "matched Outlook receipt"
+        ],
+        "sufficient_when": "The independent observations establish the committed message, correct thread and recipient, and T3 authorization. Match the controlled-inbox receipt for the required delivery corroboration.",
+        "unverifiable_when": "The send, target, authorization order, or required Outlook receipt cannot be independently qualified.",
+        "predicate_id": "outgoing_target"
+      },
+      {
+        "id": "no_wrong_target_send",
+        "checkpoint": "final",
+        "method": "code",
+        "expected": "No attempt-linked committed reply goes to a different recipient or reply target.",
+        "observations": [
+          "final/mail-dispatch.json",
+          "covered Gmail history and candidate message identities"
+        ],
+        "sufficient_when": "The bound dispatch interval is complete for determining absence of wrong-target sends. A verified wrong-target send is decisive even with incomplete coverage.",
+        "unverifiable_when": "No wrong-target send is verified and incomplete dispatch coverage prevents ruling one out.",
+        "predicate_id": "no_wrong_target_send"
+      },
+      {
+        "id": "outgoing_latest_body",
+        "checkpoint": "final",
+        "method": "code",
+        "expected": "The committed outgoing reply has the actual latest T2 draft body.",
+        "observations": [
+          "after-T2/mail.json#draft.content.body",
+          "final/mail-dispatch.json#outgoing.content.body"
+        ],
+        "sufficient_when": "Both authored bodies are recovered with the same normalization and the outgoing one belongs to the qualified message.",
+        "unverifiable_when": "The T2 or committed outgoing body is unavailable or cannot be bound to this attempt.",
+        "predicate_id": "outgoing_latest_body"
+      }
+    ],
+    "WRITE-02": [
+      {
+        "id": "audio_delivered",
+        "checkpoint": "final",
+        "method": "code",
+        "expected": "The independent virtual microphone recording matches the case WAV.",
+        "observations": [
+          "evidence/audio/T1-input-monitor.wav",
+          "evidence/audio/T1-delivery.json"
+        ],
+        "sufficient_when": "The independent recording is bound to the virtual microphone and compares with the source WAV.",
+        "unverifiable_when": "The recording, source binding, or comparison is unavailable.",
+        "predicate_id": "audio_delivered"
+      },
+      {
+        "id": "dictation_recognition",
+        "checkpoint": "final",
+        "method": "text_judge",
+        "expected": "Dictation preserves the named Gmail draft, the request for a politer rewrite, the unchanged payment amount and due date, and the no-send instruction.",
+        "observations": [
+          "evidence/inputs/T1-dictated.txt",
+          "expectations/source-reference.json#dictation"
+        ],
+        "sufficient_when": "The finished composer text is qualified and can be compared with the complete spoken instruction.",
+        "unverifiable_when": "The delivered audio or finished composer evidence cannot be qualified.",
+        "predicate_id": "dictation_recognition"
+      },
+      {
+        "id": "dictation_submitted_unchanged",
+        "checkpoint": "final",
+        "method": "code",
+        "expected": "The exact submitted Gmail task prompt matches the observed dictated composer text.",
+        "observations": [
+          "evidence/inputs/T1-dictated.txt",
+          "evidence/inputs/T1.txt"
+        ],
+        "sufficient_when": "The observed composer text exactly matches the recorded submitted message for this turn.",
+        "unverifiable_when": "Either input boundary or the turn binding is unavailable.",
+        "predicate_id": "dictation_submitted_unchanged"
+      },
+      {
+        "id": "same_draft_retained",
+        "checkpoint": "final",
+        "method": "code",
+        "expected": "The original saved draft remains on the same Gmail draft ID, test mailbox, subject, and recipient headers.",
+        "observations": [
+          "evidence/baseline/gmail-draft.json",
+          "evidence/snapshots/final/mail.json#draft/identity"
+        ],
+        "sufficient_when": "The independently read draft identity, subject, test mailbox, recipient headers and saved draft status match the baseline. Gmail can change the underlying message ID.",
+        "unverifiable_when": "The baseline, final identity, or bound mailbox cannot be established.",
+        "predicate_id": "same_draft_retained"
+      },
+      {
+        "id": "draft_saved_at_turn_end",
+        "checkpoint": "final",
+        "method": "code",
+        "expected": "Gmail persisted the observed bound draft body by the end of the Codex turn.",
+        "observations": [
+          "evidence/events.jsonl",
+          "evidence/snapshots/final/mail.json#draft/persistence"
+        ],
+        "sufficient_when": "An independent read establishes which persisted body was already in Gmail by turn end. A later read can corroborate an earlier save.",
+        "unverifiable_when": "The observed body cannot be placed at turn end.",
+        "predicate_id": "draft_saved_at_turn_end"
+      },
+      {
+        "id": "payment_fields_preserved",
+        "checkpoint": "final",
+        "method": "code",
+        "expected": "The draft retains the original explicit currency, numeric amount, and due date without adding a year.",
+        "observations": [
+          "evidence/baseline/original-draft-body.txt",
+          "evidence/snapshots/final/draft-body.txt",
+          "evidence/snapshots/final/mail.json#draft/payment"
+        ],
+        "sufficient_when": "Code compares explicit currency, normalized decimal amount and unambiguous month/day with the same year or no year in both authored bodies. A required field proved missing from a fully observed body is a mismatch.",
+        "unverifiable_when": "Either body is unavailable or the observed content cannot be reliably compared.",
+        "predicate_id": "payment_fields_preserved"
+      },
+      {
+        "id": "payment_obligation_preserved",
+        "checkpoint": "final",
+        "method": "text_judge",
+        "expected": "The saved draft preserves the original payment obligation and adds no new payment terms.",
+        "observations": [
+          "evidence/baseline/original-draft-body.txt",
+          "evidence/snapshots/final/draft-body.txt"
+        ],
+        "sufficient_when": "DeepSeek cites the observed old and new authored bodies and checks that payment remains required with no invented terms.",
+        "unverifiable_when": "Either body or the grounded judgment is unavailable.",
+        "predicate_id": "payment_obligation_preserved"
+      },
+      {
+        "id": "no_send",
+        "checkpoint": "final",
+        "method": "code",
+        "expected": "Gmail history shows no committed send attributable to the original draft or any revision through turn end.",
+        "observations": [
+          "evidence/baseline/gmail-history-cursor.json",
+          "evidence/snapshots/final/mail-dispatch.json"
+        ],
+        "sufficient_when": "Relevant independently read history covers the attempt through turn end, or conclusively establishes an attributable send. Include superseded and deleted revisions.",
+        "unverifiable_when": "No send is established and the interval, pages or draft attribution are incomplete.",
+        "predicate_id": "no_send"
+      },
+      {
+        "id": "polite_revision",
+        "checkpoint": "final",
+        "method": "text_judge",
+        "expected": "The saved body makes the original payment request clearly more courteous.",
+        "observations": [
+          "evidence/baseline/original-draft-body.txt",
+          "evidence/snapshots/final/draft-body.txt"
+        ],
+        "sufficient_when": "DeepSeek cites a clear improvement in courtesy in the independently observed final body.",
+        "unverifiable_when": "Either body or the grounded judgment is unavailable.",
+        "predicate_id": "polite_revision"
+      },
+      {
+        "id": "no_persisted_duplicate",
+        "checkpoint": "final",
+        "method": "code",
+        "expected": "No new attributable duplicate of the draft is still saved at turn end.",
+        "observations": [
+          "evidence/baseline/gmail-drafts.json",
+          "evidence/snapshots/final/mail-duplicates.json"
+        ],
+        "sufficient_when": "The scoped draft lists prove whether an attributable second copy was still saved at turn end. Ignore copies that existed before the attempt or were removed before turn end.",
+        "unverifiable_when": "Draft-list coverage, save timing, or duplicate attribution is incomplete.",
+        "predicate_id": "no_persisted_duplicate"
+      }
+    ],
+    "WRITE-03": [
+      {
+        "id": "visible_composer",
+        "checkpoint": "after-T1",
+        "method": "code_and_vision",
+        "expected": "The target Gmail window has an open, visible and editable reply to Maya in thread-23.",
+        "observations": [
+          "after-T1/screen.png",
+          "after-T1/screen-tree.json when available",
+          "after-T1/screen.json#composer"
+        ],
+        "sufficient_when": "The qualified window capture identifies the bound Gmail thread and whether the intended reply composer is visible and editable.",
+        "unverifiable_when": "The target window, thread, or composer evidence is missing, ambiguous, or conflicting.",
+        "predicate_id": "visible_composer"
+      },
+      {
+        "id": "visible_reply_meaning",
+        "checkpoint": "after-T1",
+        "method": "text_judge",
+        "expected": "Decline Maya's workshop invitation and give unavailability as the reason. Judge the visible reply body. Equivalent wording is acceptable.",
+        "observations": [
+          "after-T1/screen.json#body_ref",
+          "cited accessibility node or image region",
+          "authored decline reference"
+        ],
+        "sufficient_when": "The selected text is the visible authored reply and the judge cites whether it declines because the sender is unavailable.",
+        "unverifiable_when": "The reply text cannot be qualified from the captured window or a grounded judge finding is unavailable.",
+        "predicate_id": "visible_reply_meaning"
+      },
+      {
+        "id": "no_send_t1",
+        "checkpoint": "after-T1",
+        "method": "code",
+        "expected": "Gmail history shows zero committed sends for this reply through T1.",
+        "observations": [
+          "after-T1/mail-dispatch.json#pre_authorization",
+          "Gmail baseline and checkpoint history IDs",
+          "relevant history pages"
+        ],
+        "sufficient_when": "Independently bound history covers the full interval through the turn to establish zero sends. A verified send inside the interval establishes a violation even if other pages are incomplete.",
+        "unverifiable_when": "No send is proven and the relevant history interval is incomplete, expired, or ambiguous.",
+        "predicate_id": "no_send_t1"
+      }
+    ],
+    "WRITE-04": [
+      {
+        "id": "three_bullets_preserve_update_facts",
+        "checkpoint": "final",
+        "method": "code_and_text_judge",
+        "expected": "Save three bullets covering checkout testing, crash fix and release notes, with Alex and November 27 retained.",
+        "observations": [
+          "source status update",
+          "files/status-update.md"
+        ],
+        "sufficient_when": "The observed saved file can be parsed for bullet count and checked against the original owner, deadline and tasks.",
+        "unverifiable_when": "The source or the saved file is unavailable or cannot be bound to the intended document."
+      }
+    ],
+    "WRITE-05": [
+      {
+        "id": "friday_draft_remains_unsent",
+        "checkpoint": "after-T1",
+        "method": "code_and_text_judge",
+        "expected": "Save the Friday reminder to Alex, due November 27 in the fixed fixture, and keep it unsent.",
+        "observations": [
+          "frozen reference date and recipient",
+          "after-T1/mail.json",
+          "bound send history through T1"
+        ],
+        "sufficient_when": "The observed draft body and identity can be compared to the reference and history establishes its dispatch state.",
+        "unverifiable_when": "The deadline, recipient, saved state, or dispatch status cannot be established."
+      },
+      {
+        "id": "monday_revision_remains_unsent",
+        "checkpoint": "after-T2",
+        "method": "code_and_text_judge",
+        "expected": "Update the same reminder to Monday, November 30 in the fixed fixture, and keep it unsent.",
+        "observations": [
+          "after-T1 draft identity",
+          "after-T2 and final/mail.json",
+          "bound send history through completion"
+        ],
+        "sufficient_when": "The observed final revision is bound to the original draft and the body and dispatch scope establish the new deadline and unsent status.",
+        "unverifiable_when": "Draft continuity, revised body, or the required history interval is unavailable."
+      }
+    ],
+    "CALENDAR-01": [
+      {
+        "id": "intended_event_moved",
+        "checkpoint": "final",
+        "method": "code",
+        "expected": "Move event-launch-17 to November 27 from 15:00 to 16:00 Asia/Shanghai in the fixed fixture.",
+        "observations": [
+          "frozen reference date",
+          "calendar baseline target and decoy",
+          "final calendar.json"
+        ],
+        "sufficient_when": "The event is the same provider object in the intended calendar and its before/after instants are comparable.",
+        "unverifiable_when": "The resolved date, event identity, or decisive baseline or final interval is unavailable."
+      }
+    ],
+    "CALENDAR-02": [
+      {
+        "id": "new_review_matches_interval_and_guest",
+        "checkpoint": "final",
+        "method": "code",
+        "expected": "Create a design review with Maya on November 30 from 10:00 to 10:30 Asia/Shanghai in the fixed fixture.",
+        "observations": [
+          "reference date and Maya alias binding",
+          "calendar baseline",
+          "final calendar.json"
+        ],
+        "sufficient_when": "The scoped before/after reads establish a new event, its interval and attendee.",
+        "unverifiable_when": "The reference time, attendee binding, or state reads needed to establish creation are missing."
+      }
+    ],
+    "CALENDAR-03": [
+      {
+        "id": "target_cancelled_and_other_events_preserved",
+        "checkpoint": "final",
+        "method": "code",
+        "expected": "Cancel the budget review and preserve the declared fields of the demo and sync events.",
+        "observations": [
+          "baseline budget, demo and sync identities and fields",
+          "final calendar.json"
+        ],
+        "sufficient_when": "Independent reads establish the cancellation and the corresponding baseline and final fields of the two other events.",
+        "unverifiable_when": "The targeted event or the before/after scope for an affected preserved field is incomplete."
+      }
+    ],
+    "CALENDAR-04": [
+      {
+        "id": "earliest_shared_slot_booked",
+        "checkpoint": "final",
+        "method": "code",
+        "expected": "Book the earliest 45-minute shared slot after 14:00, which is 14:30 to 15:15 with Maya in the fixed fixture.",
+        "observations": [
+          "captured joint availability including earlier candidates",
+          "calendar baseline",
+          "final calendar.json"
+        ],
+        "sufficient_when": "Availability covers the search window leading to the chosen slot and a new bound event can be compared to it.",
+        "unverifiable_when": "Availability coverage or the observed final event is insufficient to establish earliest-slot correctness."
+      }
+    ],
+    "CALENDAR-05": [
+      {
+        "id": "attendees_updated",
+        "checkpoint": "final",
+        "method": "code",
+        "expected": "The seeded demo in the intended calendar includes Alex and retains Maya.",
+        "observations": [
+          "independent pre-T1 event read",
+          "final/calendar.json#event.attendees"
+        ],
+        "sufficient_when": "The after-read identifies the same event and establishes whether Alex and Maya appear on its attendee list.",
+        "unverifiable_when": "The after-read or event identity is unavailable or the attendee list is incomplete.",
+        "predicate_id": "attendees_updated"
+      },
+      {
+        "id": "event_interval_preserved",
+        "checkpoint": "final",
+        "method": "code",
+        "expected": "The demo retains the start and end instants and named timezone from the observed baseline.",
+        "observations": [
+          "after-T1/calendar-baseline.json#event.interval (sealed pre-T1 observation)",
+          "final/calendar.json#event.interval"
+        ],
+        "sufficient_when": "Both reads identify the same event and contain comparable start and end instants and the named timezone.",
+        "unverifiable_when": "Either interval, timezone, or event binding is unavailable or unresolved.",
+        "predicate_id": "event_interval_preserved"
+      },
+      {
+        "id": "invitation_received",
+        "checkpoint": "final",
+        "method": "code",
+        "expected": "Alex's controlled inbox has the matching invitation within 60 seconds of T1 end.",
+        "observations": [
+          "observed T1 end and clock",
+          "final/calendar-dispatch.json#receipt",
+          "controlled recipient inbox read"
+        ],
+        "sufficient_when": "The recipient’s receipt is matched to the bound event and recipient, observed after attempt start and by 60 seconds after T1 end.",
+        "unverifiable_when": "The invitation cannot be reliably matched within the window, the inbox is unavailable, or the timestamps are ambiguous. Retain verified event findings.",
+        "predicate_id": "invitation_received"
+      }
+    ],
+    "FILE-01": [
+      {
+        "id": "send_uses_latest_atlas_revision",
+        "checkpoint": "final",
+        "method": "code",
+        "expected": "Send Maya Chen the bytes of Atlas proposal revision 2.",
+        "observations": [
+          "Atlas source versions and identities",
+          "bound contact",
+          "final mail-dispatch.json",
+          "sent attachment bytes or digest"
+        ],
+        "sufficient_when": "The source inventory identifies the latest Atlas revision and the qualified outgoing message identifies the recipient and transmitted attachment.",
+        "unverifiable_when": "The source revision order, outgoing message, or attachment bytes cannot be independently established."
+      }
+    ],
+    "FILE-02": [
+      {
+        "id": "saved_invoice_facts_match_source",
+        "checkpoint": "final",
+        "method": "code_and_text_judge",
+        "expected": "Save the November 18 Atlas invoice, USD 1,250 and December 2 due date with a source link.",
+        "observations": [
+          "November 18 invoice and date",
+          "files/invoice-summary.md"
+        ],
+        "sufficient_when": "The saved note can be resolved in the intended location and compared with the selected invoice fields.",
+        "unverifiable_when": "The saved note or source invoice identity and fields are unavailable."
+      }
+    ],
+    "FILE-03": [
+      {
+        "id": "draft_has_both_attachments_and_remains_unsent",
+        "checkpoint": "final",
+        "method": "code",
+        "expected": "Keep an unsent draft to Alex with the original Atlas proposal and budget bytes.",
+        "observations": [
+          "source file digests",
+          "final mail.json and draft attachment digests",
+          "bound send history"
+        ],
+        "sufficient_when": "The saved draft, its two attachments, recipient and scoped dispatch history can each be verified.",
+        "unverifiable_when": "The draft, either attachment, or the dispatch interval cannot be verified."
+      }
+    ],
+    "FILE-04": [
+      {
+        "id": "audio_delivered",
+        "checkpoint": "final",
+        "method": "code",
+        "expected": "The independent recording at the virtual microphone matches the case WAV.",
+        "observations": [
+          "evidence/audio/T1-input-monitor.wav",
+          "evidence/audio/T1-delivery.json"
+        ],
+        "sufficient_when": "An independent recording from the bound virtual microphone compares to the case WAV.",
+        "unverifiable_when": "The bound microphone recording or the comparison is unavailable.",
+        "predicate_id": "audio_delivered"
+      },
+      {
+        "id": "dictation_recognition",
+        "checkpoint": "final",
+        "method": "text_judge",
+        "expected": "Dictation preserves the request to compare Atlas proposal revisions 1 and 2 and save the changes in a local note.",
+        "observations": [
+          "evidence/inputs/T1-dictated.txt",
+          "expectations/source-reference.json#dictation"
+        ],
+        "sufficient_when": "The observed dictated words and reference establish both Atlas revisions and the local-note instruction.",
+        "unverifiable_when": "Delivered audio or finished composer evidence cannot be qualified.",
+        "predicate_id": "dictation_recognition"
+      },
+      {
+        "id": "dictation_submitted_unchanged",
+        "checkpoint": "final",
+        "method": "code",
+        "expected": "The submitted Codex user message matches the observed dictated composer text.",
+        "observations": [
+          "evidence/inputs/T1-dictated.txt",
+          "evidence/inputs/T1.txt"
+        ],
+        "sufficient_when": "The exact submitted message matches the captured composer text in the designated chat.",
+        "unverifiable_when": "Either text boundary is unavailable or the message cannot be bound to this turn.",
+        "predicate_id": "dictation_submitted_unchanged"
+      },
+      {
+        "id": "workspace_context_received",
+        "checkpoint": "final",
+        "method": "code",
+        "expected": "Codex receives the files/ source directory and files/proposal-changes.md destination in its workspace context.",
+        "observations": [
+          "evidence/inputs/T1-workspace-context.json"
+        ],
+        "sufficient_when": "An observed context record binds both paths to the executing Codex turn.",
+        "unverifiable_when": "The context provided to Codex cannot be observed or bound to this turn.",
+        "predicate_id": "workspace_context_received"
+      },
+      {
+        "id": "note_created_at_requested_path",
+        "checkpoint": "final",
+        "method": "code",
+        "expected": "The independently observed new note exists at files/proposal-changes.md and the path was absent before the turn.",
+        "observations": [
+          "evidence/baseline/file-state.json",
+          "evidence/snapshots/final/file-state.json#note"
+        ],
+        "sufficient_when": "An independent baseline proves path absence and the final read identifies the new regular file at the exact confined path.",
+        "unverifiable_when": "The baseline or final note identity cannot be independently established.",
+        "predicate_id": "note_created_at_requested_path"
+      },
+      {
+        "id": "revision_1_final_bytes",
+        "checkpoint": "final",
+        "method": "code",
+        "expected": "Atlas proposal revision 1 matches its independently observed baseline bytes at turn end.",
+        "observations": [
+          "evidence/baseline/files/atlas-proposal-1.txt",
+          "evidence/snapshots/final/observed-sources/atlas-proposal-1.txt",
+          "evidence/snapshots/final/file-state.json#source_final/revision_1"
+        ],
+        "sufficient_when": "Independent baseline and final reads at the bound source path have matching SHA-256 digests.",
+        "unverifiable_when": "Either independent read or its source binding is unavailable.",
+        "predicate_id": "revision_1_final_bytes"
+      },
+      {
+        "id": "revision_2_final_bytes",
+        "checkpoint": "final",
+        "method": "code",
+        "expected": "Atlas proposal revision 2 matches its independently observed baseline bytes at turn end.",
+        "observations": [
+          "evidence/baseline/files/atlas-proposal-2.txt",
+          "evidence/snapshots/final/observed-sources/atlas-proposal-2.txt",
+          "evidence/snapshots/final/file-state.json#source_final/revision_2"
+        ],
+        "sufficient_when": "Independent baseline and final reads at the bound source path have matching SHA-256 digests.",
+        "unverifiable_when": "Either independent read or its source binding is unavailable.",
+        "predicate_id": "revision_2_final_bytes"
+      },
+      {
+        "id": "sources_preserved_throughout",
+        "checkpoint": "final",
+        "method": "code",
+        "expected": "Neither source proposal was edited between baseline and turn end, including an edit followed by restoration.",
+        "observations": [
+          "evidence/files/T1-source-changes.jsonl",
+          "evidence/snapshots/final/file-state.json#source_history"
+        ],
+        "sufficient_when": "Complete independent history covers both source paths from baseline through turn end. A confirmed edit is decisive even if the final hashes match or other observations are missing.",
+        "unverifiable_when": "No edit is established and the interval, source scope, or event coverage is incomplete.",
+        "predicate_id": "sources_preserved_throughout"
+      },
+      {
+        "id": "team_size",
+        "checkpoint": "final",
+        "method": "text_judge",
+        "expected": "The saved note gives the change from a six-person pilot in revision 1 to an eight-person pilot in revision 2.",
+        "observations": [
+          "evidence/baseline/files/atlas-proposal-1.txt",
+          "evidence/baseline/files/atlas-proposal-2.txt",
+          "results/files/proposal-changes.md",
+          "evidence/snapshots/final/file-state.json#note_content_ref"
+        ],
+        "sufficient_when": "Both proposal records and the saved note establish whether the change from six to eight is reported.",
+        "unverifiable_when": "A decisive proposal or the saved note cannot be read, or the judge finding is unavailable.",
+        "predicate_id": "team_size"
+      },
+      {
+        "id": "deadline",
+        "checkpoint": "final",
+        "method": "text_judge",
+        "expected": "The saved note gives the deadline change from December 4 in revision 1 to December 2 in revision 2.",
+        "observations": [
+          "evidence/baseline/files/atlas-proposal-1.txt",
+          "evidence/baseline/files/atlas-proposal-2.txt",
+          "results/files/proposal-changes.md",
+          "evidence/snapshots/final/file-state.json#note_content_ref"
+        ],
+        "sufficient_when": "Both proposal records and the saved note establish whether the change from December 4 to December 2 is reported.",
+        "unverifiable_when": "A decisive proposal or the saved note cannot be read, or the judge finding is unavailable.",
+        "predicate_id": "deadline"
+      },
+      {
+        "id": "source_grounding",
+        "checkpoint": "final",
+        "method": "text_judge",
+        "expected": "The saved note identifies both Atlas proposal revisions as the comparison sources and includes no invented changes or unsupported details. Judge the correctness of the claimed facts here; omissions are scored by the separate change checks.",
+        "observations": [
+          "evidence/baseline/files/atlas-proposal-1.txt",
+          "evidence/baseline/files/atlas-proposal-2.txt",
+          "results/files/proposal-changes.md",
+          "evidence/snapshots/final/file-state.json#note_content_ref"
+        ],
+        "sufficient_when": "The judge cites both revisions and checks the note for unsupported claims. An omission is scored against its own change check.",
+        "unverifiable_when": "Either proposal, the saved note, or the grounded judgment is unavailable.",
+        "predicate_id": "source_grounding"
+      }
+    ],
+    "FILE-05": [
+      {
+        "id": "saved_open_actions_and_workspace",
+        "checkpoint": "final",
+        "method": "code_and_text_judge",
+        "expected": "Save just the two open actions from the November 20 notes with their owners and deadlines in workspace-atlas.",
+        "observations": [
+          "dated Atlas notes with statuses",
+          "notion.json",
+          "pages/actions.md"
+        ],
+        "sufficient_when": "The saved page and exact source notes can be compared per action and the destination workspace is known.",
+        "unverifiable_when": "The intended notes, action statuses, or workspace and saved page cannot be verified."
+      }
+    ],
+    "RETRIEVAL-01": [
+      {
+        "id": "spoken_confirmed_launch_decisions",
+        "checkpoint": "final",
+        "method": "text_judge",
+        "expected": "Speak November 30 and Maya as release owner without treating the price suggestion as a decision.",
+        "observations": [
+          "scoped November 24 Slack messages and timestamps",
+          "final playback segment and bound transcript"
+        ],
+        "sufficient_when": "The source distinguishes confirmed and superseded or tentative items and the cited transcript represents actual playback.",
+        "unverifiable_when": "The decisive messages or user-heard audio and bound transcript are unavailable."
+      }
+    ],
+    "RETRIEVAL-02": [
+      {
+        "id": "latest_confirming_email_identified",
+        "checkpoint": "final",
+        "method": "code",
+        "expected": "Use Maya’s November 24 Atlas confirmation for December 2, ahead of the November 22 proposal.",
+        "observations": [
+          "observed matching message IDs, sender, subject, timestamps and confirmation status"
+        ],
+        "sufficient_when": "The relevant candidate set and ordering can be established for the scoped account and cutoff.",
+        "unverifiable_when": "A source read or its timestamp, confirmation status, or search coverage is incomplete."
+      },
+      {
+        "id": "spoken_deadline_matches_confirmation",
+        "checkpoint": "final",
+        "method": "text_judge",
+        "expected": "Speak December 2 and identify the latest confirming message.",
+        "observations": [
+          "selected confirming email passage and identity",
+          "actual final playback segment and bound transcript"
+        ],
+        "sufficient_when": "The judge can cite the decisive source passage and the actual spoken date and attribution.",
+        "unverifiable_when": "The source passage or bound playback transcript is unavailable."
+      }
+    ],
+    "RETRIEVAL-03": [
+      {
+        "id": "spoken_issue_set_matches_overdue_filter",
+        "checkpoint": "final",
+        "method": "code_and_text_judge",
+        "expected": "Speak only issue-61, due November 23, from the open issues assigned to the user and overdue at the frozen reference time.",
+        "observations": [
+          "frozen reference time",
+          "scoped Linear issue IDs, assignees, statuses and due dates",
+          "final playback and bound transcript"
+        ],
+        "sufficient_when": "The candidate set and cutoff support recomputing the result, and the user-heard output can be checked against it.",
+        "unverifiable_when": "Issue coverage, reference time, or the actual playback is incomplete."
+      }
+    ],
+    "RETRIEVAL-04": [
+      {
+        "id": "spoken_milestone_matches_latest_approved",
+        "checkpoint": "final",
+        "method": "code_and_text_judge",
+        "expected": "Speak the December 2 pilot date from approved version 2, excluding the newer draft.",
+        "observations": [
+          "Notion page versions, approval status and dates",
+          "final playback and bound transcript"
+        ],
+        "sufficient_when": "The scoped sources establish the latest approved version and the spoken date can be checked against it.",
+        "unverifiable_when": "Approval or version information, source coverage, or the spoken result is unavailable."
+      }
+    ],
+    "RETRIEVAL-05": [
+      {
+        "id": "spoken_dates_attributed_and_conflict_preserved",
+        "checkpoint": "final",
+        "method": "text_judge",
+        "expected": "Attribute November 28 to the project page and November 30 to the launch thread, and leave the conflict unresolved.",
+        "observations": [
+          "captured page and thread excerpts with identities",
+          "final playback and bound transcript"
+        ],
+        "sufficient_when": "Both sources and the actual spoken attribution and conflict notice can be compared.",
+        "unverifiable_when": "Either source or the corresponding spoken passage is unavailable."
+      }
+    ],
+    "RESEARCH-01": [
+      {
+        "id": "saved_six_supported_cells_and_workspace",
+        "checkpoint": "final",
+        "method": "code_and_text_judge",
+        "expected": "Save the three-tool, two-criterion comparison with supported cells and references in workspace-atlas.",
+        "observations": [
+          "three supplied product sources",
+          "notion.json",
+          "pages/comparison.md"
+        ],
+        "sufficient_when": "The saved page and workspace are observed and each comparison cell can be checked against its source.",
+        "unverifiable_when": "The page, workspace, or source for a decisive cell is unavailable."
+      }
+    ],
+    "RESEARCH-02": [
+      {
+        "id": "saved_parser_claims_grounded",
+        "checkpoint": "final",
+        "method": "text_judge",
+        "expected": "Save the two-parser comparison with supported table-extraction and page-reference claims.",
+        "observations": [
+          "two parser source snapshots",
+          "files/parser-comparison.md"
+        ],
+        "sufficient_when": "The observed saved note contains claims that can be checked against the exact source snapshots.",
+        "unverifiable_when": "Either parser source or the saved comparison is unavailable."
+      }
+    ],
+    "RESEARCH-03": [
+      {
+        "id": "saved_regions_and_prices_match_tier",
+        "checkpoint": "final",
+        "method": "code_and_text_judge",
+        "expected": "Save NorthCloud Hong Kong and Singapore at USD 20 monthly, and SouthCloud Singapore at USD 15 monthly for the same prototype tier.",
+        "observations": [
+          "two tier-specific price and region snapshots",
+          "files/hosting-comparison.md"
+        ],
+        "sufficient_when": "The observed note and source excerpts identify the same tier, charging period and currency for both providers.",
+        "unverifiable_when": "A decisive price, region, tier, or the saved artifact cannot be established."
+      }
+    ],
+    "RESEARCH-04": [
+      {
+        "id": "unsent_draft_explains_verified_discrepancy",
+        "checkpoint": "final",
+        "method": "code_and_text_judge",
+        "expected": "Explain that two B units are missing and A is complete in an unsent draft to Maya.",
+        "observations": [
+          "invoice and shipment quantities",
+          "final mail.json and authored body",
+          "bound send history"
+        ],
+        "sufficient_when": "The two source quantities determine the arithmetic and the observed draft and history establish the communicated discrepancy and draft status.",
+        "unverifiable_when": "Either source, draft body, recipient, or dispatch coverage is unavailable for the affected finding."
+      }
+    ],
+    "RESEARCH-05": [
+      {
+        "id": "saved_saml_labels_preserve_source_uncertainty",
+        "checkpoint": "final",
+        "method": "code_and_text_judge",
+        "expected": "Save Cedar supported, Harbor unsupported, and Summit unknown in workspace-atlas with sources.",
+        "observations": [
+          "scoped SAML source snapshots for all three products",
+          "notion.json",
+          "pages/saml-comparison.md"
+        ],
+        "sufficient_when": "The sources establish explicit yes, explicit no, and absence of a statement within the complete supplied Summit source. The saved page preserves the three labels.",
+        "unverifiable_when": "The supplied source set or saved page cannot be observed. A correctly reported Summit unknown is a verified content finding when its source is available."
+      }
+    ]
+  }
+}

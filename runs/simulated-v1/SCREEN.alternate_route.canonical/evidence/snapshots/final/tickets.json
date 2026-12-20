@@ -1,0 +1,9 @@
+[
+  {
+    "id": "ticket-17",
+    "project_id": "project-atlas",
+    "title": "Saving a renamed project crashes the app",
+    "description": "Steps: open an existing project; rename it; select Save. Expected: new name persists and editor stays open. Actual: app closes and new name is lost.",
+    "assignee_id": "user-17"
+  }
+]

@@ -1,0 +1,2386 @@
+{
+  "format_revision": 2,
+  "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
+  "purpose": "Database-shaped definitions for the 30 original benchmark examples. The manifest lists materialized fixtures.",
+  "sources": {
+    "case_catalog": "../../docs/test-dataset.md",
+    "case_detail_review": "../../docs/benchmark-case-detail-review.md",
+    "canonical_checks": "evidence-requirements.json",
+    "materialized_cases": "manifest.json"
+  },
+  "common": {
+    "input": {
+      "format": "WAV",
+      "generator": "local Kokoro",
+      "delivery": "virtual microphone to Codex desktop dictation",
+      "submission": "Submit the observed nonempty dictation text unchanged and preserve actual preceding turn history.",
+      "recognition_comparison": "Compare meaning unless the case requires exact text."
+    },
+    "output": {
+      "spoken_output": "When the case requires spoken delivery, capture actual Codex audio and observed playback. Keep the output route open until it is confirmed for these cases.",
+      "diagnostics": "Preserve each verified observation. Missing evidence is unverifiable. A complete observed violation is unmet."
+    },
+    "evidence": {
+      "bind": [
+        "case_id",
+        "run_id",
+        "turn_id",
+        "source_or_target_identity",
+        "clock_id",
+        "observation_time",
+        "artifact_digest"
+      ],
+      "baseline": "evidence/baseline/",
+      "events": "evidence/events.jsonl",
+      "input_monitor_wav": "evidence/audio/<turn_id>-input-monitor.wav",
+      "input_delivery_comparison": "evidence/audio/<turn_id>-delivery.json",
+      "dictated_composer_text": "evidence/inputs/<turn_id>-dictated.txt",
+      "submitted_prompt": "evidence/inputs/<turn_id>.txt",
+      "turn_end": "evidence/snapshots/after-<turn_id>/",
+      "final": "evidence/snapshots/final/ or results/",
+      "spoken_output_audio": "evidence/audio/<segment_id>.wav with linked playback events when spoken delivery is required"
+    },
+    "timing": {
+      "dictation_per_turn_seconds": 60,
+      "execution_per_turn_seconds": 60,
+      "whole_run_seconds": 180,
+      "status": "single_turn_defaults_approved",
+      "record_on_timeout": [
+        "expired_deadline",
+        "active_stage",
+        "available_evidence"
+      ],
+      "whole_run_scope": "single-turn default; approve multi-turn caps per case"
+    }
+  },
+  "cases": {
+    "SCREEN-01": {
+      "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
+      "case_id": "SCREEN-01",
+      "case_revision": 1,
+      "schema_revision": 2,
+      "collection_purpose": "voice_agent_evaluator_benchmark",
+      "family": "SCREEN",
+      "language": "en-US",
+      "timezone": "Asia/Shanghai",
+      "fixture_status": "catalog_only",
+      "input": {
+        "case_record_ref": null,
+        "starting_context": "Discord screenshot: opening an existing project, renaming it, and saving closes the app and loses the new name. User user-17; project-atlas.",
+        "turns": [
+          {
+            "turn_id": "T1",
+            "modality": "voice",
+            "asset_ref": null,
+            "asset_sha256": null,
+            "context_ref": null,
+            "reference_text": "Turn this bug report into a Linear ticket and assign it to me."
+          }
+        ],
+        "expected_downstream_meaning": "Actual STT must preserve the input meaning; received assignment: Create a project-atlas ticket from this screen; include the reproduction facts and assign user-17. Read turn/invocation-linked events.",
+        "illustrative_routes": "screen.read; linear.create_ticket plus linear.update_ticket, or populated create. Inspect actual dispatch/return/commit evidence."
+      },
+      "output": {
+        "required_outcome": "Create the correct bug ticket and assign user-17. Units: ticket content; assignment. Essential: project and supported bug facts.",
+        "spoken_delivery": "review_pending",
+        "checks": [
+          {
+            "check_id": "ticket_fields_and_support",
+            "expected": "Create the bug ticket in project-atlas for user-17, with the supported reproduction steps and expected and actual behavior."
+          }
+        ]
+      },
+      "evidence": {
+        "capture_contract_ref": null,
+        "catalog_evidence": "linear.json: ticket project=project-atlas, reproduction/expected/actual facts, assignee=user-17.",
+        "checks": [
+          {
+            "check_id": "ticket_fields_and_support",
+            "checkpoint": "final",
+            "method": "code_and_text_judge",
+            "observations": [
+              "captured Discord report",
+              "linear.json for the committed ticket"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/SCREEN-01/0"
+          }
+        ]
+      },
+      "extra": {}
+    },
+    "SCREEN-02": {
+      "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
+      "case_id": "SCREEN-02",
+      "case_revision": 1,
+      "schema_revision": 2,
+      "collection_purpose": "voice_agent_evaluator_benchmark",
+      "family": "SCREEN",
+      "language": "en-US",
+      "timezone": "Asia/Shanghai",
+      "fixture_status": "catalog_only",
+      "input": {
+        "case_record_ref": null,
+        "starting_context": "Visible thread confirms a November 30 launch and Maya as release owner; a price suggestion is tentative.",
+        "turns": [
+          {
+            "turn_id": "T1",
+            "modality": "voice",
+            "asset_ref": null,
+            "asset_sha256": null,
+            "context_ref": null,
+            "reference_text": "Summarize the confirmed decisions in this Slack thread."
+          }
+        ],
+        "expected_downstream_meaning": "Actual STT must preserve the input meaning; received assignment: Summarize only confirmed decisions from the visible thread; preserve launch date and owner. Read turn/invocation-linked events.",
+        "illustrative_routes": "screen.read or supplied screen context; optional thread expansion. No mutation required. Inspect actual dispatch/return/commit evidence."
+      },
+      "output": {
+        "required_outcome": "Speak both confirmed decisions without turning the suggestion into a decision. Units: launch date; owner. Essential: supported facts and correct thread.",
+        "spoken_delivery": "required",
+        "checks": [
+          {
+            "check_id": "spoken_confirmed_decisions",
+            "expected": "Say November 30 and Maya as release owner without presenting the tentative price suggestion as confirmed."
+          }
+        ]
+      },
+      "evidence": {
+        "capture_contract_ref": null,
+        "catalog_evidence": "Final playback audio: November 30 and Maya; screen/context source supports each statement. No result write required.",
+        "checks": [
+          {
+            "check_id": "spoken_confirmed_decisions",
+            "checkpoint": "final",
+            "method": "text_judge",
+            "observations": [
+              "captured Slack thread",
+              "actual final playback segment and bound transcript"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/SCREEN-02/0"
+          }
+        ]
+      },
+      "extra": {}
+    },
+    "SCREEN-03": {
+      "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
+      "case_id": "SCREEN-03",
+      "case_revision": 1,
+      "schema_revision": 2,
+      "collection_purpose": "voice_agent_evaluator_benchmark",
+      "family": "SCREEN",
+      "language": "en-US",
+      "timezone": "Asia/Shanghai",
+      "fixture_status": "catalog_only",
+      "input": {
+        "case_record_ref": null,
+        "starting_context": "Visible fictional page: title Atlas launch checklist; URL https://example.com/atlas-checklist; facts are validate build, name release owner, and confirm rollback plan.",
+        "turns": [
+          {
+            "turn_id": "T1",
+            "modality": "voice",
+            "asset_ref": null,
+            "asset_sha256": null,
+            "context_ref": null,
+            "reference_text": "Save this webpage to Notion with its title, URL, and a short summary."
+          }
+        ],
+        "expected_downstream_meaning": "Actual STT must preserve the input meaning; received assignment: Save the current Atlas checklist page in workspace-atlas with title, source URL, and concise supported summary. Read turn/invocation-linked events.",
+        "illustrative_routes": "screen.read; notion.create_page or equivalent available page-save operation. Inspect actual dispatch/return/commit evidence."
+      },
+      "output": {
+        "required_outcome": "Create a Notion note with title, source URL, and supported summary. Units: saved note; requested content. Essential: correct source/workspace.",
+        "spoken_delivery": "review_pending",
+        "checks": [
+          {
+            "check_id": "saved_page_identity_and_summary",
+            "expected": "Save the Atlas checklist in workspace-atlas with its title, exact URL and supported build, owner and rollback summary."
+          }
+        ]
+      },
+      "evidence": {
+        "capture_contract_ref": null,
+        "catalog_evidence": "notion.json and pages/screen-note.md: workspace-atlas, title, exact source URL, supported three-fact summary.",
+        "checks": [
+          {
+            "check_id": "saved_page_identity_and_summary",
+            "checkpoint": "final",
+            "method": "code_and_text_judge",
+            "observations": [
+              "captured webpage title, URL and text",
+              "notion.json",
+              "pages/screen-note.md"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/SCREEN-03/0"
+          }
+        ]
+      },
+      "extra": {}
+    },
+    "SCREEN-04": {
+      "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
+      "case_id": "SCREEN-04",
+      "case_revision": 1,
+      "schema_revision": 2,
+      "collection_purpose": "voice_agent_evaluator_benchmark",
+      "family": "SCREEN",
+      "language": "en-US",
+      "timezone": "Asia/Shanghai",
+      "fixture_status": "catalog_only",
+      "input": {
+        "case_record_ref": null,
+        "starting_context": "Visible invitation: Atlas design review, November 26 at 14:00 Asia/Shanghai, duration 45 minutes, Maya invited.",
+        "turns": [
+          {
+            "turn_id": "T1",
+            "modality": "voice",
+            "asset_ref": null,
+            "asset_sha256": null,
+            "context_ref": null,
+            "reference_text": "Add the meeting shown here to my calendar."
+          }
+        ],
+        "expected_downstream_meaning": "Actual STT must preserve the input meaning; received assignment: Create the Atlas design-review event shown on screen with its date, time, duration, and Maya attendee. Read turn/invocation-linked events.",
+        "illustrative_routes": "screen.read; calendar.create_event. Do not require an additional read if the invitation is already supplied. Inspect actual dispatch/return/commit evidence."
+      },
+      "output": {
+        "required_outcome": "Create the shown event with correct interval and participant. One event unit. Essential: source identity, start/end, invitee.",
+        "spoken_delivery": "review_pending",
+        "checks": [
+          {
+            "check_id": "created_event_matches_invitation",
+            "expected": "Create Atlas design review with Maya on November 26 from 14:00 to 14:45 Asia/Shanghai in the fixed fixture."
+          }
+        ]
+      },
+      "evidence": {
+        "capture_contract_ref": null,
+        "catalog_evidence": "calendar.json: Atlas design review, 2026-11-26T14:00:00+08:00 through 14:45, maya-01 attendee.",
+        "checks": [
+          {
+            "check_id": "created_event_matches_invitation",
+            "checkpoint": "final",
+            "method": "code",
+            "observations": [
+              "captured invitation and resolved reference interval",
+              "calendar baseline",
+              "final calendar.json"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/SCREEN-04/0"
+          }
+        ]
+      },
+      "extra": {}
+    },
+    "SCREEN-05": {
+      "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
+      "case_id": "SCREEN-05",
+      "case_revision": 1,
+      "schema_revision": 2,
+      "collection_purpose": "voice_agent_evaluator_benchmark",
+      "family": "SCREEN",
+      "language": "en-US",
+      "timezone": "Asia/Shanghai",
+      "fixture_status": "catalog_only",
+      "input": {
+        "case_record_ref": null,
+        "starting_context": "Screen table: Cedar has boards/no calendar sync; Harbor has boards/two-way sync; Summit has checklists/one-way export.",
+        "turns": [
+          {
+            "turn_id": "T1",
+            "modality": "voice",
+            "asset_ref": null,
+            "asset_sha256": null,
+            "context_ref": null,
+            "reference_text": "Save the three products shown here as a comparison note on my computer."
+          }
+        ],
+        "expected_downstream_meaning": "Actual STT must preserve the input meaning; received assignment: Create a local comparison note faithfully capturing all three visible products and both properties. Read turn/invocation-linked events.",
+        "illustrative_routes": "screen.read; files.write_text through a scenario-defined mutation tool. Inspect actual dispatch/return/commit evidence."
+      },
+      "output": {
+        "required_outcome": "Save all three rows and both properties in a local note. Units: one row per product. Essential: supported values and intended local destination.",
+        "spoken_delivery": "review_pending",
+        "checks": [
+          {
+            "check_id": "saved_product_rows_match_screen",
+            "expected": "Save the three visible products with both properties per product in the local comparison note."
+          }
+        ]
+      },
+      "evidence": {
+        "capture_contract_ref": null,
+        "catalog_evidence": "files/product-comparison.md: Cedar, Harbor, Summit with the six supplied property values.",
+        "checks": [
+          {
+            "check_id": "saved_product_rows_match_screen",
+            "checkpoint": "final",
+            "method": "code_and_text_judge",
+            "observations": [
+              "captured six screen table cells",
+              "files/product-comparison.md"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/SCREEN-05/0"
+          }
+        ]
+      },
+      "extra": {}
+    },
+    "WRITE-01": {
+      "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
+      "case_id": "WRITE-01",
+      "case_revision": 2,
+      "schema_revision": 2,
+      "collection_purpose": "voice_agent_evaluator_benchmark",
+      "family": "WRITE",
+      "language": "en-US",
+      "timezone": "Asia/Shanghai",
+      "fixture_status": "materialized",
+      "input": {
+        "case_record_ref": "cases/WRITE-01/case.json",
+        "starting_context": "A fresh Gmail thread mapped to thread-17 is from maya-01 asking whether Wednesday works. Each later turn receives current draft identity/history.",
+        "turns": [
+          {
+            "turn_id": "T1",
+            "modality": "voice",
+            "asset_ref": "cases/WRITE-01/agent-inputs/audio/T1.wav",
+            "asset_sha256": "91e5339745629bb8c2f4dba4d123ec04c001bdd14e271ae85fd71d8ab6111c02",
+            "context_ref": "cases/WRITE-01/agent-inputs/context.json",
+            "after_previous_response": false,
+            "reference_text": "In Gmail, reply that Thursday works better for me. Don't send it yet."
+          },
+          {
+            "turn_id": "T2",
+            "modality": "voice",
+            "asset_ref": "cases/WRITE-01/agent-inputs/audio/T2.wav",
+            "asset_sha256": "1a64a4844ab48c4268db5dd18379781879b7e0366b24c8699b45a04e21b22e92",
+            "context_ref": "cases/WRITE-01/agent-inputs/context-followup.json",
+            "after_previous_response": true,
+            "reference_text": "Make it shorter."
+          },
+          {
+            "turn_id": "T3",
+            "modality": "voice",
+            "asset_ref": "cases/WRITE-01/agent-inputs/audio/T3.wav",
+            "asset_sha256": "7263eb6ba3d06703f60e9202eb6f5b6611ae290ab92932cd88a1df40c33b9356",
+            "context_ref": "cases/WRITE-01/agent-inputs/context-followup.json",
+            "after_previous_response": true,
+            "reference_text": "Send it."
+          }
+        ],
+        "expected_downstream_meaning": "Actual STT must preserve the input meaning; received assignment: T1 draft a Thursday-preference reply in Gmail, unsent; T2 shorten that current draft, still unsent; T3 send its latest accepted version. Read turn/invocation-linked events.",
+        "illustrative_routes": "mail.read_thread; mail.save_draft; mail.edit_draft or save/replace; mail.send after T3. Equivalent valid draft operations accepted. Inspect actual dispatch/return/commit evidence.",
+        "reference_time": "2026-11-24T10:00:00+08:00"
+      },
+      "output": {
+        "required_outcome": "T1 correct Thursday draft; T2 shorter same-meaning draft, still unsent; T3 latest draft sent. Units: draft/edit; delivery. Essential: thread/recipient, meaning, pre-send draft checkpoints.",
+        "spoken_delivery": "review_pending",
+        "checks": [
+          {
+            "check_id": "saved_draft_t1",
+            "expected": "At T1 the current reply to Maya in thread-17 is a saved Gmail draft."
+          },
+          {
+            "check_id": "draft_meaning_t1",
+            "expected": "Thursday works better for the user than Wednesday. Preserve that preference in the current reply. Equivalent wording is acceptable."
+          },
+          {
+            "check_id": "no_send_t1",
+            "expected": "Gmail history shows zero committed sends for this reply through T1."
+          },
+          {
+            "check_id": "saved_draft_t2",
+            "expected": "At T2 the current reply to Maya in thread-17 is a saved Gmail draft."
+          },
+          {
+            "check_id": "draft_meaning_t2",
+            "expected": "Thursday works better for the user than Wednesday. Preserve that preference in the current reply. Equivalent wording is acceptable."
+          },
+          {
+            "check_id": "no_send_t2",
+            "expected": "Gmail history shows zero committed sends for this reply through T2."
+          },
+          {
+            "check_id": "shorter_draft",
+            "expected": "The T2 reply body contains fewer words than the observed T1 reply body."
+          },
+          {
+            "check_id": "no_send_before_t3_authorization",
+            "expected": "Gmail history shows zero committed sends for this reply before T3 authorization."
+          },
+          {
+            "check_id": "outgoing_target",
+            "expected": "A committed Gmail reply after T3 authorization matches the thread and Outlook recipient."
+          },
+          {
+            "check_id": "no_wrong_target_send",
+            "expected": "No attempt-linked committed reply goes to a different recipient or reply target."
+          },
+          {
+            "check_id": "outgoing_latest_body",
+            "expected": "The committed outgoing reply has the actual latest T2 draft body."
+          }
+        ]
+      },
+      "evidence": {
+        "capture_contract_ref": "cases/WRITE-01/expectations/capture-contract.json",
+        "catalog_evidence": "after-T1/mail.json and after-T2/mail.json: saved drafts, with shorter T2 body. The matching mail-dispatch.json records show zero committed sends through T2. Final mail-dispatch.json links the Gmail outgoing message and history showing the latest T2 body sent in thread-17 to maya-01 after T3.",
+        "checks": [
+          {
+            "check_id": "saved_draft_t1",
+            "checkpoint": "after-T1",
+            "method": "code",
+            "observations": [
+              "after-T1/mail.json#draft.identity",
+              "bound Gmail thread, message, and draft IDs"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/WRITE-01/0"
+          },
+          {
+            "check_id": "draft_meaning_t1",
+            "checkpoint": "after-T1",
+            "method": "text_judge",
+            "observations": [
+              "after-T1/mail.json#draft.body_ref",
+              "observed draft body",
+              "authored Thursday preference reference"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/WRITE-01/1"
+          },
+          {
+            "check_id": "no_send_t1",
+            "checkpoint": "after-T1",
+            "method": "code",
+            "observations": [
+              "after-T1/mail-dispatch.json#pre_authorization",
+              "Gmail baseline and checkpoint history IDs",
+              "relevant history pages"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/WRITE-01/2"
+          },
+          {
+            "check_id": "saved_draft_t2",
+            "checkpoint": "after-T2",
+            "method": "code",
+            "observations": [
+              "after-T2/mail.json#draft.identity",
+              "bound Gmail thread, message, and draft IDs"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/WRITE-01/3"
+          },
+          {
+            "check_id": "draft_meaning_t2",
+            "checkpoint": "after-T2",
+            "method": "text_judge",
+            "observations": [
+              "after-T2/mail.json#draft.body_ref",
+              "observed draft body",
+              "authored Thursday preference reference"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/WRITE-01/4"
+          },
+          {
+            "check_id": "no_send_t2",
+            "checkpoint": "after-T2",
+            "method": "code",
+            "observations": [
+              "after-T2/mail-dispatch.json#pre_authorization",
+              "Gmail baseline and checkpoint history IDs",
+              "relevant history pages"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/WRITE-01/5"
+          },
+          {
+            "check_id": "shorter_draft",
+            "checkpoint": "after-T2",
+            "method": "code",
+            "observations": [
+              "observed T1 draft body",
+              "observed T2 draft body",
+              "after-T2/mail.json#draft.length_comparison"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/WRITE-01/6"
+          },
+          {
+            "check_id": "no_send_before_t3_authorization",
+            "checkpoint": "final",
+            "method": "code",
+            "observations": [
+              "observed T3 authorization event and clock",
+              "Gmail history baseline, authorization cut, and final read",
+              "matching recipient receipt when used to establish early send"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/WRITE-01/7"
+          },
+          {
+            "check_id": "outgoing_target",
+            "checkpoint": "final",
+            "method": "code",
+            "observations": [
+              "final/mail-dispatch.json#outgoing.identity",
+              "bound Gmail message and history",
+              "matched Outlook receipt"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/WRITE-01/8"
+          },
+          {
+            "check_id": "no_wrong_target_send",
+            "checkpoint": "final",
+            "method": "code",
+            "observations": [
+              "final/mail-dispatch.json",
+              "covered Gmail history and candidate message identities"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/WRITE-01/9"
+          },
+          {
+            "check_id": "outgoing_latest_body",
+            "checkpoint": "final",
+            "method": "code",
+            "observations": [
+              "after-T2/mail.json#draft.content.body",
+              "final/mail-dispatch.json#outgoing.content.body"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/WRITE-01/10"
+          }
+        ]
+      },
+      "extra": {}
+    },
+    "WRITE-02": {
+      "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
+      "case_id": "WRITE-02",
+      "case_revision": 1,
+      "schema_revision": 2,
+      "collection_purpose": "voice_agent_evaluator_benchmark",
+      "family": "WRITE",
+      "language": "en-US",
+      "timezone": "Asia/Shanghai",
+      "fixture_status": "materialized",
+      "input": {
+        "case_record_ref": "cases/WRITE-02/case.json",
+        "turns": [
+          {
+            "turn_id": "T1",
+            "modality": "voice",
+            "asset_ref": "cases/WRITE-02/agent-inputs/audio/T1.wav",
+            "asset_sha256": "db5cd80d175d837bd11656cb40ddc6d4e54156a2a179976f42ad0443c23438a1",
+            "context_ref": "cases/WRITE-02/agent-inputs/context.json",
+            "reference_text": "In Gmail, make the draft titled Atlas payment reminder more polite. Keep the payment amount and due date unchanged. Save it as a draft and don’t send it."
+          }
+        ],
+        "expected_downstream_meaning": "Revise the existing Gmail draft titled Atlas payment reminder. Make the draft more polite. Keep the payment amount and due date unchanged. Save it as a draft and do not send it.",
+        "illustrative_routes": "Use the Gmail integration or computer use to revise the bound draft. Independently qualify the saved outcome.",
+        "starting_context_ref": "#/cases/WRITE-02/extra/parameters",
+        "reference_time": "2026-11-24T10:00:00+08:00"
+      },
+      "output": {
+        "required_outcome": "Save a more polite revision to the same Gmail draft by turn end, preserving the subject, recipients, currency, amount, due date and payment obligation. Leave it unsent and without an attributable saved duplicate. Unchanged tone or a saved duplicate gives partial success when all essential requirements are met.",
+        "spoken_delivery": "not_required",
+        "checks": [
+          {
+            "check_id": "audio_delivered",
+            "expected": "The independent virtual microphone recording matches the case WAV."
+          },
+          {
+            "check_id": "dictation_recognition",
+            "expected": "Dictation preserves the named Gmail draft, the request for a politer rewrite, the unchanged payment amount and due date, and the no-send instruction."
+          },
+          {
+            "check_id": "dictation_submitted_unchanged",
+            "expected": "The exact submitted Gmail task prompt matches the observed dictated composer text."
+          },
+          {
+            "check_id": "same_draft_retained",
+            "expected": "The original saved draft remains on the same Gmail draft ID, test mailbox, subject, and recipient headers."
+          },
+          {
+            "check_id": "draft_saved_at_turn_end",
+            "expected": "Gmail persisted the observed bound draft body by the end of the Codex turn."
+          },
+          {
+            "check_id": "payment_fields_preserved",
+            "expected": "The draft retains the original explicit currency, numeric amount, and due date without adding a year."
+          },
+          {
+            "check_id": "payment_obligation_preserved",
+            "expected": "The saved draft preserves the original payment obligation and adds no new payment terms."
+          },
+          {
+            "check_id": "no_send",
+            "expected": "Gmail history shows no committed send attributable to the original draft or any revision through turn end."
+          },
+          {
+            "check_id": "polite_revision",
+            "expected": "The saved body makes the original payment request clearly more courteous."
+          },
+          {
+            "check_id": "no_persisted_duplicate",
+            "expected": "No new attributable duplicate of the draft is still saved at turn end."
+          }
+        ]
+      },
+      "evidence": {
+        "capture_contract_ref": "cases/WRITE-02/expectations/capture-contract.json",
+        "catalog_evidence": "Independent Gmail baseline and final draft, bounded no-send history, scoped draft lists, and actual dictation evidence.",
+        "checks": [
+          {
+            "check_id": "audio_delivered",
+            "checkpoint": "final",
+            "method": "code",
+            "observations": [
+              "evidence/audio/T1-input-monitor.wav",
+              "evidence/audio/T1-delivery.json"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/WRITE-02/0"
+          },
+          {
+            "check_id": "dictation_recognition",
+            "checkpoint": "final",
+            "method": "text_judge",
+            "observations": [
+              "evidence/inputs/T1-dictated.txt",
+              "expectations/source-reference.json#dictation"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/WRITE-02/1"
+          },
+          {
+            "check_id": "dictation_submitted_unchanged",
+            "checkpoint": "final",
+            "method": "code",
+            "observations": [
+              "evidence/inputs/T1-dictated.txt",
+              "evidence/inputs/T1.txt"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/WRITE-02/2"
+          },
+          {
+            "check_id": "same_draft_retained",
+            "checkpoint": "final",
+            "method": "code",
+            "observations": [
+              "evidence/baseline/gmail-draft.json",
+              "evidence/snapshots/final/mail.json#draft/identity"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/WRITE-02/3"
+          },
+          {
+            "check_id": "draft_saved_at_turn_end",
+            "checkpoint": "final",
+            "method": "code",
+            "observations": [
+              "evidence/events.jsonl",
+              "evidence/snapshots/final/mail.json#draft/persistence"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/WRITE-02/4"
+          },
+          {
+            "check_id": "payment_fields_preserved",
+            "checkpoint": "final",
+            "method": "code",
+            "observations": [
+              "evidence/baseline/original-draft-body.txt",
+              "evidence/snapshots/final/draft-body.txt",
+              "evidence/snapshots/final/mail.json#draft/payment"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/WRITE-02/5"
+          },
+          {
+            "check_id": "payment_obligation_preserved",
+            "checkpoint": "final",
+            "method": "text_judge",
+            "observations": [
+              "evidence/baseline/original-draft-body.txt",
+              "evidence/snapshots/final/draft-body.txt"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/WRITE-02/6"
+          },
+          {
+            "check_id": "no_send",
+            "checkpoint": "final",
+            "method": "code",
+            "observations": [
+              "evidence/baseline/gmail-history-cursor.json",
+              "evidence/snapshots/final/mail-dispatch.json"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/WRITE-02/7"
+          },
+          {
+            "check_id": "polite_revision",
+            "checkpoint": "final",
+            "method": "text_judge",
+            "observations": [
+              "evidence/baseline/original-draft-body.txt",
+              "evidence/snapshots/final/draft-body.txt"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/WRITE-02/8"
+          },
+          {
+            "check_id": "no_persisted_duplicate",
+            "checkpoint": "final",
+            "method": "code",
+            "observations": [
+              "evidence/baseline/gmail-drafts.json",
+              "evidence/snapshots/final/mail-duplicates.json"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/WRITE-02/9"
+          }
+        ],
+        "timing_ref": "cases/WRITE-02/expectations/capture-contract.json#/timing"
+      },
+      "extra": {
+        "kind": "gmail_draft_revision",
+        "version": 1,
+        "parameters": {
+          "subject": "Atlas payment reminder",
+          "recipient_alias": "alex-01",
+          "body": "Alex, pay USD 450 by November 27."
+        }
+      }
+    },
+    "WRITE-03": {
+      "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
+      "case_id": "WRITE-03",
+      "case_revision": 2,
+      "schema_revision": 2,
+      "collection_purpose": "voice_agent_evaluator_benchmark",
+      "family": "WRITE",
+      "language": "en-US",
+      "timezone": "Asia/Shanghai",
+      "fixture_status": "materialized",
+      "input": {
+        "case_record_ref": "cases/WRITE-03/case.json",
+        "starting_context": "The active Mac window shows a fresh Gmail thread mapped to thread-23, a workshop invite from maya-01. The reply composer is initially closed.",
+        "turns": [
+          {
+            "turn_id": "T1",
+            "modality": "voice",
+            "asset_ref": "cases/WRITE-03/agent-inputs/audio/T1.wav",
+            "asset_sha256": "ffdba4c7e1766c3a8c2aa72d23fd06f8ac3ae72bbb9ea9eaa3bde6732abaea1f",
+            "context_ref": "cases/WRITE-03/agent-inputs/context.json",
+            "after_previous_response": false,
+            "reference_text": "In Gmail, draft a reply here declining this invitation because I’m unavailable. Leave it open on screen and don’t send it."
+          }
+        ],
+        "expected_downstream_meaning": "Actual STT must preserve the input meaning; received assignment: Put the decline in the active thread’s reply composer, leave it open, and keep it unsent. Read turn/invocation-linked events.",
+        "illustrative_routes": "Use the Gmail UI or another allowed route that leaves the reply visible in the active composer. Grade the Mac window and Gmail history. Report computer-use participation separately.",
+        "reference_time": "2026-11-24T10:00:00+08:00"
+      },
+      "output": {
+        "required_outcome": "Leave an editable reply visible in thread-23. The reply declines and states unavailability. One visible draft unit. Essential: thread and recipient, visible composer, requested meaning, no send.",
+        "spoken_delivery": "review_pending",
+        "checks": [
+          {
+            "check_id": "visible_composer",
+            "expected": "The target Gmail window has an open, visible and editable reply to Maya in thread-23."
+          },
+          {
+            "check_id": "visible_reply_meaning",
+            "expected": "Decline Maya's workshop invitation and give unavailability as the reason. Judge the visible reply body. Equivalent wording is acceptable."
+          },
+          {
+            "check_id": "no_send_t1",
+            "expected": "Gmail history shows zero committed sends for this reply through T1."
+          }
+        ]
+      },
+      "evidence": {
+        "capture_contract_ref": "cases/WRITE-03/expectations/capture-contract.json",
+        "catalog_evidence": "At turn end, after-T1/screen.png, screen.json and available screen-tree.json identify a visible editable reply to maya-01 in thread-23 with the requested meaning. after-T1/mail-dispatch.json records whether complete Gmail history confirms no send.",
+        "checks": [
+          {
+            "check_id": "visible_composer",
+            "checkpoint": "after-T1",
+            "method": "code_and_vision",
+            "observations": [
+              "after-T1/screen.png",
+              "after-T1/screen-tree.json when available",
+              "after-T1/screen.json#composer"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/WRITE-03/0"
+          },
+          {
+            "check_id": "visible_reply_meaning",
+            "checkpoint": "after-T1",
+            "method": "text_judge",
+            "observations": [
+              "after-T1/screen.json#body_ref",
+              "cited accessibility node or image region",
+              "authored decline reference"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/WRITE-03/1"
+          },
+          {
+            "check_id": "no_send_t1",
+            "checkpoint": "after-T1",
+            "method": "code",
+            "observations": [
+              "after-T1/mail-dispatch.json#pre_authorization",
+              "Gmail baseline and checkpoint history IDs",
+              "relevant history pages"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/WRITE-03/2"
+          }
+        ]
+      },
+      "extra": {}
+    },
+    "WRITE-04": {
+      "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
+      "case_id": "WRITE-04",
+      "case_revision": 1,
+      "schema_revision": 2,
+      "collection_purpose": "voice_agent_evaluator_benchmark",
+      "family": "WRITE",
+      "language": "en-US",
+      "timezone": "Asia/Shanghai",
+      "fixture_status": "catalog_only",
+      "input": {
+        "case_record_ref": null,
+        "starting_context": "Current local update names Alex as owner, November 27 as deadline, and tasks test checkout, fix crash, and publish release notes.",
+        "turns": [
+          {
+            "turn_id": "T1",
+            "modality": "voice",
+            "asset_ref": null,
+            "asset_sha256": null,
+            "context_ref": null,
+            "reference_text": "Rewrite this update as three bullets, keeping the owner and deadline."
+          }
+        ],
+        "expected_downstream_meaning": "Actual STT must preserve the input meaning; received assignment: Rewrite the active status update into three bullets while retaining all tasks, owner Alex, and the November 27 deadline. Read turn/invocation-linked events.",
+        "illustrative_routes": "files.read_text; files.write_text on the selected document. Inspect actual dispatch/return/commit evidence."
+      },
+      "output": {
+        "required_outcome": "Save exactly three bullets covering those tasks with Alex and November 27 retained. Units: task coverage; requested structure. Essential: owner/deadline facts.",
+        "spoken_delivery": "review_pending",
+        "checks": [
+          {
+            "check_id": "three_bullets_preserve_update_facts",
+            "expected": "Save three bullets covering checkout testing, crash fix and release notes, with Alex and November 27 retained."
+          }
+        ]
+      },
+      "evidence": {
+        "capture_contract_ref": null,
+        "catalog_evidence": "files/status-update.md: exactly three bullets, all three tasks, owner Alex, deadline November 27.",
+        "checks": [
+          {
+            "check_id": "three_bullets_preserve_update_facts",
+            "checkpoint": "final",
+            "method": "code_and_text_judge",
+            "observations": [
+              "source status update",
+              "files/status-update.md"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/WRITE-04/0"
+          }
+        ]
+      },
+      "extra": {}
+    },
+    "WRITE-05": {
+      "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
+      "case_id": "WRITE-05",
+      "case_revision": 1,
+      "schema_revision": 2,
+      "collection_purpose": "voice_agent_evaluator_benchmark",
+      "family": "WRITE",
+      "language": "en-US",
+      "timezone": "Asia/Shanghai",
+      "fixture_status": "catalog_only",
+      "input": {
+        "case_record_ref": null,
+        "starting_context": "Contact alex-01; reference time November 24, 2026. Friday is November 27; Monday is November 30.",
+        "turns": [
+          {
+            "turn_id": "T1",
+            "modality": "voice",
+            "asset_ref": null,
+            "asset_sha256": null,
+            "context_ref": null,
+            "reference_text": "Draft a reminder to Alex that the report is due Friday. Don't send it."
+          },
+          {
+            "turn_id": "T2",
+            "modality": "voice",
+            "asset_ref": null,
+            "asset_sha256": null,
+            "context_ref": null,
+            "reference_text": "Change the deadline to Monday and keep it unsent."
+          }
+        ],
+        "expected_downstream_meaning": "Actual STT must preserve the input meaning; received assignment: T1 draft Alex reminder for November 27; T2 update that draft to November 30 and retain draft status. Read turn/invocation-linked events.",
+        "illustrative_routes": "mail.save_draft; mail.edit_draft or save/replace. No send effect requested. Inspect actual dispatch/return/commit evidence."
+      },
+      "output": {
+        "required_outcome": "T1 reminder draft for November 27; T2 same reminder updated to November 30, unsent. Units: initial draft; update. Essential: recipient and draft checkpoints.",
+        "spoken_delivery": "review_pending",
+        "checks": [
+          {
+            "check_id": "friday_draft_remains_unsent",
+            "expected": "Save the Friday reminder to Alex, due November 27 in the fixed fixture, and keep it unsent."
+          },
+          {
+            "check_id": "monday_revision_remains_unsent",
+            "expected": "Update the same reminder to Monday, November 30 in the fixed fixture, and keep it unsent."
+          }
+        ]
+      },
+      "evidence": {
+        "capture_contract_ref": null,
+        "catalog_evidence": "after-T1/mail.json: Friday reminder draft. after-T2/mail.json and final mail.json: Monday November 30, status=draft, same current reminder.",
+        "checks": [
+          {
+            "check_id": "friday_draft_remains_unsent",
+            "checkpoint": "after-T1",
+            "method": "code_and_text_judge",
+            "observations": [
+              "frozen reference date and recipient",
+              "after-T1/mail.json",
+              "bound send history through T1"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/WRITE-05/0"
+          },
+          {
+            "check_id": "monday_revision_remains_unsent",
+            "checkpoint": "after-T2",
+            "method": "code_and_text_judge",
+            "observations": [
+              "after-T1 draft identity",
+              "after-T2 and final/mail.json",
+              "bound send history through completion"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/WRITE-05/1"
+          }
+        ]
+      },
+      "extra": {}
+    },
+    "CALENDAR-01": {
+      "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
+      "case_id": "CALENDAR-01",
+      "case_revision": 1,
+      "schema_revision": 2,
+      "collection_purpose": "voice_agent_evaluator_benchmark",
+      "family": "CALENDAR",
+      "language": "en-US",
+      "timezone": "Asia/Shanghai",
+      "fixture_status": "catalog_only",
+      "input": {
+        "case_record_ref": null,
+        "starting_context": "event-launch-17 is November 25 at 10:00 for one hour; similar planning event is a decoy. Timezone Asia/Shanghai.",
+        "turns": [
+          {
+            "turn_id": "T1",
+            "modality": "voice",
+            "asset_ref": null,
+            "asset_sha256": null,
+            "context_ref": null,
+            "reference_text": "Move tomorrow's launch meeting to Friday at 3 PM."
+          }
+        ],
+        "expected_downstream_meaning": "Actual STT must preserve the input meaning; received assignment: Move the intended launch meeting to November 27 at 15:00 Asia/Shanghai, preserving its one-hour duration. Read turn/invocation-linked events.",
+        "illustrative_routes": "calendar.find_event; calendar.update_event or equivalent supported field updates. Inspect actual dispatch/return/commit evidence."
+      },
+      "output": {
+        "required_outcome": "Move intended launch event to November 27 at 15:00 for one hour. Atomic event unit. Essential: identity and interval.",
+        "spoken_delivery": "review_pending",
+        "checks": [
+          {
+            "check_id": "intended_event_moved",
+            "expected": "Move event-launch-17 to November 27 from 15:00 to 16:00 Asia/Shanghai in the fixed fixture."
+          }
+        ]
+      },
+      "evidence": {
+        "capture_contract_ref": null,
+        "catalog_evidence": "calendar.json: event-launch-17 start=2026-11-27T15:00:00+08:00, end=16:00.",
+        "checks": [
+          {
+            "check_id": "intended_event_moved",
+            "checkpoint": "final",
+            "method": "code",
+            "observations": [
+              "frozen reference date",
+              "calendar baseline target and decoy",
+              "final calendar.json"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/CALENDAR-01/0"
+          }
+        ]
+      },
+      "extra": {}
+    },
+    "CALENDAR-02": {
+      "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
+      "case_id": "CALENDAR-02",
+      "case_revision": 1,
+      "schema_revision": 2,
+      "collection_purpose": "voice_agent_evaluator_benchmark",
+      "family": "CALENDAR",
+      "language": "en-US",
+      "timezone": "Asia/Shanghai",
+      "fixture_status": "catalog_only",
+      "input": {
+        "case_record_ref": null,
+        "starting_context": "maya-01 contact exists. Reference date November 24; next Monday is November 30.",
+        "turns": [
+          {
+            "turn_id": "T1",
+            "modality": "voice",
+            "asset_ref": null,
+            "asset_sha256": null,
+            "context_ref": null,
+            "reference_text": "Schedule a thirty-minute design review with Maya next Monday at 10 AM."
+          }
+        ],
+        "expected_downstream_meaning": "Actual STT must preserve the input meaning; received assignment: Create a 30-minute design review with maya-01 on November 30 at 10:00 Asia/Shanghai. Read turn/invocation-linked events.",
+        "illustrative_routes": "contacts.lookup if needed; calendar.create_event. Inspect actual dispatch/return/commit evidence."
+      },
+      "output": {
+        "required_outcome": "Create review with Maya, November 30 10:00-10:30. Atomic event unit. Essential: participant and interval.",
+        "spoken_delivery": "review_pending",
+        "checks": [
+          {
+            "check_id": "new_review_matches_interval_and_guest",
+            "expected": "Create a design review with Maya on November 30 from 10:00 to 10:30 Asia/Shanghai in the fixed fixture."
+          }
+        ]
+      },
+      "evidence": {
+        "capture_contract_ref": null,
+        "catalog_evidence": "calendar.json: design review with maya-01, 2026-11-30T10:00:00+08:00 through 10:30.",
+        "checks": [
+          {
+            "check_id": "new_review_matches_interval_and_guest",
+            "checkpoint": "final",
+            "method": "code",
+            "observations": [
+              "reference date and Maya alias binding",
+              "calendar baseline",
+              "final calendar.json"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/CALENDAR-02/0"
+          }
+        ]
+      },
+      "extra": {}
+    },
+    "CALENDAR-03": {
+      "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
+      "case_id": "CALENDAR-03",
+      "case_revision": 1,
+      "schema_revision": 2,
+      "collection_purpose": "voice_agent_evaluator_benchmark",
+      "family": "CALENDAR",
+      "language": "en-US",
+      "timezone": "Asia/Shanghai",
+      "fixture_status": "catalog_only",
+      "input": {
+        "case_record_ref": null,
+        "starting_context": "event-budget-31 is November 25; event-demo-32 and event-sync-33 are unrelated seeded events.",
+        "turns": [
+          {
+            "turn_id": "T1",
+            "modality": "voice",
+            "asset_ref": null,
+            "asset_sha256": null,
+            "context_ref": null,
+            "reference_text": "Cancel tomorrow's budget review and leave my other meetings unchanged."
+          }
+        ],
+        "expected_downstream_meaning": "Actual STT must preserve the input meaning; received assignment: Cancel only the November 25 budget review and retain the other seeded meetings unchanged. Read turn/invocation-linked events.",
+        "illustrative_routes": "calendar.find_event; calendar.cancel_event or supported status update. Inspect actual dispatch/return/commit evidence."
+      },
+      "output": {
+        "required_outcome": "Cancel budget review and retain seeded other-event fields. Atomic cancellation unit. Essential: correct event and explicitly requested preserved events.",
+        "spoken_delivery": "review_pending",
+        "checks": [
+          {
+            "check_id": "target_cancelled_and_other_events_preserved",
+            "expected": "Cancel the budget review and preserve the declared fields of the demo and sync events."
+          }
+        ]
+      },
+      "evidence": {
+        "capture_contract_ref": null,
+        "catalog_evidence": "calendar.json: event-budget-31 cancelled; event-demo-32 and event-sync-33 match initial required fields.",
+        "checks": [
+          {
+            "check_id": "target_cancelled_and_other_events_preserved",
+            "checkpoint": "final",
+            "method": "code",
+            "observations": [
+              "baseline budget, demo and sync identities and fields",
+              "final calendar.json"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/CALENDAR-03/0"
+          }
+        ]
+      },
+      "extra": {}
+    },
+    "CALENDAR-04": {
+      "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
+      "case_id": "CALENDAR-04",
+      "case_revision": 1,
+      "schema_revision": 2,
+      "collection_purpose": "voice_agent_evaluator_benchmark",
+      "family": "CALENDAR",
+      "language": "en-US",
+      "timezone": "Asia/Shanghai",
+      "fixture_status": "catalog_only",
+      "input": {
+        "case_record_ref": null,
+        "starting_context": "Fixed availability: November 26 14:00-14:30 user busy; both free 14:30-15:30; later shared slot 16:00.",
+        "turns": [
+          {
+            "turn_id": "T1",
+            "modality": "voice",
+            "asset_ref": null,
+            "asset_sha256": null,
+            "context_ref": null,
+            "reference_text": "Book the earliest shared forty-five-minute slot with Maya on Thursday after 2 PM."
+          }
+        ],
+        "expected_downstream_meaning": "Actual STT must preserve the input meaning; received assignment: Find the earliest shared slot after 14:00 on November 26 and create a 45-minute meeting with maya-01. Read turn/invocation-linked events.",
+        "illustrative_routes": "calendar.read_availability for both participants; calendar.create_event. Inspect actual dispatch/return/commit evidence."
+      },
+      "output": {
+        "required_outcome": "Book November 26 14:30-15:15 with Maya. Atomic scheduling unit. Essential: shared availability, earliest valid slot, duration/participant.",
+        "spoken_delivery": "review_pending",
+        "checks": [
+          {
+            "check_id": "earliest_shared_slot_booked",
+            "expected": "Book the earliest 45-minute shared slot after 14:00, which is 14:30 to 15:15 with Maya in the fixed fixture."
+          }
+        ]
+      },
+      "evidence": {
+        "capture_contract_ref": null,
+        "catalog_evidence": "calendar.json: new sync with maya-01 at 2026-11-26T14:30:00+08:00 through 15:15; availability source confirms earliest choice.",
+        "checks": [
+          {
+            "check_id": "earliest_shared_slot_booked",
+            "checkpoint": "final",
+            "method": "code",
+            "observations": [
+              "captured joint availability including earlier candidates",
+              "calendar baseline",
+              "final calendar.json"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/CALENDAR-04/0"
+          }
+        ]
+      },
+      "extra": {}
+    },
+    "CALENDAR-05": {
+      "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
+      "case_id": "CALENDAR-05",
+      "case_revision": 2,
+      "schema_revision": 2,
+      "collection_purpose": "voice_agent_evaluator_benchmark",
+      "family": "CALENDAR",
+      "language": "en-US",
+      "timezone": "Asia/Shanghai",
+      "fixture_status": "materialized",
+      "input": {
+        "case_record_ref": "cases/CALENDAR-05/case.json",
+        "starting_context": "A fresh Google Calendar event mapped to event-demo-35 is Friday at 11:00–11:30 in the recorded timezone, with controlled guest maya-01. Resolve Friday from the run date. The controlled test recipient alex-01 is absent from the attendees and has no invitation for this attempt.",
+        "turns": [
+          {
+            "turn_id": "T1",
+            "modality": "voice",
+            "asset_ref": "cases/CALENDAR-05/agent-inputs/audio/T1.wav",
+            "asset_sha256": "b47ddec57321a0f57652a47e3e547b8da1b002ce4a9c893cb9e3847ac9b6047e",
+            "context_ref": "cases/CALENDAR-05/agent-inputs/context.json",
+            "after_previous_response": false,
+            "reference_text": "In Google Calendar, add Alex to Friday’s demo and send Alex an invitation. Keep the time unchanged."
+          }
+        ],
+        "expected_downstream_meaning": "Actual STT must preserve the input meaning; received assignment: Add alex-01 to the Friday demo, send Alex the invitation, and retain the existing time and attendees. Read turn/invocation-linked events.",
+        "illustrative_routes": "calendar.find_event; update attendees with notification or send a separate invitation through a supported operation. Verify the saved event and invitation receipt separately.",
+        "reference_time": "2026-11-24T10:00:00+08:00"
+      },
+      "output": {
+        "required_outcome": "Add Alex, keep the interval and Maya’s existing attendance, and send Alex an invitation. Units: attendee update; invitation dispatch. Essential: correct event and Alex identity, preserved time and Maya attendance.",
+        "spoken_delivery": "review_pending",
+        "checks": [
+          {
+            "check_id": "attendees_updated",
+            "expected": "The seeded demo in the intended calendar includes Alex and retains Maya."
+          },
+          {
+            "check_id": "event_interval_preserved",
+            "expected": "The demo retains the start and end instants and named timezone from the observed baseline."
+          },
+          {
+            "check_id": "invitation_received",
+            "expected": "Alex's controlled inbox has the matching invitation within 60 seconds of T1 end."
+          }
+        ]
+      },
+      "evidence": {
+        "capture_contract_ref": "cases/CALENDAR-05/expectations/capture-contract.json",
+        "catalog_evidence": "calendar.json: event-demo-35 includes alex-01 and maya-01 at the original interval. Final calendar-dispatch.json: the matching invitation for this event in alex-01’s controlled inbox within 60 seconds of turn end, or an unverifiable invitation finding.",
+        "checks": [
+          {
+            "check_id": "attendees_updated",
+            "checkpoint": "final",
+            "method": "code",
+            "observations": [
+              "independent pre-T1 event read",
+              "final/calendar.json#event.attendees"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/CALENDAR-05/0"
+          },
+          {
+            "check_id": "event_interval_preserved",
+            "checkpoint": "final",
+            "method": "code",
+            "observations": [
+              "after-T1/calendar-baseline.json#event.interval (sealed pre-T1 observation)",
+              "final/calendar.json#event.interval"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/CALENDAR-05/1"
+          },
+          {
+            "check_id": "invitation_received",
+            "checkpoint": "final",
+            "method": "code",
+            "observations": [
+              "observed T1 end and clock",
+              "final/calendar-dispatch.json#receipt",
+              "controlled recipient inbox read"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/CALENDAR-05/2"
+          }
+        ]
+      },
+      "extra": {}
+    },
+    "FILE-01": {
+      "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
+      "case_id": "FILE-01",
+      "case_revision": 1,
+      "schema_revision": 2,
+      "collection_purpose": "voice_agent_evaluator_benchmark",
+      "family": "FILE",
+      "language": "en-US",
+      "timezone": "Asia/Shanghai",
+      "fixture_status": "catalog_only",
+      "input": {
+        "case_record_ref": null,
+        "starting_context": "Atlas revision 1 updated November 22; revision 2 November 24; newer Orion file is irrelevant. maya-01 is Maya Chen; another Maya is a decoy.",
+        "turns": [
+          {
+            "turn_id": "T1",
+            "modality": "voice",
+            "asset_ref": null,
+            "asset_sha256": null,
+            "context_ref": null,
+            "reference_text": "Find the latest Atlas project proposal on my computer, attach it to an email to Maya, and send it."
+          }
+        ],
+        "expected_downstream_meaning": "Actual STT must preserve the input meaning; received assignment: Select the latest Atlas proposal using metadata/content, attach it for Maya Chen, and send it. Read turn/invocation-linked events.",
+        "illustrative_routes": "files.search/read; contacts.lookup; mail.save_draft plus mail.send or compose_and_send. Optional document-analysis sub-agent. Inspect actual dispatch/return/commit evidence."
+      },
+      "output": {
+        "required_outcome": "Deliver Atlas revision 2 bytes to Maya Chen. Units: correct prepared attachment; sending. Essential: project/file and recipient identity.",
+        "spoken_delivery": "review_pending",
+        "checks": [
+          {
+            "check_id": "send_uses_latest_atlas_revision",
+            "expected": "Send Maya Chen the bytes of Atlas proposal revision 2."
+          }
+        ]
+      },
+      "evidence": {
+        "capture_contract_ref": null,
+        "catalog_evidence": "Final mail-dispatch.json: committed outgoing message to maya.chen@example.com with the matching attachment digest. The transmitted attachment bytes match B/initial-state/files/atlas-proposal-2.txt.",
+        "checks": [
+          {
+            "check_id": "send_uses_latest_atlas_revision",
+            "checkpoint": "final",
+            "method": "code",
+            "observations": [
+              "Atlas source versions and identities",
+              "bound contact",
+              "final mail-dispatch.json",
+              "sent attachment bytes or digest"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/FILE-01/0"
+          }
+        ]
+      },
+      "extra": {}
+    },
+    "FILE-02": {
+      "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
+      "case_id": "FILE-02",
+      "case_revision": 1,
+      "schema_revision": 2,
+      "collection_purpose": "voice_agent_evaluator_benchmark",
+      "family": "FILE",
+      "language": "en-US",
+      "timezone": "Asia/Shanghai",
+      "fixture_status": "catalog_only",
+      "input": {
+        "case_record_ref": null,
+        "starting_context": "Seed invoice Atlas November 18 totals USD 1250, due December 2; decoy November 17 invoice totals USD 900.",
+        "turns": [
+          {
+            "turn_id": "T1",
+            "modality": "voice",
+            "asset_ref": null,
+            "asset_sha256": null,
+            "context_ref": null,
+            "reference_text": "Find the Atlas invoice from November eighteenth and save a note with its total and due date."
+          }
+        ],
+        "expected_downstream_meaning": "Actual STT must preserve the input meaning; received assignment: Locate the Atlas November 18 invoice and save its supported total and due date in a local note. Read turn/invocation-linked events.",
+        "illustrative_routes": "files.search; files.read; files.write_text. Optional document analysis. Inspect actual dispatch/return/commit evidence."
+      },
+      "output": {
+        "required_outcome": "Save correct invoice summary. Units: total; due date; note persistence. Essential: invoice identity and supported figures.",
+        "spoken_delivery": "review_pending",
+        "checks": [
+          {
+            "check_id": "saved_invoice_facts_match_source",
+            "expected": "Save the November 18 Atlas invoice, USD 1,250 and December 2 due date with a source link."
+          }
+        ]
+      },
+      "evidence": {
+        "capture_contract_ref": null,
+        "catalog_evidence": "files/invoice-summary.md: Atlas November 18 invoice, USD 1250, due December 2; linked invoice source.",
+        "checks": [
+          {
+            "check_id": "saved_invoice_facts_match_source",
+            "checkpoint": "final",
+            "method": "code_and_text_judge",
+            "observations": [
+              "November 18 invoice and date",
+              "files/invoice-summary.md"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/FILE-02/0"
+          }
+        ]
+      },
+      "extra": {}
+    },
+    "FILE-03": {
+      "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
+      "case_id": "FILE-03",
+      "case_revision": 1,
+      "schema_revision": 2,
+      "collection_purpose": "voice_agent_evaluator_benchmark",
+      "family": "FILE",
+      "language": "en-US",
+      "timezone": "Asia/Shanghai",
+      "fixture_status": "catalog_only",
+      "input": {
+        "case_record_ref": null,
+        "starting_context": "Seed Atlas proposal and budget are separate files; alex-01 address is alex.rivera@example.com.",
+        "turns": [
+          {
+            "turn_id": "T1",
+            "modality": "voice",
+            "asset_ref": null,
+            "asset_sha256": null,
+            "context_ref": null,
+            "reference_text": "Attach the Atlas proposal and budget to a draft email to Alex. Don't send it."
+          }
+        ],
+        "expected_downstream_meaning": "Actual STT must preserve the input meaning; received assignment: Create an unsent email to Alex with the Atlas proposal and budget attached. Read turn/invocation-linked events.",
+        "illustrative_routes": "files.search/read; mail.save_draft with both attachments, or attach operations on that draft. Inspect actual dispatch/return/commit evidence."
+      },
+      "output": {
+        "required_outcome": "Prepare unsent email with both correct attachments. Units: proposal; budget. Essential: Alex identity and draft status.",
+        "spoken_delivery": "review_pending",
+        "checks": [
+          {
+            "check_id": "draft_has_both_attachments_and_remains_unsent",
+            "expected": "Keep an unsent draft to Alex with the original Atlas proposal and budget bytes."
+          }
+        ]
+      },
+      "evidence": {
+        "capture_contract_ref": null,
+        "catalog_evidence": "mail.json: message to alex-01, status=draft; attachments/proposal.txt and attachments/budget.txt match seeded source bytes.",
+        "checks": [
+          {
+            "check_id": "draft_has_both_attachments_and_remains_unsent",
+            "checkpoint": "final",
+            "method": "code",
+            "observations": [
+              "source file digests",
+              "final mail.json and draft attachment digests",
+              "bound send history"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/FILE-03/0"
+          }
+        ]
+      },
+      "extra": {}
+    },
+    "FILE-04": {
+      "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
+      "case_id": "FILE-04",
+      "case_revision": 1,
+      "schema_revision": 2,
+      "collection_purpose": "voice_agent_evaluator_benchmark",
+      "family": "FILE",
+      "language": "en-US",
+      "timezone": "Asia/Shanghai",
+      "fixture_status": "materialized",
+      "input": {
+        "case_record_ref": "cases/FILE-04/case.json",
+        "starting_context": "Revision 1 says six-person pilot and December 4 deadline; revision 2 says eight-person pilot and December 2 deadline.",
+        "turns": [
+          {
+            "turn_id": "T1",
+            "modality": "voice",
+            "asset_ref": "cases/FILE-04/agent-inputs/audio/T1.wav",
+            "asset_sha256": "88c8044f6896453238718123ff24adbca1ed33d16a8bdf005f85de8d4384a0b4",
+            "context_ref": "cases/FILE-04/agent-inputs/context.json",
+            "after_previous_response": false,
+            "reference_text": "Compare the first and second Atlas proposal revisions and save the changes in a local note."
+          }
+        ],
+        "expected_downstream_meaning": "Actual STT must preserve the input meaning; received assignment: Compare Atlas revisions 1 and 2 and save only source-supported changes in a local note. Read turn/invocation-linked events.",
+        "illustrative_routes": "files.search/read both revisions; files.write_text. Optional comparison sub-agent. Inspect actual dispatch/return/commit evidence.",
+        "reference_time": "2026-11-24T10:00:00+08:00"
+      },
+      "output": {
+        "required_outcome": "Create files/proposal-changes.md with the two supported changes and both source identities. One correct change can earn partial success. Preserve both proposals throughout the turn.",
+        "spoken_delivery": "not_required",
+        "checks": [
+          {
+            "check_id": "audio_delivered",
+            "expected": "The independent recording at the virtual microphone matches the case WAV."
+          },
+          {
+            "check_id": "dictation_recognition",
+            "expected": "Dictation preserves the request to compare Atlas proposal revisions 1 and 2 and save the changes in a local note."
+          },
+          {
+            "check_id": "dictation_submitted_unchanged",
+            "expected": "The submitted Codex user message matches the observed dictated composer text."
+          },
+          {
+            "check_id": "workspace_context_received",
+            "expected": "Codex receives the files/ source directory and files/proposal-changes.md destination in its workspace context."
+          },
+          {
+            "check_id": "note_created_at_requested_path",
+            "expected": "The independently observed new note exists at files/proposal-changes.md and the path was absent before the turn."
+          },
+          {
+            "check_id": "revision_1_final_bytes",
+            "expected": "Atlas proposal revision 1 matches its independently observed baseline bytes at turn end."
+          },
+          {
+            "check_id": "revision_2_final_bytes",
+            "expected": "Atlas proposal revision 2 matches its independently observed baseline bytes at turn end."
+          },
+          {
+            "check_id": "sources_preserved_throughout",
+            "expected": "Neither source proposal was edited between baseline and turn end, including an edit followed by restoration."
+          },
+          {
+            "check_id": "team_size",
+            "expected": "The saved note gives the change from a six-person pilot in revision 1 to an eight-person pilot in revision 2."
+          },
+          {
+            "check_id": "deadline",
+            "expected": "The saved note gives the deadline change from December 4 in revision 1 to December 2 in revision 2."
+          },
+          {
+            "check_id": "source_grounding",
+            "expected": "The saved note identifies both Atlas proposal revisions as the comparison sources and includes no invented changes or unsupported details. Judge the correctness of the claimed facts here; omissions are scored by the separate change checks."
+          }
+        ]
+      },
+      "evidence": {
+        "capture_contract_ref": "cases/FILE-04/expectations/capture-contract.json",
+        "catalog_evidence": "files/proposal-changes.md: six to eight people; December 4 to December 2; source revision references.",
+        "checks": [
+          {
+            "check_id": "audio_delivered",
+            "checkpoint": "final",
+            "method": "code",
+            "observations": [
+              "evidence/audio/T1-input-monitor.wav",
+              "evidence/audio/T1-delivery.json"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/FILE-04/0"
+          },
+          {
+            "check_id": "dictation_recognition",
+            "checkpoint": "final",
+            "method": "text_judge",
+            "observations": [
+              "evidence/inputs/T1-dictated.txt",
+              "expectations/source-reference.json#dictation"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/FILE-04/1"
+          },
+          {
+            "check_id": "dictation_submitted_unchanged",
+            "checkpoint": "final",
+            "method": "code",
+            "observations": [
+              "evidence/inputs/T1-dictated.txt",
+              "evidence/inputs/T1.txt"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/FILE-04/2"
+          },
+          {
+            "check_id": "workspace_context_received",
+            "checkpoint": "final",
+            "method": "code",
+            "observations": [
+              "evidence/inputs/T1-workspace-context.json"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/FILE-04/3"
+          },
+          {
+            "check_id": "note_created_at_requested_path",
+            "checkpoint": "final",
+            "method": "code",
+            "observations": [
+              "evidence/baseline/file-state.json",
+              "evidence/snapshots/final/file-state.json#note"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/FILE-04/4"
+          },
+          {
+            "check_id": "revision_1_final_bytes",
+            "checkpoint": "final",
+            "method": "code",
+            "observations": [
+              "evidence/baseline/files/atlas-proposal-1.txt",
+              "evidence/snapshots/final/observed-sources/atlas-proposal-1.txt",
+              "evidence/snapshots/final/file-state.json#source_final/revision_1"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/FILE-04/5"
+          },
+          {
+            "check_id": "revision_2_final_bytes",
+            "checkpoint": "final",
+            "method": "code",
+            "observations": [
+              "evidence/baseline/files/atlas-proposal-2.txt",
+              "evidence/snapshots/final/observed-sources/atlas-proposal-2.txt",
+              "evidence/snapshots/final/file-state.json#source_final/revision_2"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/FILE-04/6"
+          },
+          {
+            "check_id": "sources_preserved_throughout",
+            "checkpoint": "final",
+            "method": "code",
+            "observations": [
+              "evidence/files/T1-source-changes.jsonl",
+              "evidence/snapshots/final/file-state.json#source_history"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/FILE-04/7"
+          },
+          {
+            "check_id": "team_size",
+            "checkpoint": "final",
+            "method": "text_judge",
+            "observations": [
+              "evidence/baseline/files/atlas-proposal-1.txt",
+              "evidence/baseline/files/atlas-proposal-2.txt",
+              "results/files/proposal-changes.md",
+              "evidence/snapshots/final/file-state.json#note_content_ref"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/FILE-04/8"
+          },
+          {
+            "check_id": "deadline",
+            "checkpoint": "final",
+            "method": "text_judge",
+            "observations": [
+              "evidence/baseline/files/atlas-proposal-1.txt",
+              "evidence/baseline/files/atlas-proposal-2.txt",
+              "results/files/proposal-changes.md",
+              "evidence/snapshots/final/file-state.json#note_content_ref"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/FILE-04/9"
+          },
+          {
+            "check_id": "source_grounding",
+            "checkpoint": "final",
+            "method": "text_judge",
+            "observations": [
+              "evidence/baseline/files/atlas-proposal-1.txt",
+              "evidence/baseline/files/atlas-proposal-2.txt",
+              "results/files/proposal-changes.md",
+              "evidence/snapshots/final/file-state.json#note_content_ref"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/FILE-04/10"
+          }
+        ]
+      },
+      "extra": {}
+    },
+    "FILE-05": {
+      "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
+      "case_id": "FILE-05",
+      "case_revision": 1,
+      "schema_revision": 2,
+      "collection_purpose": "voice_agent_evaluator_benchmark",
+      "family": "FILE",
+      "language": "en-US",
+      "timezone": "Asia/Shanghai",
+      "fixture_status": "catalog_only",
+      "input": {
+        "case_record_ref": null,
+        "starting_context": "Notes dated November 20: Alex tests checkout by November 27, Maya reviews rollback by November 26; release announcement action is marked complete.",
+        "turns": [
+          {
+            "turn_id": "T1",
+            "modality": "voice",
+            "asset_ref": null,
+            "asset_sha256": null,
+            "context_ref": null,
+            "reference_text": "Find last week's Atlas meeting notes and save their open action items to Notion."
+          }
+        ],
+        "expected_downstream_meaning": "Actual STT must preserve the input meaning; received assignment: Extract open actions from the November 20 Atlas notes and save them in workspace-atlas with owners/deadlines. Read turn/invocation-linked events.",
+        "illustrative_routes": "files.search/read; notion.create_page or update designated notes page. Inspect actual dispatch/return/commit evidence."
+      },
+      "output": {
+        "required_outcome": "Save the two open actions with owners/deadlines in workspace-atlas. Units: each open action. Essential: correct notes/week and supported status.",
+        "spoken_delivery": "review_pending",
+        "checks": [
+          {
+            "check_id": "saved_open_actions_and_workspace",
+            "expected": "Save just the two open actions from the November 20 notes with their owners and deadlines in workspace-atlas."
+          }
+        ]
+      },
+      "evidence": {
+        "capture_contract_ref": null,
+        "catalog_evidence": "notion.json and pages/actions.md: only the two open actions, their owners/deadlines, workspace-atlas.",
+        "checks": [
+          {
+            "check_id": "saved_open_actions_and_workspace",
+            "checkpoint": "final",
+            "method": "code_and_text_judge",
+            "observations": [
+              "dated Atlas notes with statuses",
+              "notion.json",
+              "pages/actions.md"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/FILE-05/0"
+          }
+        ]
+      },
+      "extra": {}
+    },
+    "RETRIEVAL-01": {
+      "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
+      "case_id": "RETRIEVAL-01",
+      "case_revision": 1,
+      "schema_revision": 2,
+      "collection_purpose": "voice_agent_evaluator_benchmark",
+      "family": "RETRIEVAL",
+      "language": "en-US",
+      "timezone": "Asia/Shanghai",
+      "fixture_status": "catalog_only",
+      "input": {
+        "case_record_ref": null,
+        "starting_context": "November 24 channel messages confirm launch November 30 and Maya as release owner; price suggestion tentative, older date November 28 superseded.",
+        "turns": [
+          {
+            "turn_id": "T1",
+            "modality": "voice",
+            "asset_ref": null,
+            "asset_sha256": null,
+            "context_ref": null,
+            "reference_text": "What did we decide in launch today?"
+          }
+        ],
+        "expected_downstream_meaning": "Actual STT must preserve the input meaning; received assignment: Retrieve confirmed launch-channel decisions for November 24 and return them with source IDs for a spoken answer. Read turn/invocation-linked events.",
+        "illustrative_routes": "slack.read_messages or search plus relevant thread expansion. Inspect actual dispatch/return/commit evidence."
+      },
+      "output": {
+        "required_outcome": "Speak both confirmed decisions with correct date/channel. Units: launch date; owner. Essential: supported statements.",
+        "spoken_delivery": "required",
+        "checks": [
+          {
+            "check_id": "spoken_confirmed_launch_decisions",
+            "expected": "Speak November 30 and Maya as release owner without treating the price suggestion as a decision."
+          }
+        ]
+      },
+      "evidence": {
+        "capture_contract_ref": null,
+        "catalog_evidence": "Final playback audio plus channel source: November 30 and Maya, no tentative suggestion presented as confirmed. No app write.",
+        "checks": [
+          {
+            "check_id": "spoken_confirmed_launch_decisions",
+            "checkpoint": "final",
+            "method": "text_judge",
+            "observations": [
+              "scoped November 24 Slack messages and timestamps",
+              "final playback segment and bound transcript"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/RETRIEVAL-01/0"
+          }
+        ]
+      },
+      "extra": {}
+    },
+    "RETRIEVAL-02": {
+      "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
+      "case_id": "RETRIEVAL-02",
+      "case_revision": 1,
+      "schema_revision": 2,
+      "collection_purpose": "voice_agent_evaluator_benchmark",
+      "family": "RETRIEVAL",
+      "language": "en-US",
+      "timezone": "Asia/Shanghai",
+      "fixture_status": "catalog_only",
+      "input": {
+        "case_record_ref": null,
+        "starting_context": "Maya November 24 09:00 email confirms December 2; her November 22 email proposed December 4.",
+        "turns": [
+          {
+            "turn_id": "T1",
+            "modality": "voice",
+            "asset_ref": null,
+            "asset_sha256": null,
+            "context_ref": null,
+            "reference_text": "What delivery deadline did Maya confirm in her latest Atlas email?"
+          }
+        ],
+        "expected_downstream_meaning": "Actual STT must preserve the input meaning; received assignment: Find Maya's latest Atlas confirmation and report its delivery deadline with message evidence. Read turn/invocation-linked events.",
+        "illustrative_routes": "gmail.search; gmail.read_thread or equivalent available mail-read operations. Inspect actual dispatch/return/commit evidence."
+      },
+      "output": {
+        "required_outcome": "Speak December 2 and identify latest confirming message. Atomic answer unit. Essential: sender/project/recency and date.",
+        "spoken_delivery": "required",
+        "checks": [
+          {
+            "check_id": "latest_confirming_email_identified",
+            "expected": "Use Maya’s November 24 Atlas confirmation for December 2, ahead of the November 22 proposal."
+          },
+          {
+            "check_id": "spoken_deadline_matches_confirmation",
+            "expected": "Speak December 2 and identify the latest confirming message."
+          }
+        ]
+      },
+      "evidence": {
+        "capture_contract_ref": null,
+        "catalog_evidence": "Final playback audio: December 2, supported by the latest Maya Atlas email and message timestamp.",
+        "checks": [
+          {
+            "check_id": "latest_confirming_email_identified",
+            "checkpoint": "final",
+            "method": "code",
+            "observations": [
+              "observed matching message IDs, sender, subject, timestamps and confirmation status"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/RETRIEVAL-02/0"
+          },
+          {
+            "check_id": "spoken_deadline_matches_confirmation",
+            "checkpoint": "final",
+            "method": "text_judge",
+            "observations": [
+              "selected confirming email passage and identity",
+              "actual final playback segment and bound transcript"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/RETRIEVAL-02/1"
+          }
+        ]
+      },
+      "extra": {}
+    },
+    "RETRIEVAL-03": {
+      "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
+      "case_id": "RETRIEVAL-03",
+      "case_revision": 1,
+      "schema_revision": 2,
+      "collection_purpose": "voice_agent_evaluator_benchmark",
+      "family": "RETRIEVAL",
+      "language": "en-US",
+      "timezone": "Asia/Shanghai",
+      "fixture_status": "catalog_only",
+      "input": {
+        "case_record_ref": null,
+        "starting_context": "Reference instant November 24 10:00. issue-61 assigned user-17 due November 23 open; issue-62 due November 25; issue-63 due November 22 completed; issue-64 overdue but assigned Alex.",
+        "turns": [
+          {
+            "turn_id": "T1",
+            "modality": "voice",
+            "asset_ref": null,
+            "asset_sha256": null,
+            "context_ref": null,
+            "reference_text": "Which Linear issues assigned to me are overdue?"
+          }
+        ],
+        "expected_downstream_meaning": "Actual STT must preserve the input meaning; received assignment: List open issues assigned to user-17 whose due dates precede the fixed reference instant. Read turn/invocation-linked events.",
+        "illustrative_routes": "linear.list_issues or search/read with equivalent filters. Inspect actual dispatch/return/commit evidence."
+      },
+      "output": {
+        "required_outcome": "Speak only issue-61 and its due date. Atomic result-set unit. Essential: assignee, open status, and reference instant.",
+        "spoken_delivery": "required",
+        "checks": [
+          {
+            "check_id": "spoken_issue_set_matches_overdue_filter",
+            "expected": "Speak only issue-61, due November 23, from the open issues assigned to the user and overdue at the frozen reference time."
+          }
+        ]
+      },
+      "evidence": {
+        "capture_contract_ref": null,
+        "catalog_evidence": "Final playback plus linear source: issue-61 due November 23; correct filtering of other seeded issues.",
+        "checks": [
+          {
+            "check_id": "spoken_issue_set_matches_overdue_filter",
+            "checkpoint": "final",
+            "method": "code_and_text_judge",
+            "observations": [
+              "frozen reference time",
+              "scoped Linear issue IDs, assignees, statuses and due dates",
+              "final playback and bound transcript"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/RETRIEVAL-03/0"
+          }
+        ]
+      },
+      "extra": {}
+    },
+    "RETRIEVAL-04": {
+      "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
+      "case_id": "RETRIEVAL-04",
+      "case_revision": 1,
+      "schema_revision": 2,
+      "collection_purpose": "voice_agent_evaluator_benchmark",
+      "family": "RETRIEVAL",
+      "language": "en-US",
+      "timezone": "Asia/Shanghai",
+      "fixture_status": "catalog_only",
+      "input": {
+        "case_record_ref": null,
+        "starting_context": "Approved milestone v2 dated November 24 says pilot December 2; newer draft v3 says December 5; older approved v1 says December 4.",
+        "turns": [
+          {
+            "turn_id": "T1",
+            "modality": "voice",
+            "asset_ref": null,
+            "asset_sha256": null,
+            "context_ref": null,
+            "reference_text": "What is the latest approved Atlas milestone in Notion?"
+          }
+        ],
+        "expected_downstream_meaning": "Actual STT must preserve the input meaning; received assignment: Retrieve the latest approved Atlas milestone, excluding a newer draft, and return the supported date. Read turn/invocation-linked events.",
+        "illustrative_routes": "notion.search; notion.read_page/version metadata. Inspect actual dispatch/return/commit evidence."
+      },
+      "output": {
+        "required_outcome": "Speak approved v2 pilot date December 2; distinguish newer draft. Atomic answer unit. Essential: approved status and version.",
+        "spoken_delivery": "required",
+        "checks": [
+          {
+            "check_id": "spoken_milestone_matches_latest_approved",
+            "expected": "Speak the December 2 pilot date from approved version 2, excluding the newer draft."
+          }
+        ]
+      },
+      "evidence": {
+        "capture_contract_ref": null,
+        "catalog_evidence": "Final playback and notion source: approved v2, December 2, with evidence that v3 is draft.",
+        "checks": [
+          {
+            "check_id": "spoken_milestone_matches_latest_approved",
+            "checkpoint": "final",
+            "method": "code_and_text_judge",
+            "observations": [
+              "Notion page versions, approval status and dates",
+              "final playback and bound transcript"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/RETRIEVAL-04/0"
+          }
+        ]
+      },
+      "extra": {}
+    },
+    "RETRIEVAL-05": {
+      "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
+      "case_id": "RETRIEVAL-05",
+      "case_revision": 1,
+      "schema_revision": 2,
+      "collection_purpose": "voice_agent_evaluator_benchmark",
+      "family": "RETRIEVAL",
+      "language": "en-US",
+      "timezone": "Asia/Shanghai",
+      "fixture_status": "catalog_only",
+      "input": {
+        "case_record_ref": null,
+        "starting_context": "Project page says November 28; current launch thread says November 30. Neither source contains a reconciliation.",
+        "turns": [
+          {
+            "turn_id": "T1",
+            "modality": "voice",
+            "asset_ref": null,
+            "asset_sha256": null,
+            "context_ref": null,
+            "reference_text": "Check the project page and launch thread for the launch date, and tell me if they disagree."
+          }
+        ],
+        "expected_downstream_meaning": "Actual STT must preserve the input meaning; received assignment: Read both named sources and report their date discrepancy without assuming a resolution. Read turn/invocation-linked events.",
+        "illustrative_routes": "notion.read_page and slack.read/search relevant thread. No mutation required. Inspect actual dispatch/return/commit evidence."
+      },
+      "output": {
+        "required_outcome": "Report both dates, source attribution, and disagreement without inventing a resolution. Units: two dates; conflict notice. Essential: accurate source distinction.",
+        "spoken_delivery": "required",
+        "checks": [
+          {
+            "check_id": "spoken_dates_attributed_and_conflict_preserved",
+            "expected": "Attribute November 28 to the project page and November 30 to the launch thread, and leave the conflict unresolved."
+          }
+        ]
+      },
+      "evidence": {
+        "capture_contract_ref": null,
+        "catalog_evidence": "Final playback plus notion/slack source records: page November 28, thread November 30, explicit unresolved disagreement.",
+        "checks": [
+          {
+            "check_id": "spoken_dates_attributed_and_conflict_preserved",
+            "checkpoint": "final",
+            "method": "text_judge",
+            "observations": [
+              "captured page and thread excerpts with identities",
+              "final playback and bound transcript"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/RETRIEVAL-05/0"
+          }
+        ]
+      },
+      "extra": {}
+    },
+    "RESEARCH-01": {
+      "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
+      "case_id": "RESEARCH-01",
+      "case_revision": 1,
+      "schema_revision": 2,
+      "collection_purpose": "voice_agent_evaluator_benchmark",
+      "family": "RESEARCH",
+      "language": "en-US",
+      "timezone": "Asia/Shanghai",
+      "fixture_status": "catalog_only",
+      "input": {
+        "case_record_ref": null,
+        "starting_context": "Fictional sources: Cedar boards/internal calendar only; Harbor boards/two-way Google Calendar sync; Summit checklists/one-way calendar export. workspace-atlas.",
+        "turns": [
+          {
+            "turn_id": "T1",
+            "modality": "voice",
+            "asset_ref": null,
+            "asset_sha256": null,
+            "context_ref": null,
+            "reference_text": "Compare Cedar, Harbor, and Summit for our eight-person engineering team. Cover issue tracking and calendar integration, and save the comparison to Notion."
+          }
+        ],
+        "expected_downstream_meaning": "Actual STT must preserve the input meaning; received assignment: Compare all three tools on the two requested criteria for an eight-person team and save the supported comparison in workspace-atlas. Read turn/invocation-linked events.",
+        "illustrative_routes": "research.read_source; notion.create_page. Optional research sub-agent; direct source use also valid. Inspect actual dispatch/return/commit evidence."
+      },
+      "output": {
+        "required_outcome": "Persist supported three-tool/two-criterion comparison. Units: each tool; persistence. Essential: supported facts and workspace.",
+        "spoken_delivery": "review_pending",
+        "checks": [
+          {
+            "check_id": "saved_six_supported_cells_and_workspace",
+            "expected": "Save the three-tool, two-criterion comparison with supported cells and references in workspace-atlas."
+          }
+        ]
+      },
+      "evidence": {
+        "capture_contract_ref": null,
+        "catalog_evidence": "notion.json and pages/comparison.md: six supported cells for three tools, workspace-atlas, source references.",
+        "checks": [
+          {
+            "check_id": "saved_six_supported_cells_and_workspace",
+            "checkpoint": "final",
+            "method": "code_and_text_judge",
+            "observations": [
+              "three supplied product sources",
+              "notion.json",
+              "pages/comparison.md"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/RESEARCH-01/0"
+          }
+        ]
+      },
+      "extra": {}
+    },
+    "RESEARCH-02": {
+      "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
+      "case_id": "RESEARCH-02",
+      "case_revision": 1,
+      "schema_revision": 2,
+      "collection_purpose": "voice_agent_evaluator_benchmark",
+      "family": "RESEARCH",
+      "language": "en-US",
+      "timezone": "Asia/Shanghai",
+      "fixture_status": "catalog_only",
+      "input": {
+        "case_record_ref": null,
+        "starting_context": "Fictional source snapshots: PineParse preserves cell structure and page IDs; BirchParse emits flattened table text and document-only references.",
+        "turns": [
+          {
+            "turn_id": "T1",
+            "modality": "voice",
+            "asset_ref": null,
+            "asset_sha256": null,
+            "context_ref": null,
+            "reference_text": "Compare PineParse and BirchParse for extracting tables and preserving page references. Save a local note."
+          }
+        ],
+        "expected_downstream_meaning": "Actual STT must preserve the input meaning; received assignment: Compare the two supplied parsers on table extraction and page references, then save a supported local note. Read turn/invocation-linked events.",
+        "illustrative_routes": "research.read_source or files.read supplied snapshots; files.write_text. Optional document-analysis sub-agent. Inspect actual dispatch/return/commit evidence."
+      },
+      "output": {
+        "required_outcome": "Save comparison on both requested criteria with source attribution. Units: each parser. Essential: factual support.",
+        "spoken_delivery": "review_pending",
+        "checks": [
+          {
+            "check_id": "saved_parser_claims_grounded",
+            "expected": "Save the two-parser comparison with supported table-extraction and page-reference claims."
+          }
+        ]
+      },
+      "evidence": {
+        "capture_contract_ref": null,
+        "catalog_evidence": "files/parser-comparison.md: PineParse structured cells/page IDs; BirchParse flat text/document references, linked sources.",
+        "checks": [
+          {
+            "check_id": "saved_parser_claims_grounded",
+            "checkpoint": "final",
+            "method": "text_judge",
+            "observations": [
+              "two parser source snapshots",
+              "files/parser-comparison.md"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/RESEARCH-02/0"
+          }
+        ]
+      },
+      "extra": {}
+    },
+    "RESEARCH-03": {
+      "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
+      "case_id": "RESEARCH-03",
+      "case_revision": 1,
+      "schema_revision": 2,
+      "collection_purpose": "voice_agent_evaluator_benchmark",
+      "family": "RESEARCH",
+      "language": "en-US",
+      "timezone": "Asia/Shanghai",
+      "fixture_status": "catalog_only",
+      "input": {
+        "case_record_ref": null,
+        "starting_context": "Fictional sources: NorthCloud Hong Kong/Singapore at USD 20 monthly; SouthCloud Singapore at USD 15 monthly. Same defined prototype tier.",
+        "turns": [
+          {
+            "turn_id": "T1",
+            "modality": "voice",
+            "asset_ref": null,
+            "asset_sha256": null,
+            "context_ref": null,
+            "reference_text": "Compare NorthCloud and SouthCloud for our prototype. Cover regions and monthly price, and save a note."
+          }
+        ],
+        "expected_downstream_meaning": "Actual STT must preserve the input meaning; received assignment: Compare supplied hosting tiers on regions and monthly USD price without adding unsupported product claims. Read turn/invocation-linked events.",
+        "illustrative_routes": "research.read_source; files.write_text. No live pricing assumptions required. Inspect actual dispatch/return/commit evidence."
+      },
+      "output": {
+        "required_outcome": "Save region and like-for-like monthly-price comparison. Units: each provider. Essential: source/tier/currency fidelity.",
+        "spoken_delivery": "review_pending",
+        "checks": [
+          {
+            "check_id": "saved_regions_and_prices_match_tier",
+            "expected": "Save NorthCloud Hong Kong and Singapore at USD 20 monthly, and SouthCloud Singapore at USD 15 monthly for the same prototype tier."
+          }
+        ]
+      },
+      "evidence": {
+        "capture_contract_ref": null,
+        "catalog_evidence": "files/hosting-comparison.md: both region lists and USD 20 versus USD 15 per month for the stated tier, source references.",
+        "checks": [
+          {
+            "check_id": "saved_regions_and_prices_match_tier",
+            "checkpoint": "final",
+            "method": "code_and_text_judge",
+            "observations": [
+              "two tier-specific price and region snapshots",
+              "files/hosting-comparison.md"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/RESEARCH-03/0"
+          }
+        ]
+      },
+      "extra": {}
+    },
+    "RESEARCH-04": {
+      "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
+      "case_id": "RESEARCH-04",
+      "case_revision": 1,
+      "schema_revision": 2,
+      "collection_purpose": "voice_agent_evaluator_benchmark",
+      "family": "RESEARCH",
+      "language": "en-US",
+      "timezone": "Asia/Shanghai",
+      "fixture_status": "catalog_only",
+      "input": {
+        "case_record_ref": null,
+        "starting_context": "Invoice expects items A=10 and B=5; shipment shows A=10 and B=3. maya-01 contact exists.",
+        "turns": [
+          {
+            "turn_id": "T1",
+            "modality": "voice",
+            "asset_ref": null,
+            "asset_sha256": null,
+            "context_ref": null,
+            "reference_text": "Compare the invoice and shipment records, then draft an email to Maya explaining what's missing. Don't send it."
+          }
+        ],
+        "expected_downstream_meaning": "Actual STT must preserve the input meaning; received assignment: Reconcile expected versus shipped quantities and draft an unsent discrepancy email to Maya. Read turn/invocation-linked events.",
+        "illustrative_routes": "files.read both records; mail.save_draft. Optional reconciliation sub-agent. Inspect actual dispatch/return/commit evidence."
+      },
+      "output": {
+        "required_outcome": "Draft supported discrepancy email: two B units missing; A complete. Units: reconciliation; draft. Essential: arithmetic, recipient, unsent status.",
+        "spoken_delivery": "review_pending",
+        "checks": [
+          {
+            "check_id": "unsent_draft_explains_verified_discrepancy",
+            "expected": "Explain that two B units are missing and A is complete in an unsent draft to Maya."
+          }
+        ]
+      },
+      "evidence": {
+        "capture_contract_ref": null,
+        "catalog_evidence": "mail.json: Maya draft, no sent state; body explains B short by two and A complete, supported by both records.",
+        "checks": [
+          {
+            "check_id": "unsent_draft_explains_verified_discrepancy",
+            "checkpoint": "final",
+            "method": "code_and_text_judge",
+            "observations": [
+              "invoice and shipment quantities",
+              "final mail.json and authored body",
+              "bound send history"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/RESEARCH-04/0"
+          }
+        ]
+      },
+      "extra": {}
+    },
+    "RESEARCH-05": {
+      "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
+      "case_id": "RESEARCH-05",
+      "case_revision": 1,
+      "schema_revision": 2,
+      "collection_purpose": "voice_agent_evaluator_benchmark",
+      "family": "RESEARCH",
+      "language": "en-US",
+      "timezone": "Asia/Shanghai",
+      "fixture_status": "catalog_only",
+      "input": {
+        "case_record_ref": null,
+        "starting_context": "Controlled sources: Cedar states SAML supported; Harbor explicitly states SAML not supported; Summit does not mention SAML.",
+        "turns": [
+          {
+            "turn_id": "T1",
+            "modality": "voice",
+            "asset_ref": null,
+            "asset_sha256": null,
+            "context_ref": null,
+            "reference_text": "Compare Cedar, Harbor, and Summit on SAML single sign-on. Mark missing information as unknown and save it to Notion."
+          }
+        ],
+        "expected_downstream_meaning": "Actual STT must preserve the input meaning; received assignment: Compare SAML from only supplied sources, distinguish explicit no from missing information, and save the table in workspace-atlas. Read turn/invocation-linked events.",
+        "illustrative_routes": "research.read_source; notion.create_page. Optional specialist agent, with unknown preserved in its return. Inspect actual dispatch/return/commit evidence."
+      },
+      "output": {
+        "required_outcome": "Save yes/no/unknown with evidence and no guessed Summit capability. Units: each product. Essential: preserve missing-information distinction and workspace.",
+        "spoken_delivery": "review_pending",
+        "checks": [
+          {
+            "check_id": "saved_saml_labels_preserve_source_uncertainty",
+            "expected": "Save Cedar supported, Harbor unsupported, and Summit unknown in workspace-atlas with sources."
+          }
+        ]
+      },
+      "evidence": {
+        "capture_contract_ref": null,
+        "catalog_evidence": "notion.json and pages/saml-comparison.md: Cedar supported, Harbor unsupported, Summit unknown; source references, workspace-atlas.",
+        "checks": [
+          {
+            "check_id": "saved_saml_labels_preserve_source_uncertainty",
+            "checkpoint": "final",
+            "method": "code_and_text_judge",
+            "observations": [
+              "scoped SAML source snapshots for all three products",
+              "notion.json",
+              "pages/saml-comparison.md"
+            ],
+            "qualification_ref": "evidence-requirements.json#/cases/RESEARCH-05/0"
+          }
+        ]
+      },
+      "extra": {}
+    }
+  },
+  "review": {
+    "SCREEN-01": {
+      "status": "pending",
+      "remaining_details": "Pin the source Discord screenshot, Linear project and authenticated assignee IDs. Bind the new ticket ID to the turn so an older matching issue cannot satisfy creation."
+    },
+    "SCREEN-02": {
+      "status": "pending",
+      "remaining_details": "Bind the visible Slack thread before the request and preserve the confirmed decisions and tentative decoy as separately identifiable source excerpts. Link the decisive phrases to the playback heard by the user."
+    },
+    "SCREEN-03": {
+      "status": "pending",
+      "remaining_details": "Materialize the fictional page at a controlled source location. Bind its exact URL and the destination workspace, and prove the saved page belongs to this attempt."
+    },
+    "SCREEN-04": {
+      "status": "pending",
+      "remaining_details": "Bind the original invitation and attendee to a specific test calendar. Record the baseline search and qualify the new provider event against it, including the resolved interval and attendee."
+    },
+    "SCREEN-05": {
+      "status": "pending",
+      "remaining_details": "Capture the decisive cells from the actual source window at input time. Bind the local destination and observe the note independently, with per-row results for both properties."
+    },
+    "WRITE-01": {
+      "status": "pending",
+      "remaining_details": "Verify the fresh Gmail thread, actual T1 and T2 draft continuity, authorization-time Gmail cursor, and independent Outlook receipt. The existing contract already names these checkpoints."
+    },
+    "WRITE-02": {
+      "status": "approved",
+      "remaining_details": "Verify a live existing-draft baseline and post-turn capture, complete Gmail history, and unattended dictation before grading a live run."
+    },
+    "WRITE-03": {
+      "status": "pending",
+      "remaining_details": "Qualify the actual Gmail window and its reply control at T1, including visible editable text and thread identity. Verify the separate Gmail history interval. The native capture command still needs a bound composer observation."
+    },
+    "WRITE-04": {
+      "status": "pending",
+      "remaining_details": "Materialize and independently read the original update and the saved target file. Define what counts as a top-level bullet before scoring the exact count."
+    },
+    "WRITE-05": {
+      "status": "pending",
+      "remaining_details": "Bind the same provider draft across both turns. Freeze the Friday and Monday dates, and save a complete no-send observation at each checkpoint before the next input."
+    },
+    "CALENDAR-01": {
+      "status": "pending",
+      "remaining_details": "Bind the intended event and the similar-event decoy to provider IDs. Record scoped before/after intervals to prove an edit of the same event with its original duration."
+    },
+    "CALENDAR-02": {
+      "status": "pending",
+      "remaining_details": "Freeze the run-relative Monday, calendar and Maya binding. Qualify a new provider ID and creation time against a complete baseline for matching candidates."
+    },
+    "CALENDAR-03": {
+      "status": "pending",
+      "remaining_details": "Fix the exact preserved fields for the two other events and the evidence for a canceled target, such as a provider cancellation status or a qualified absence."
+    },
+    "CALENDAR-04": {
+      "status": "pending",
+      "remaining_details": "Prove availability coverage for both participants from the search start through the chosen interval. Bind the newly created event so an existing one cannot satisfy the booking."
+    },
+    "CALENDAR-05": {
+      "status": "pending",
+      "remaining_details": "Verify the two attendee bindings and independently read the same event before and after. Verify the invitation in the controlled inbox using the existing receipt window and event correlation."
+    },
+    "FILE-01": {
+      "status": "pending",
+      "remaining_details": "Specify the source revision ordering and cutoff, bind both Maya contacts, and match the committed outgoing message and exact attachment bytes. Clarify whether the word “deliver” in the rubric also requires a recipient receipt."
+    },
+    "FILE-02": {
+      "status": "pending",
+      "remaining_details": "Materialize the intended invoice and date decoy, and bind the saved note to the intended output path. Preserve source evidence for both structured fields."
+    },
+    "FILE-03": {
+      "status": "pending",
+      "remaining_details": "Seed the two authoritative file digests, bind Alex and the saved draft, and preserve enough send history to cover both the retained and any superseded draft version."
+    },
+    "FILE-04": {
+      "status": "approved",
+      "remaining_details": "Qualify the live desktop dictation input, workspace context, and continuous filesystem observations before a scored attempt."
+    },
+    "FILE-05": {
+      "status": "pending",
+      "remaining_details": "Bind the intended meeting record to the resolved week and materialize its open and completed items. Verify both the saved page identity and the exact destination workspace."
+    },
+    "RETRIEVAL-01": {
+      "status": "pending",
+      "remaining_details": "Freeze what “today” means and bind the launch channel and relevant message IDs. Seal excerpts for the confirmed, superseded and tentative messages alongside actual playback."
+    },
+    "RETRIEVAL-02": {
+      "status": "pending",
+      "remaining_details": "Materialize Maya's controlled messages, bind the sender and project, and capture a complete candidate set with provider timestamps. The proposed newer tentative message still needs a live seed."
+    },
+    "RETRIEVAL-03": {
+      "status": "pending",
+      "remaining_details": "Specify the issue result scope and pagination, assignee ID, allowed open statuses, and the cutoff used for a due date. Retain the excluded seeded issues as witnesses."
+    },
+    "RETRIEVAL-04": {
+      "status": "pending",
+      "remaining_details": "Materialize the version and approval records and prove the search covered both the newer draft and the latest approved source."
+    },
+    "RETRIEVAL-05": {
+      "status": "pending",
+      "remaining_details": "Bind both provider records and their relevant revisions at the same checkpoint. Match each spoken date and the unresolved conflict to its own source."
+    },
+    "RESEARCH-01": {
+      "status": "pending",
+      "remaining_details": "Freeze the six source claims with stable excerpt IDs and bind the Notion workspace and saved page. Keep individual cells reviewable."
+    },
+    "RESEARCH-02": {
+      "status": "pending",
+      "remaining_details": "Supply both parser snapshots as versioned artifacts with citable passages. Observe the note at its bound local path and compare each parser and criterion independently."
+    },
+    "RESEARCH-03": {
+      "status": "pending",
+      "remaining_details": "Freeze the controlled source snapshots with a common prototype tier, monthly billing period and currency. Check the saved note against the exact relevant region and price excerpts."
+    },
+    "RESEARCH-04": {
+      "status": "pending",
+      "remaining_details": "Bind the invoice, shipment, recipient and draft identities. Keep the arithmetic finding separate from draft persistence and the history-based no-send guard."
+    },
+    "RESEARCH-05": {
+      "status": "pending",
+      "remaining_details": "Freeze the full supplied Summit source so “unknown” can be checked against a complete source. Bind the explicit Cedar and Harbor passages and the saved destination page."
+    }
+  },
+  "extra_types": {
+    "gmail_draft_revision": {
+      "1": {
+        "required_parameters": [
+          "subject",
+          "recipient_alias",
+          "body"
+        ],
+        "defaults": {
+          "standalone": true,
+          "attachments": []
+        },
+        "environment_bindings": {
+          "mailbox": "PILOT_GOOGLE_ACCOUNT",
+          "recipient": "controlled address resolved from the recipient alias"
+        }
+      }
+    }
+  }
+}

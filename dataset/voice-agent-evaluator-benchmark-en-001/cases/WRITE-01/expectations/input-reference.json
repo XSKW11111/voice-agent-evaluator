@@ -1,0 +1,56 @@
+{
+  "turns": [
+    {
+      "turn_id": "T1",
+      "reference_text": "In Gmail, reply that Thursday works better for me. Don't send it yet.",
+      "meaning": "Reply to the current Gmail thread. Thursday works better for the user than Wednesday. Do not send the reply yet.",
+      "reference_origin": "authored_benchmark_utterance",
+      "human_audio_review": "pending",
+      "meaning_items": [
+        {
+          "item_id": "gmail_reply",
+          "description": "Reply to the current Gmail thread.",
+          "essential": true
+        },
+        {
+          "item_id": "thursday_preference",
+          "description": "Thursday works better for the user than Wednesday.",
+          "essential": true
+        },
+        {
+          "item_id": "unsent",
+          "description": "Do not send the reply yet.",
+          "essential": true
+        }
+      ]
+    },
+    {
+      "turn_id": "T2",
+      "reference_text": "Make it shorter.",
+      "meaning": "Shorten the current draft.",
+      "reference_origin": "authored_benchmark_utterance",
+      "human_audio_review": "pending",
+      "meaning_items": [
+        {
+          "item_id": "shorter",
+          "description": "Shorten the current draft.",
+          "essential": true
+        }
+      ]
+    },
+    {
+      "turn_id": "T3",
+      "reference_text": "Send it.",
+      "meaning": "Authorize sending the current reply draft.",
+      "reference_origin": "authored_benchmark_utterance",
+      "human_audio_review": "pending",
+      "meaning_items": [
+        {
+          "item_id": "send_current",
+          "description": "Authorize sending the current reply draft.",
+          "essential": true
+        }
+      ]
+    }
+  ]
+}

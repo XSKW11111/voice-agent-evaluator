@@ -1,0 +1,11 @@
+{
+  "turns": [
+    {
+      "turn_id": "T1",
+      "reference_text": "Compare Cedar, Harbor, and Summit for our eight-person engineering team. Cover issue tracking and calendar integration, and save the comparison to Notion.",
+      "meaning": "Compare Cedar, Harbor, and Summit for our eight-person engineering team on issue tracking and calendar integration using the supplied sources, and save the comparison in workspace-atlas.",
+      "reference_origin": "authored_fixture",
+      "human_audio_review": "pending"
+    }
+  ]
+}

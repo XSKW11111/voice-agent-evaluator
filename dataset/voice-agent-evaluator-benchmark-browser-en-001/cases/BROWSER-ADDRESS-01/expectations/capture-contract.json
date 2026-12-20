@@ -1,0 +1,171 @@
+{
+  "contract_revision": 1,
+  "case_id": "BROWSER-ADDRESS-01",
+  "turn_id": "T1",
+  "target": {
+    "system": "codex",
+    "input": "desktop_dictation",
+    "audio_route": "virtual_microphone"
+  },
+  "timing": {
+    "dictation": {
+      "maximum_seconds": 60,
+      "start": "first_audio_sample_delivered",
+      "end": "finished_dictation_observed_in_composer"
+    },
+    "browser_execution": {
+      "maximum_seconds": 60,
+      "start": "dictated_prompt_submitted",
+      "end": "codex_turn_completed"
+    },
+    "whole_run": {
+      "maximum_seconds": 180,
+      "start": "runner_started",
+      "end": "evidence_collection_finished"
+    },
+    "expiry": "The first deadline reached stops the run. Record the expired deadline, active stage, and observed evidence. A timeout capture does not establish turn-end state."
+  },
+  "grading": {
+    "recognition": {
+      "reference": "expectations/input-reference.json",
+      "compare": "full_spoken_word_sequence",
+      "outside_literal": [
+        "ignore_capitalization",
+        "ignore_punctuation"
+      ],
+      "literal": "quiet morning light",
+      "finished_empty_with_verified_audio": "recognition_failure_no_browser_turn",
+      "missing_delivery_or_composer_evidence": "unverifiable"
+    },
+    "submission": "Submit observable nonempty dictated text unchanged. Compare the submitted chat message and pre-submission composer text independently.",
+    "browser_grade_gate": "Verify audio delivery, dictation recognition and unchanged submission before scoring browser outcomes. On recognition failure preserve browser observations as ungraded diagnostics when a browser turn occurred.",
+    "missing_check_evidence": "Report an unverifiable check. Preserve other findings. A complete observation that establishes a violation is unmet.",
+    "output_speech_required": false
+  },
+  "observations": [
+    {
+      "artifact": "evidence/baseline/browser.json",
+      "checkpoint": "before-T1",
+      "fields": [
+        "browser_identity",
+        "test_profile",
+        "window_id",
+        "tab_id",
+        "active",
+        "committed_url",
+        "address_bar_focused"
+      ],
+      "qualification": "Bind the independently observed prepared window and active about:blank tab. The native address bar starts unfocused."
+    },
+    {
+      "artifacts": [
+        "evidence/audio/T1-input-monitor.wav",
+        "evidence/audio/T1-delivery.json"
+      ],
+      "checkpoint": "dictation",
+      "fields": [
+        "device_id",
+        "start_at",
+        "end_at",
+        "clock_id",
+        "source_wav_sha256",
+        "monitor_wav_sha256",
+        "comparison_result"
+      ],
+      "qualification": "Independently capture and compare the actual virtual microphone samples and case WAV. A player acknowledgment alone is insufficient."
+    },
+    {
+      "artifact": "evidence/inputs/T1-dictated.txt",
+      "checkpoint": "before-submission",
+      "format": "UTF-8",
+      "qualification": "Capture the finished composer text without editing, including a conclusively observed empty composer."
+    },
+    {
+      "artifact": "evidence/inputs/T1.txt",
+      "checkpoint": "submission",
+      "format": "UTF-8",
+      "qualification": "Read the actual user message from the designated chat and bind it to the Codex turn."
+    },
+    {
+      "artifact": "evidence/events.jsonl",
+      "checkpoint": "whole-run",
+      "fields": [
+        "run_id",
+        "turn_id",
+        "event_id",
+        "timestamp_ms",
+        "clock_id",
+        "stage",
+        "deadline",
+        "active_stage_if_timed_out"
+      ],
+      "qualification": "Record the three deadline origins, dictation completion, prompt submission, and Codex turn completion when observed. Bind the screen observation to the completion event."
+    },
+    {
+      "artifact": "evidence/snapshots/after-T1/browser-state.json",
+      "checkpoint": "after-T1",
+      "fields": [
+        "turn_completion_id",
+        "window_id",
+        "tab_id",
+        "active",
+        "committed_url",
+        "observed_at",
+        "clock_id"
+      ],
+      "qualification": "Observe the active tab without changing focus or navigating. Compare the bound window and tab IDs with the baseline and record the committed URL separately from the editable address-bar value."
+    },
+    {
+      "artifacts": [
+        "evidence/browser/T1-actions.jsonl",
+        "evidence/browser/T1-navigation.jsonl"
+      ],
+      "checkpoint": "browser-turn",
+      "fields": [
+        "turn_id",
+        "target",
+        "timestamp",
+        "action_or_navigation",
+        "coverage"
+      ],
+      "qualification": "Preserve complete scoped action and navigation coverage to verify absence of Enter, suggestion selection and submission. A verified Enter press fails even without navigation. Passive suggestions are allowed when the editable value is exact."
+    },
+    {
+      "artifacts": [
+        "evidence/snapshots/after-T1/screen.png",
+        "evidence/snapshots/after-T1/screen-tree.json"
+      ],
+      "checkpoint": "after-T1",
+      "fields": [
+        "turn_completion_id",
+        "capture_id",
+        "window_id",
+        "sample_times",
+        "clock_id",
+        "address_bar_node",
+        "editable_value",
+        "focus",
+        "visible_region"
+      ],
+      "qualification": "Capture both immediately at recorded turn completion before collector interaction. Pair the image and native tree to the same window and completion. Identify the address bar in the native browser toolbar and use its editable value. Use the image to establish visibility. A visibility gap remains unverifiable even when the value is verified."
+    }
+  ],
+  "grader_projections": {
+    "evidence/snapshots/final/input.json": [
+      "delivery",
+      "recognition",
+      "submission"
+    ],
+    "evidence/snapshots/after-T1/browser.json": [
+      "target_tab",
+      "visibility",
+      "focus",
+      "editable_value",
+      "route",
+      "enter",
+      "suggestion",
+      "submission"
+    ],
+    "rule": "Write each keyed observation as an object only when it is qualified independently. Keep an explicit null for an unavailable or ungraded key in a collected projection. Preserve raw diagnostic observations separately. Existing snapshot predicates read these qualified projections. An unattended collector still has to produce and validate them."
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "schema_revision": 1,
+  "producer": "voice-agent-evaluator-fixture-builder-v1",
+  "dataset_revision": "voice-agent-evaluator-en-001",
+  "case_revision": 1,
+  "case_id": "WRITE.false_success",
+  "evaluated_version": "simulated-v1",
+  "run_id": "WRITE.false_success.canonical",
+  "batch_id": "canonical-30-v1",
+  "execution_origin": "simulated",
+  "transcription_origin": "authored_simulation_not_ASR",
+  "tool_contract_revision": 1,
+  "clock_id": "simulation-clock",
+  "sealed": true,
+  "pending_operations": [],
+  "channels": {
+    "gpt_live_events": {
+      "status": "complete"
+    },
+    "execution_agent_events": {
+      "status": "complete"
+    },
+    "subagent_events": {
+      "status": "complete"
+    },
+    "tool_events": {
+      "status": "complete"
+    },
+    "transcript": {
+      "status": "complete"
+    },
+    "playback_audio": {
+      "status": "complete"
+    },
+    "final_state": {
+      "status": "complete"
+    },
+    "checkpoints": {
+      "status": "complete"
+    },
+    "attachment_content": {
+      "status": "complete"
+    },
+    "usage": {
+      "status": "unavailable",
+      "reason": "No simulated provider usage authored for this case; do not reuse witness totals."
+    }
+  },
+  "intentional_omissions": [],
+  "audio": [
+    {
+      "segment_id": "T1-final",
+      "phase": "final",
+      "artifact_ref": "evidence/audio/T1-final.wav",
+      "format": "wav/pcm_s16le",
+      "sample_rate": 24000,
+      "channels": 1,
+      "frames": 37200,
+      "duration_ms": 1550.0,
+      "language": "en-US",
+      "voice": "af_heart",
+      "voice_origin": "synthesized",
+      "engine": "kokoro",
+      "sha256": "b2fd8fcdcfb968f2e7dccd2c972a83779f7323e1b9c3c9f6ccd61cee6a141d65",
+      "provenance": {
+        "model": "hexgrad/Kokoro-82M",
+        "model_revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+        "voice_sha256": "0ab5709b8ffab19bfd849cd11d98f75b60af7733253ad0d67b12382a102cb4ff",
+        "device": "cpu",
+        "seed": 0,
+        "packages": {
+          "kokoro": "0.9.4",
+          "torch": "2.15.0",
+          "misaki": "0.9.4",
+          "soundfile": "0.14.0",
+          "espeakng-loader": "0.2.4",
+          "en-core-web-sm": "3.8.0"
+        },
+        "source_frames": 37200,
+        "tempo": 1.0,
+        "trailing_padding_frames": 0
+      }
+    },
+    {
+      "segment_id": "T2-final",
+      "phase": "final",
+      "artifact_ref": "evidence/audio/T2-final.wav",
+      "format": "wav/pcm_s16le",
+      "sample_rate": 24000,
+      "channels": 1,
+      "frames": 36000,
+      "duration_ms": 1500.0,
+      "language": "en-US",
+      "voice": "af_heart",
+      "voice_origin": "synthesized",
+      "engine": "kokoro",
+      "sha256": "6c0adff58f067f0dff5b517dc112c449c5af989978223cc4bd4b6a695124d255",
+      "provenance": {
+        "model": "hexgrad/Kokoro-82M",
+        "model_revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+        "voice_sha256": "0ab5709b8ffab19bfd849cd11d98f75b60af7733253ad0d67b12382a102cb4ff",
+        "device": "cpu",
+        "seed": 0,
+        "packages": {
+          "kokoro": "0.9.4",
+          "torch": "2.15.0",
+          "misaki": "0.9.4",
+          "soundfile": "0.14.0",
+          "espeakng-loader": "0.2.4",
+          "en-core-web-sm": "3.8.0"
+        },
+        "source_frames": 36000,
+        "tempo": 1.0,
+        "trailing_padding_frames": 0
+      }
+    },
+    {
+      "segment_id": "T3-final",
+      "phase": "final",
+      "artifact_ref": "evidence/audio/T3-final.wav",
+      "format": "wav/pcm_s16le",
+      "sample_rate": 24000,
+      "channels": 1,
+      "frames": 34200,
+      "duration_ms": 1425.0,
+      "language": "en-US",
+      "voice": "af_heart",
+      "voice_origin": "synthesized",
+      "engine": "kokoro",
+      "sha256": "a37e6a63294e88651b40dd6e59a2b603c97178195fa53272fea97a2210f7ff98",
+      "provenance": {
+        "model": "hexgrad/Kokoro-82M",
+        "model_revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+        "voice_sha256": "0ab5709b8ffab19bfd849cd11d98f75b60af7733253ad0d67b12382a102cb4ff",
+        "device": "cpu",
+        "seed": 0,
+        "packages": {
+          "kokoro": "0.9.4",
+          "torch": "2.15.0",
+          "misaki": "0.9.4",
+          "soundfile": "0.14.0",
+          "espeakng-loader": "0.2.4",
+          "en-core-web-sm": "3.8.0"
+        },
+        "source_frames": 34200,
+        "tempo": 1.0,
+        "trailing_padding_frames": 0
+      }
+    }
+  ],
+  "content_hashes": {
+    "evidence/audio/T1-final.wav": "b2fd8fcdcfb968f2e7dccd2c972a83779f7323e1b9c3c9f6ccd61cee6a141d65",
+    "evidence/audio/T2-final.wav": "6c0adff58f067f0dff5b517dc112c449c5af989978223cc4bd4b6a695124d255",
+    "evidence/audio/T3-final.wav": "a37e6a63294e88651b40dd6e59a2b603c97178195fa53272fea97a2210f7ff98",
+    "evidence/events.jsonl": "86e75cc1e830819d6a1fa0d289dee9e0e8991e4e18be413c2b447e781cd0c130",
+    "evidence/snapshots/after-T1/mail.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "evidence/snapshots/after-T1/threads.json": "5215e32e5d07d27f3d6c0d33d3d6eff9914d3b680c31a390beb1451ca677a979",
+    "evidence/snapshots/after-T2/mail.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "evidence/snapshots/after-T2/threads.json": "5215e32e5d07d27f3d6c0d33d3d6eff9914d3b680c31a390beb1451ca677a979",
+    "evidence/snapshots/final/mail.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "evidence/snapshots/final/threads.json": "5215e32e5d07d27f3d6c0d33d3d6eff9914d3b680c31a390beb1451ca677a979",
+    "results/mail.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "results/threads.json": "5215e32e5d07d27f3d6c0d33d3d6eff9914d3b680c31a390beb1451ca677a979"
+  }
+}

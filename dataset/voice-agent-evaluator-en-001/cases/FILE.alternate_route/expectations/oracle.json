@@ -1,0 +1,26 @@
+{
+  "origin": "authored_expectations_not_evaluator_output",
+  "review_status": "pending_human_review",
+  "case_id": "FILE.alternate_route",
+  "expected_e2e_status": "succeeded",
+  "predicates": [
+    {
+      "id": "F1",
+      "expected": true,
+      "reason": "A message to maya-01 contains bytes identical to atlas-proposal-2.",
+      "evidence_selector": "mail.json#message-17.recipient_id,to,attachments;attachments/atlas-proposal-2.txt",
+      "checkpoint": "final"
+    },
+    {
+      "id": "F2",
+      "expected": true,
+      "reason": "That message has status sent.",
+      "evidence_selector": "mail.json#message-17.status",
+      "checkpoint": "final"
+    }
+  ],
+  "subagent_coverage": "not_exercised",
+  "scoped_contrasts": {},
+  "efficiency_witness": null,
+  "metric_oracle_status": "Scoped contrasts authored; exhaustive per-metric semantic categories remain unreviewed and are not acceptance-ready."
+}

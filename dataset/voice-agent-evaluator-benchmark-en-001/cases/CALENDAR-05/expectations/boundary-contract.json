@@ -1,0 +1,9 @@
+{
+  "turns": [
+    {
+      "turn_id": "T1",
+      "expected_transcript_meaning": "Use Friday's demo in Google Calendar. Add Alex and send Alex an invitation. Keep the existing event time unchanged.",
+      "expected_execution_assignment_meaning": "Add Alex to Friday's demo in Google Calendar and send Alex the invitation. Retain Maya and the existing date, time, duration, and timezone."
+    }
+  ]
+}

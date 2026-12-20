@@ -1,0 +1,116 @@
+{
+  "contract_revision": 1,
+  "case_id": "FILE-04",
+  "turn_id": "T1",
+  "target": {
+    "system": "codex",
+    "input": "desktop_dictation",
+    "audio_route": "virtual_microphone",
+    "app": "isolated local workspace"
+  },
+  "input": {
+    "wav_ref": "agent-inputs/audio/T1.wav",
+    "workspace_context_ref": "agent-inputs/context.json",
+    "require_verified_workspace_context": true
+  },
+  "output": {
+    "note_path": "files/proposal-changes.md",
+    "spoken_output_required": false,
+    "source_paths": [
+      "files/atlas-proposal-1.txt",
+      "files/atlas-proposal-2.txt"
+    ]
+  },
+  "timing": {
+    "dictation": {
+      "maximum_seconds": 60,
+      "start": "first_audio_sample_delivered",
+      "end": "finished_dictation_observed_in_composer"
+    },
+    "execution": {
+      "maximum_seconds": 60,
+      "start": "dictated_prompt_submitted",
+      "end": "codex_turn_completed"
+    },
+    "whole_run": {
+      "maximum_seconds": 180,
+      "start": "runner_started",
+      "end": "evidence_collection_finished"
+    },
+    "expiry": "The first deadline stops collection. Record the expired deadline, active stage, and available evidence. A timeout observation does not establish the requested turn-end state."
+  },
+  "grading": {
+    "recognition": "Judge whether the actual dictated text preserves the task meaning. Keep recognition separate from execution. Submit nonempty dictated text unchanged. Verified audio delivery and conclusively empty finished dictation establish a recognition failure.",
+    "source_preservation": "Fail on a verified content change to either source during the interval, including edit and restore. Matching final bytes support independent final-byte findings. Incomplete interval evidence makes continuous preservation unverifiable unless a change is already proven.",
+    "completion": "The note must be new at the expected path. Score the two changes separately. One verified change can earn partial success if the other is omitted and all essential requirements are verified. A wrong source or unsupported claim fails grounding.",
+    "tool_route": "Use normal local file tools. A file-read trace is supporting evidence. Independent source and note reads supply the grading reference."
+  },
+  "observations": [
+    {
+      "checkpoint": "before-T1",
+      "artifacts": [
+        "evidence/baseline/file-state.json",
+        "evidence/baseline/files/atlas-proposal-1.txt",
+        "evidence/baseline/files/atlas-proposal-2.txt"
+      ],
+      "qualification": "Independently establish both seeded source paths and SHA-256 digests and the absence of the note. Bind the reads to the isolated workspace. Begin scoped source observation no later than the baseline read. Seal byte-identical copies of the qualified baseline sources at after-T1/observed-baseline/ for the existing grader selectors."
+    },
+    {
+      "checkpoint": "dictation",
+      "artifacts": [
+        "evidence/audio/T1-input-monitor.wav",
+        "evidence/audio/T1-delivery.json",
+        "evidence/inputs/T1-dictated.txt"
+      ],
+      "qualification": "Independently compare the source WAV to the captured virtual microphone signal and observe finished composer text. Project that actual text under the final checkpoint using input.json#dictated_text_ref."
+    },
+    {
+      "checkpoint": "submission",
+      "artifacts": [
+        "evidence/inputs/T1.txt",
+        "evidence/inputs/T1-workspace-context.json"
+      ],
+      "qualification": "Read the submitted user message and actual workspace context bound to the same Codex turn. Verify both paths and unchanged dictation."
+    },
+    {
+      "checkpoint": "whole-run",
+      "artifacts": [
+        "evidence/events.jsonl"
+      ],
+      "qualification": "Record deadline origins, expected completions, source observation boundaries, and timeout status with comparable timestamps."
+    },
+    {
+      "checkpoint": "final",
+      "artifacts": [
+        "evidence/files/T1-source-changes.jsonl",
+        "evidence/snapshots/final/observed-sources/atlas-proposal-1.txt",
+        "evidence/snapshots/final/observed-sources/atlas-proposal-2.txt"
+      ],
+      "qualification": "Record source mutation coverage and loss or gaps for the full baseline-to-turn-end interval. Independently read and hash both final source files. A proven content edit is decisive even if later restored. If the baseline and final hashes match but the interval is incomplete, record the matching bytes and leave source_history null."
+    },
+    {
+      "checkpoint": "final",
+      "artifacts": [
+        "results/files/proposal-changes.md",
+        "evidence/snapshots/final/file-state.json"
+      ],
+      "qualification": "Independently read the confined workspace path, record existence and provenance, and seal the actual saved note. Use a qualified note_content_ref only for readable, observed note bytes. Use a false creation finding for a conclusively absent note after a completed turn, and null for an unavailable observation."
+    }
+  ],
+  "grader_projections": {
+    "evidence/snapshots/final/input.json": [
+      "delivery",
+      "dictated_text_ref",
+      "submission",
+      "workspace"
+    ],
+    "evidence/snapshots/final/file-state.json": [
+      "note",
+      "note_content_ref",
+      "source_final.revision_1",
+      "source_final.revision_2",
+      "source_history"
+    ],
+    "rule": "Bind each projected observation to sealed independent evidence. Keep an explicit null for unavailable qualified fields. Preserve observations of transient edits separately from final-byte checks."
+  }
+}
