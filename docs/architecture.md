@@ -47,6 +47,41 @@ The dictation and execution stages each have a 60-second limit. The whole attemp
 - For persistent changes, read authoritative records before and after the attempt. For example, a draft revision needs the same draft ID, preserved fields, final content and dispatch history. A local note can verify only a local-file task.
 - Simulation uses a separate grading path. The four suites assess the end-to-end task, live conversation, execution agent and sub-agent boundaries. Missing component observations limit what can be scored.
 
+## Metric collectors
+
+Metric collectors supply system-specific observations to the evaluator. They do not grade tasks or control the tested app. The desktop address-bar runner starts them before dictation and finishes them after the independent browser capture. It bounds worker lifetime by the remaining run deadline. Collector failures appear in sealed diagnostics.
+
+The built-in `desktop_session` collector is optional by default for Codex. It reads only the journal bound to the current workspace, thread and turn. A scoped delta covers the recorded thread. It has partial usage coverage because the journal does not establish every request or child invocation. The collector emits no estimated charges. The bundle seals counters and scope identifiers without copying journal messages.
+
+Set `VOICE_AGENT_EVALUATOR_METRIC_COLLECTORS` to a JSON object mapping each system to its metric family bindings. The following example explicitly selects the default collector.
+
+~~~json
+{
+  "codex": {
+    "token_usage": {
+      "mode": "optional",
+      "kind": "desktop_session",
+      "version": 1,
+      "parameters": {},
+      "timeout_seconds": 1
+    }
+  }
+}
+~~~
+
+For a disabled family use `{"mode": "disabled"}`. Use `required` to retain applicable cases in required coverage even when collection fails. Missing telemetry leaves task results intact.
+
+Trusted installed plugins register a factory in the `voice_agent_evaluator.metric_collectors` Python entry-point group. The factory returns an object with `interface_version = 1` and the methods below. The worker fixes the target context and passes operator parameters as JSON-compatible objects. A separate process limits failure propagation. It runs with the operator's filesystem permissions, so install plugins from sources you trust.
+
+| Method | Contract |
+| --- | --- |
+| `begin(context, parameters)` | Return a worker-local handle. Capture a pre-input baseline when available. |
+| `observe(handle, checkpoint)` | Optional checkpoint hook for runners that request an intermediate observation. |
+| `finish(handle, binding)` | Return coverage, reason for gaps, observations, evidence and optional token request events. Unknown values stay namespaced by metric family. |
+| `close(handle)` | Release resources after collection. The runner terminates a worker that crashes or exceeds its deadline. |
+
+The run seals the bundle at `evidence/metrics/collectors.json`. The bundle's version, run ID and collector family map identify the source. Each family entry records its mode, collector name, interface and package versions, coverage, reasons, observations, evidence and diagnostics. A plugin can supply non-overlapping token request events only when it has provider request IDs. The evaluator retains evaluator judge consumption separately.
+
 ## Progress and next milestones
 
 | Milestone | Current evidence | Exit criterion |
