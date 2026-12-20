@@ -190,6 +190,13 @@ class ReportContractTests(unittest.TestCase):
         current = FIXTURES / "report-v2.json"
         originals = legacy.read_bytes(), current.read_bytes()
         self.assertEqual(finalize_report(json.loads(originals[0])), json.loads(originals[1]))
+        from voice_evaluator.html_report import render_html
+        from voice_evaluator.report import markdown
+
+        for raw in originals:
+            report = json.loads(raw)
+            self.assertIn("case-0", render_html(report))
+            self.assertIn("case-0", markdown(report))
         compare_reports(legacy, current)
         self.assertEqual((legacy.read_bytes(), current.read_bytes()), originals)
         with TemporaryDirectory() as directory:
