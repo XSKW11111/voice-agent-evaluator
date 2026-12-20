@@ -388,6 +388,8 @@ def _group_metrics(group, cases, report, index, populations, evidence, collector
     amount = sum(complete.values())
     have_subtotal = bool(complete or subtotal or token_refs)
     whole = bool(token_eligible) and len(complete) == len(token_eligible) and not ambiguous
+    if executed and not token_eligible:
+        return counts, metrics
     save("observed_tokens", amount if whole else None,
          "known" if whole else "incomplete" if have_subtotal else "unavailable",
          None if whole else "incomplete_token_coverage" if have_subtotal else "no_supported_agent_token_counts",
@@ -547,4 +549,3 @@ def finalize_report(report):
     return {
         **report, **_derive(report), "identity": {**report["identity"], "report_schema_revision": 2},
     }
-

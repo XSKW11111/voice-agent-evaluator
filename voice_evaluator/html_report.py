@@ -879,12 +879,23 @@ def _render_v2(report, sections):
                       for status, label in sorted(statuses.items(), key=lambda item: item[1]))
     rows = "".join(_v2_case_row(case, index) for index, case in enumerate(cases))
     supplementary = "".join(_owner(*section) for section in sections)
-    custom = report.get("collector_results")
+    custom, failures = [], []
+    for result in report.get("collector_results", []):
+        for family, item in result["collectors"].items():
+            if item.get("mode") == "disabled":
+                continue
+            collector_scope = {"case": result["case_id"], "run": result["run_id"], "family": family}
+            custom.append({**collector_scope, "kind": item.get("kind"), "version": item.get("package_version"),
+                           "observations": item.get("observations"), "evidence": item.get("evidence")})
+            if item.get("diagnostics") or item.get("reason"):
+                failures.append({**collector_scope, "reason": item.get("reason"), "diagnostics": item.get("diagnostics")})
     metrics = _v2_metric_details(groups, report.get("metric_definitions", {}), report)
     if custom:
         metrics += _details("Collector observations", _value(custom))
     issues = _issues(report["evaluation_issues"])
     diagnostics = issues + _judge_usage(report["judge_usage"])
+    if failures:
+        diagnostics += _details("Collection gaps", _value(failures))
     context = _identity(report["identity"], report["collection_coverage"])
     title = report_title(report["identity"])
     template_dir = Path(__file__).with_name("templates")

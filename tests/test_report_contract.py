@@ -147,6 +147,16 @@ class ReportContractTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unbound packaged media"):
             finalize_report(data)
 
+    def test_disabled_token_collector_omits_usage_and_preserves_task(self):
+        data = source_report(["succeeded"])
+        data["collector_results"] = [{
+            "case_id": "case-0", "case_revision": 1, "dataset_revision": "synthetic-report", "run_id": "run-0",
+            "collectors": {"token_usage": {"mode": "disabled"}},
+        }]
+        group, = finalize_report(data)["summary"]["groups"]
+        self.assertNotIn("observed_tokens", group["metrics"])
+        self.assertEqual(group["metrics"]["task_success_rate"]["value"], 1.0)
+
     def test_collector_delta_is_a_partial_subtotal_and_preserves_verdict(self):
         data = source_report(["succeeded", "failed"])
         data["end_to_end"]["efficiency"] = {"e2e.token_usage": [{

@@ -38,7 +38,11 @@ def sample_report():
             "reason": "Fixture missing",
         }],
     }
-    report["collector_results"] = {"custom": {"observation": '</script><img src=x onerror="alert(1)">&'}}
+    record = report["identity"]["records"][0]
+    report["collector_results"] = [{
+        **{k: record[k] for k in ("case_id", "case_revision", "dataset_revision", "run_id")},
+        "collectors": {"custom": {"observations": {"observation": '</script><img src=x onerror="alert(1)">&'}}}
+    }]
     return report
 
 

@@ -12,6 +12,7 @@ from voice_evaluator.__main__ import _fixture_main
 from voice_evaluator.evaluate import _evaluate_benchmark, _evaluate_fixture, _evaluate_fixtures
 from voice_evaluator.html_report import render_html
 from voice_evaluator.model import Evidence, EvidenceRef
+from voice_evaluator.report_contract import finalize_report
 from voice_evaluator.report import task_evidence_content
 
 
@@ -37,11 +38,11 @@ class ReportPage(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         self.tags.append((tag, dict(attrs)))
-        if tag == "style":
+        if tag in ("style", "script"):
             self.in_style = True
 
     def handle_endtag(self, tag):
-        if tag == "style":
+        if tag in ("style", "script"):
             self.in_style = False
 
     def handle_data(self, data):
@@ -190,9 +191,9 @@ class HtmlReportTests(unittest.TestCase):
                 "--report-dir", str(destination), "--export-judge-requests",
             ]), 0)
             self.assertEqual({path.name for path in destination.iterdir()}, {
-                "report.html", "report.json", "report.md", "judge-requests.json",
+                "report.html", "report.json", "report.md", "judge-requests.json", "manifest.json",
             })
-            self.assertEqual(json.loads((destination / "report.json").read_bytes()), expected)
+            self.assertEqual(json.loads((destination / "report.json").read_bytes()), finalize_report(expected))
             page = ReportPage((destination / "report.html").read_text(encoding="utf-8"))
             self.assertIn("Assignment completion", page.text)
             self.assertNotIn("Task completion", page.text)

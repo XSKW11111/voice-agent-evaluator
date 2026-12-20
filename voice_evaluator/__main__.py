@@ -182,9 +182,8 @@ def _main(argv, *, fixture):
     parser.add_argument("--openai-transcription-model", default="gpt-transcribe")
     parser.add_argument("--openai-judge-model", default="gpt-4.1-mini")
     parser.add_argument("--export-judge-requests", action="store_true", help="write projected judge request JSON")
-    if not fixture:
-        parser.add_argument("--include-evidence-content", action="store_true",
-                            help="include prompt text and cited text artifacts in the HTML and JSON reports")
+    parser.add_argument("--include-evidence-content", action="store_true",
+                        help="include prompt text and cited text artifacts in the HTML and JSON reports")
     args = parser.parse_args(argv)
     try:
         discovery_issues = []
@@ -214,11 +213,13 @@ def _main(argv, *, fixture):
             judge = ReplayJudge(args.judge_replay)
         if args.export_judge_requests:
             judge = RecordingJudge(judge)
-        report = _evaluate_fixtures(pairs, args.suite, judge) if fixture else _evaluate_benchmark(
-            pairs, args.suite, judge, catalog=args.dataset is not None,
-            include_evidence_content=args.include_evidence_content,
-        )
+        pairs = tuple(pairs)
+        evaluate = _evaluate_fixtures if fixture else _evaluate_benchmark
+        options = {} if fixture else {"catalog": args.dataset is not None}
+        report = evaluate(pairs, args.suite, judge, include_evidence_content=args.include_evidence_content, **options)
         report["evaluation_issues"].extend(discovery_issues)
+        if args.dataset and args.include_evidence_content:
+            roots.extend(path for pair in pairs for path in pair if path is not None)
         destination = write_reports(
             report, args.report_dir, roots, judge.report() if args.export_judge_requests else None,
         )

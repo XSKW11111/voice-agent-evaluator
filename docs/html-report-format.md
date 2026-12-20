@@ -346,7 +346,7 @@ Include schema version, evaluation identity, summary, metrics, cases, bound runs
 
 ### Report JSON compatibility
 
-Use `identity.report_schema_revision` as the sole report version discriminator. The [current writer](../voice_evaluator/evaluate.py) emits revision 1. Revision 2 retains the following sections, field meanings and suite-dependent presence rules.
+Use `identity.report_schema_revision` as the sole report version discriminator. The [writer](../voice_evaluator/report.py) finalizes the graded source after batch reconciliation and saves revision 2. Revision 2 retains the following sections, field meanings and suite-dependent presence rules.
 
 | Existing path | Meaning retained in revision 2 |
 | --- | --- |
@@ -359,7 +359,7 @@ Use `identity.report_schema_revision` as the sole report version discriminator. 
 
 Use the [revision-2 report contract](evaluator-record-schema.md#report-json). Render headline results from `summary`, metric explanations from `metric_definitions`, contributing records from `populations`, citations from `evidence_index` and supported conclusions from `findings`. Views join on existing identities. Do not create a second writable copy of the case, run or verdict. The metric example below illustrates a derived result, not a replacement top-level document.
 
-Readers must accept revisions 1 and 2 before the writer switches to revision 2. This includes the [comparison reader](../voice_evaluator/compare.py), which accepts both revisions. For revision 1, preserve original findings and show unavailable with a reason when selection, run binding or evidence cannot be reconstructed. Never fabricate a run or infer eligibility from display order. Reject unsupported revisions explicitly. Compare only compatible definitions and populations and explain any omitted comparisons.
+Readers accept revisions 1 and 2. This includes the [comparison reader](../voice_evaluator/compare.py), which accepts both revisions. For revision 1, preserve original findings and show unavailable with a reason when selection, run binding or evidence cannot be reconstructed. Never fabricate a run or infer eligibility from display order. Reject unsupported revisions explicitly. Compare only compatible definitions and populations and explain any omitted comparisons.
 
 ### Machine-readable contract
 

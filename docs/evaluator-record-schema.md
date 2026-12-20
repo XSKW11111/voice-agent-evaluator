@@ -314,11 +314,11 @@ For each tested system, bind one collector per enabled system-specific observati
 
 Persist the selected mode in run configuration. Modes govern collection only. Missing telemetry never invalidates execution or changes task grading. A disabled entry needs only its mode.
 
-The proposed Python adapter resolves trusted packages from `voice_agent_evaluator.metric_collectors` by registered name and interface version. Only operator configuration can enable installed code. Case files cannot load code. Example configuration for one system follows.
+The Python adapter resolves trusted packages from `voice_agent_evaluator.metric_collectors` by registered name and interface version. Only operator configuration can enable installed code. Case files cannot load code. Set `VOICE_AGENT_EVALUATOR_METRIC_COLLECTORS` to a JSON object keyed by system. This example makes the default optional Codex observer required.
 
 ~~~json
 {
-  "metric_collectors": {
+  "codex": {
     "token_usage": {
       "mode": "required",
       "kind": "desktop_session",
@@ -332,6 +332,7 @@ The proposed Python adapter resolves trusted packages from `voice_agent_evaluato
 | Interface v1 | Responsibility |
 | --- | --- |
 | `begin(context, parameters) → handle` | Before input delivery, scope collection to the run, case, target session and deadline. Record a baseline for cumulative sources. Keep the handle private to the collector. |
+| `observe(handle, checkpoint)` | Optional checkpoint hook for collectors that support intermediate observations. |
 | `finish(handle, turn_binding) → collection` | On completion, failure, cancellation or timeout, collect within the remaining deadline. Resolve the observed thread, turn and child invocations. Return observations, coverage and evidence references. |
 | `close(handle)` | Release resources on every exit. Never resubmit a task or change agent state. |
 
@@ -371,7 +372,7 @@ Reuse event IDs, invocation IDs, call IDs, timestamps and clock mappings. Derive
 
 The [report JSON Schema](../schemas/report-v2.schema.json) describes revision 2. The [synthetic fixtures](../tests/fixtures/) show both report revisions.
 
-The [evaluation pipeline](../voice_evaluator/evaluate.py) emits revision 1. Revision 2 extends the same document. Use `identity.report_schema_revision` for reader dispatch. Keep recorded verdicts and existing sections intact. The new fields are derived views of existing records. Do not copy the complete case hierarchy into a new report model.
+The [evaluation pipeline](../voice_evaluator/evaluate.py) produces the revision-1 source object. After batch selection and evidence binding, the [writer](../voice_evaluator/report.py) saves revision 2. Use `identity.report_schema_revision` for reader dispatch. Keep recorded verdicts and existing sections intact. The new fields are derived views of existing records. Do not copy the complete case hierarchy into a new report model.
 
 | Path | Type | Presence | Contract |
 | --- | --- | --- | --- |
@@ -386,6 +387,9 @@ The [evaluation pipeline](../voice_evaluator/evaluate.py) emits revision 1. Revi
 | `metric_definitions` | object | Revision 2 | Evaluator-owned versioned definitions, units, applicability, direction when meaningful, evidence dependencies, formulas, aggregation rules and limitations |
 | `populations` | object | Revision 2 | Included and excluded members at the declared unit of analysis, with exclusion reasons |
 | `evidence_index` | object | Revision 2 | Stable IDs resolving existing evidence references and available local artifacts |
+| `timeline` | array | End-to-end runs | Validated events bound to dataset, case and run. Preserve original clock and event IDs. |
+| `media` | array | Available packaged assets | Entries reference scoped media by source path, relative package path, MIME type, digest and run identity. |
+| `collector_results` | array | End-to-end runs | Scoped output from sealed collectors with source evidence. A partial turn delta cannot establish the complete run total. |
 | `findings` | array | Revision 2 | Derived conclusions, supporting metrics, case and evidence references, method and limitations |
 
 Python produces all report metrics, summaries, breakdowns, findings and uncertainty statements before writing `report.json`. Each saved result belongs to an explicit population. A viewer may select an existing result only when its scope and membership match. A presentation filter cannot create a new result.
@@ -396,7 +400,7 @@ Each metric result carries `metric_id`, `definition_version`, `scope`, `value`, 
 
 A summary metric points to its definition and population. Resolve every member to the authoritative selection, run or check. Recompute operands from the declared population. Require compatible scopes and prevent duplicate contributions. A zero denominator yields a null rate with a reason. A report that lacks a defensible selection must not assume that all selected cases are present.
 
-Readers must handle revisions 1 and 2 before revision 2 becomes the default writer. Keep revision-1 values in their original scope. Missing new fields stay unavailable unless reconstructible from recorded facts. Reject unsupported revisions. Never compare incompatible metric definitions as though they measured the same quantity. See [report presentation and acceptance](html-report-format.md#acceptance-criteria).
+Readers support revisions 1 and 2. Keep revision-1 values in their original scope. Missing new fields stay unavailable unless reconstructible from recorded facts. Reject unsupported revisions. Never compare incompatible metric definitions as though they measured the same quantity. See [report presentation and acceptance](html-report-format.md#acceptance-criteria).
 
 ### Validation order
 
