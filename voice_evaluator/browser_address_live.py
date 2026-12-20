@@ -19,6 +19,7 @@ from typing import Optional
 from uuid import uuid4
 
 from .desktop_selectors import SelectionError, chrome_selection
+from .collectors import ARTIFACT, Collector, selections
 from .codex_desktop import COMPOSER_ACTIONS, composer_control, dictate, observe_turn, prepare_target
 from .live_support import Blocked, Deadline, digest, now_ms, read_json, write_json
 from .browser_address_observations import CLOCK, native_action_evidence, navigation_check, stamp_ms
@@ -203,6 +204,7 @@ class Attempt:
         self.emit_event = emit_event
         self.run = ROOT / "runs/browser-address-live" / self.run_id
         self.events = []
+        self.collector_records = {}
         self.measured = False
         self.inputs = dict.fromkeys(("delivery", "recognition", "submission"))
         self.browser = dict.fromkeys(("target_tab", "visibility", "focus", "editable_value", "route",
@@ -265,6 +267,13 @@ class Attempt:
                         agent_configuration=self.agent_configuration,
                         channels={channel: {"status": "complete" if channel in ("final_state", "checkpoints")
                                             else "unavailable"} for channel in CHANNELS})
+        if self.collector_records:
+            write_json(self.run / ARTIFACT, {"version": 1, "run_id": self.run_id,
+                                            "collectors": self.collector_records})
+            tokens = self.collector_records.get("token_usage", {})
+            if tokens.get("mode") != "disabled" and tokens:
+                manifest["channels"]["usage"] = {"status": tokens["coverage"]}
+            manifest["agent_configuration"]["metric_collectors_ref"] = ARTIFACT
         write_json(self.file("snapshots/final/input.json"), self.inputs)
         write_json(self.file("snapshots/after-T1/browser.json"), self.browser)
         for event in self.events:
@@ -471,16 +480,61 @@ def capture(attempt, chrome_pid, observer, baseline, start, done, actions=None):
     attempt.browser["submission"] = navigation_check(nav_events, coverage, baseline["cdp"], start, end)
 
 
+def begin_metric_collectors(attempt, configured, session):
+    journal = session.journal
+    context = {"case_id": attempt.case["case_id"], "run_id": attempt.run_id, "turn_id": "T1",
+               "target_system": "codex", "journal_root": str(journal.root), "workspace": journal.workspace,
+               "opened_ms": journal.opened_ms, "journal_path": str(journal.path) if journal.path else None}
+    deadline = min(attempt.timers["whole_run"], time.monotonic() + 1.5)
+    workers = [Collector(selection, deadline) for selection in configured]
+    for worker in workers:
+        worker.begin(context)
+    return workers
+
+
+def end_metric_collectors(attempt, workers, session, done):
+    if not workers:
+        return
+    journal = session.journal
+    submit = attempt.inputs.get("submission") or {}
+    binding = {"journal_path": str(journal.path) if journal.path else None,
+               "thread_id": journal.session.get("id") if journal.session else None,
+               "desktop_turn_id": submit.get("desktop_turn_id"),
+               "submitted_ms": journal.messages.get(submit.get("desktop_turn_id"), {}).get("observed_event_ms"),
+               "completed_ms": done["observed_event_ms"] if done else None}
+    deadline = min(attempt.timers["whole_run"], time.monotonic() + 1.5)
+    for worker in workers:
+        worker.deadline = deadline
+        try:
+            worker.finish(binding)
+        finally:
+            worker.close()
+        family = worker.selection.family
+        attempt.collector_records[family] = worker.record
+        for index, payload in enumerate(worker.record["events"]):
+            attempt.events.append({"case_id": attempt.case["case_id"], "run_id": attempt.run_id, "turn_id": "T1",
+                                   "component": "execution_agent", "invocation_id": "token-collector",
+                                   "type": "usage", "origin": "measured", "clock_id": CLOCK,
+                                   "timestamp_ms": now_ms(), "event_id": f"collected-token-usage-{index}",
+                                   "payload": {**payload, "artifact_ref": ARTIFACT}})
+
+
 def run_case(launched_at, case_dir, batch_id, emit_event):
     attempt = Attempt(launched_at, case_dir, batch_id, emit_event)
     status, reason = "completed", None
+    workers = []
+    session = None
+    done = None
     try:
+        configured = selections("codex")
         turn = attempt.case["agent_inputs"]["turns"][0]
         source = case_dir / turn["audio_ref"]
         if digest(source) != turn["sha256"]:
             raise Blocked("The source WAV does not match the approved case digest.")
         with ExitStack() as resources:
             chrome_pid, observer, baseline, session = prepare(attempt, resources)
+            if session is not None:
+                workers = begin_metric_collectors(attempt, configured, session)
             text = dictate(attempt, source, session)
             actions = NativeActions(chrome_pid, baseline["window_id"])
             resources.callback(actions.finish)
@@ -505,6 +559,8 @@ def run_case(launched_at, case_dir, batch_id, emit_event):
     except (ValueError, OSError, subprocess.SubprocessError) as error:
         status, reason = "failed", str(error)
         attempt.event(status, reason=reason)
+    finally:
+        end_metric_collectors(attempt, workers, session, done)
     if attempt.measured:
         attempt.seal()
         return CollectionResult(status, reason, attempt.run_id, attempt.run)

@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "batch-v1",
+  "type": "object",
+  "required": [
+    "schema_revision",
+    "batch_id",
+    "evaluation_id",
+    "cases",
+    "grading_status",
+    "report_paths"
+  ],
+  "properties": {
+    "schema_revision": {
+      "const": 1
+    },
+    "batch_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evaluation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/batch_case"
+      }
+    },
+    "grading_status": {
+      "enum": [
+        "pending",
+        "completed",
+        "failed"
+      ]
+    },
+    "grading_error": {
+      "type": "string",
+      "minLength": 1
+    },
+    "report_paths": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "batch_case": {
+      "type": "object",
+      "required": [
+        "dataset_revision",
+        "case_id",
+        "case_revision",
+        "status",
+        "reason"
+      ],
+      "properties": {
+        "dataset_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "case_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "case_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "status": {
+          "enum": [
+            "planned",
+            "assets_pending",
+            "runner_pending",
+            "blocked",
+            "completed",
+            "failed",
+            "timed_out",
+            "interrupted"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "run_dir": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verdict": {
+          "enum": [
+            "succeeded",
+            "partially_succeeded",
+            "failed",
+            "could_not_be_verified"
+          ]
+        }
+      },
+      "dependentRequired": {
+        "run_id": [
+          "run_dir"
+        ],
+        "run_dir": [
+          "run_id"
+        ],
+        "verdict": [
+          "run_id"
+        ]
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "const": "completed"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "run_id"
+        ]
+      }
+    }
+  }
+}

@@ -16,6 +16,14 @@ python3 -m voice_evaluator.demo
 
 Open the HTML report in the printed directory. The demo grades two simulated attempts at attaching the latest proposal. One has a verified attachment and send. In the other, the final mailbox contains no matching sent message. Metrics that require a model remain unverified offline. No email is sent.
 
+## Read a report
+
+Open `report.html` locally. Summary shows full success among cases with decisive evidence. Check the number of executed and verified cases before interpreting that percentage. Choose **All cases** to search the batch and inspect a check. A single case opens on its result. The viewer works offline. Keep the folder together for audio and screenshots.
+
+Python writes [revision 2](docs/evaluator-record-schema.md#report-json) to `report.json`, embeds the same data in HTML and writes a Markdown summary. The package manifest records file lengths and SHA-256 digests. Inspect changes with `voice_evaluator.report_package.verify_package(path)`. An empty result means the listed files match the manifest. Preserve the original run seal separately.
+
+The [collector runtime](docs/architecture.md) reads scoped Codex journal counters by default during browser evaluation. A thread delta contributes an observed subtotal. Missing or partial counters cannot establish a complete token total. Collector failures leave task outcomes intact. See the [report specification](docs/html-report-format.md) for definitions and presentation rules.
+
 ## What works today
 
 | Capability | Status |

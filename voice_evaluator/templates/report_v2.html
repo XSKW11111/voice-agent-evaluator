@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@csp_hash@@'; style-src 'unsafe-inline'; img-src file: 'self'; media-src file: 'self'; base-uri 'none'; form-action 'none'">
+<title>@@title@@</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #1b302d; --muted: #4f625c; --green: #006951;
+  --line: #dce4df; --background: #f7f8f6; --white: #fff;
+  font: 15px/1.5 system-ui, -apple-system, sans-serif;
+}
+* {box-sizing: border-box}
+[hidden] {display: none !important}
+body {margin: 0; background: var(--background); color: var(--ink); overflow-wrap: anywhere}
+a {color: var(--green); text-underline-offset: .16em}
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid #1472b5; outline-offset: 3px;
+}
+p, ol, ul {margin-block: .45rem}
+h1,h2,h3,h4 {line-height: 1.2; margin-block: .25rem .55rem}
+h1 {font-size: clamp(1.55rem, 3vw, 2rem); letter-spacing: -.03em}
+h2 {font-size: 1.26rem}
+h3 {font-size: 1.08rem; margin-top: 1.2rem}
+small, .meta, .label, code {color: var(--muted); font-size: .875rem}
+code {font-family: ui-monospace, monospace}
+.frame {width: min(950px, calc(100% - 2rem)); margin-inline: auto}
+.skip {position: absolute; left: 1rem; padding: .5rem; transform: translateY(-120%); background: white}
+.skip:focus {transform: none}
+.top, .spread {display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap}
+.brand {font-size: 1.08rem; font-weight: 700}
+.top {padding-block: 1.35rem; border-bottom: 1px solid var(--line)}
+.top a {font-size: .875rem}
+main {padding-block: 1.8rem 3.5rem}
+nav {display: flex; gap: 1rem; align-items: center; flex-wrap: wrap}
+nav a {color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; padding: .45rem 0}
+nav a[aria-current] {color: var(--green); border-color: var(--green)}
+[data-view] {padding-top: 1.2rem}
+.panel, .owner {background: var(--white); border: 1px solid var(--line); border-radius: 1rem; padding: 1.1rem; margin: 0 0 1.2rem}
+.batch-metrics {padding: 0}
+.headline {padding: 1.35rem 1.65rem}
+.headline + .headline {border-top: 1px solid var(--line)}
+.headline p {margin-block: .3rem}
+.headline-grid {display: flex; align-items: center; gap: 1.6rem; flex-wrap: wrap}
+.headline-value {display: block; font-size: clamp(2.05rem, 6vw, 4rem); line-height: 1.1; color: var(--green); letter-spacing: -.07em}
+.core-metrics {display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,8rem),1fr)); gap: 1rem; padding-top: 1rem; margin: 1rem 0 0; border-top: 1px solid var(--line)}
+.core-metrics dt {color: var(--muted); font-size: .85rem}
+.core-metrics dd {margin: .2rem 0; font-size: 1.35rem; font-weight: 700}
+.critical {font-weight: 650; color: #8b3029}
+.case-columns {display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 1.35rem}
+.case-columns aside {align-self: start; background: #eaf3ed; border-radius: .85rem; padding: 1rem}
+.case-columns aside .headline {padding: .65rem 0}
+.case-columns aside .headline-grid {display: block}
+.case-columns aside .headline-value {font-size: 2.25rem}
+.case-columns aside .core-metrics {grid-template-columns: minmax(0,1fr); gap: .65rem}
+.case-columns aside .core-metrics dd {font-size: 1.12rem}
+.case-list {list-style: none; padding: 0; margin-block: .65rem; background: var(--white); border: 1px solid var(--line); border-radius: .8rem}
+.case-list:empty {display: none}
+.case-list li + li {border-top: 1px solid var(--line)}
+.case-row {display: grid; grid-template-columns: minmax(0, 8.3rem) minmax(0, 1fr) 1rem; align-items: center; gap: .75rem; padding: .9rem 1rem; color: var(--ink); text-decoration: none}
+.case-row:hover {background: #f2f8f5}
+.case-caption small {display: block}
+.chevron {font-size: 1.5rem; color: var(--muted)}
+button,input,select {font: inherit; color: inherit}
+button, summary, select {cursor: pointer}
+button,input,select {border: 1px solid #afbbb5; border-radius: .5rem; padding: .42rem .6rem; background: var(--white)}
+.filters {display: flex; gap: .65rem; align-items: flex-end; flex-wrap: wrap}
+.filters label {display: grid; min-width: 0; gap: .2rem; font-size: .875rem}
+.filters label:first-child {flex: 1; min-width: 9rem}
+.filters input,.filters select {width: 100%}
+.badge {width: fit-content; display: inline-block; padding: .22rem .5rem; border-radius: .34rem; font-size: .82rem; font-weight: 650; background: #ebeff3; color: #414f63}
+.badge.good {background: #e3f3eb; color: #0b5940}
+.badge.bad {background: #fae9e7; color: #912d26}
+.badge.partial {background: #fff1d6; color: #794918}
+dialog {width: min(750px, calc(100% - 1.5rem)); max-height: 88dvh; border: 1px solid var(--line); border-radius: 1rem; color: var(--ink); padding: 0; box-shadow: 0 15px 50px #17353035}
+dialog::backdrop {background: #132d2959}
+.dialog-toolbar {display: flex; justify-content: flex-end; padding: .7rem; position: sticky; top: 0; background: white; border-bottom: 1px solid var(--line)}
+dialog .case-detail {border: 0; margin: 0}
+details {margin-block: .45rem; border: 1px solid var(--line); border-radius: .5rem}
+details summary {padding: .55rem .65rem; font-weight: 620}
+details[open] > summary {background: #f2f7f4}
+.detail-body {padding: .55rem .65rem}
+.summary-row {display: inline-grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: .45rem; width: calc(100% - 1.35rem); vertical-align: middle}
+.summary-title small, .result small {display: block}
+.fields {display: grid; gap: .22rem .5rem; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr)}
+.fields dt {color: var(--muted)}
+.fields dd {margin: 0; white-space: pre-wrap}
+.evidence {padding-inline-start: 1rem}
+.evidence small, .digest {display: block}
+.expected-observed {display: grid; grid-template-columns: 1fr 1fr; gap: 1rem}
+.expected-observed > div {background: var(--background); padding: .75rem; border-radius: .45rem; min-width: 0}
+.evidence-content {white-space: pre-wrap; overflow-wrap: anywhere; margin: .55rem 0; padding: .65rem; background: var(--background)}
+.report-text {white-space: pre-wrap}
+.empty {color: var(--muted)}
+.report-context > section {margin-bottom: 1.2rem}
+.distribution, .report-block {padding-top: .7rem}
+.stat-grid {display: flex; gap: .6rem 1.1rem; flex-wrap: wrap}
+.stat-grid dd {margin: 0; font-weight: 680}
+.category {display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) auto; align-items: center; gap: .4rem}
+meter {width: 100%; accent-color: var(--green)}
+figure {margin: .65rem 0}
+figure img, figure video, figure audio {max-width: 100%; height: auto}
+.visually-hidden {position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap}
+.timing-scroll {overflow-x: auto; margin-block: .5rem; padding: .2rem; border: 1px solid var(--line); border-radius: .4rem}
+.timing-grid {width: calc(var(--timing-zoom, 1) * 100%); padding: .45rem 1rem .45rem .45rem}
+.timing-lane {display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: .6rem; align-items: center}
+.timing-lane > div {position: relative; min-height: 1.55rem; border-bottom: 1px solid var(--line)}
+.timing-lane > span {font-size: .82rem; color: var(--muted)}
+.timing-span, .timing-point {position: absolute; top: .35rem; left: var(--start); display: block; background: var(--green)}
+.timing-span {width: var(--duration); height: .75rem; border-radius: .3rem; min-width: .2rem}
+.timing-point {width: .65rem; height: .65rem; border-radius: 50%; transform: translateX(-50%)}
+.timeline li:focus {outline: 2px solid #1472b5}
+.timeline ol {padding-inline-start: 1.6rem}
+.timeline time {display: inline-block; min-width: 6em; font-variant-numeric: tabular-nums}
+.timeline code {margin-inline-start: .4rem}
+@media (max-width: 43rem) {
+  .case-columns, .expected-observed {grid-template-columns: minmax(0, 1fr)}
+  .case-columns aside .core-metrics {grid-template-columns: repeat(auto-fit,minmax(min(100%,7rem),1fr))}
+  .headline-grid {gap: .45rem; align-items: start; flex-direction: column}
+  .headline {padding: 1.05rem}
+  .core-metrics {gap: .7rem}
+  .case-row {grid-template-columns: minmax(0,1fr) 1rem}
+  .case-caption {grid-column: 1}
+  .chevron {grid-column: 2; grid-row: 1/3}
+  .fields {display: block}
+  .fields dd {margin-block: .15rem .45rem}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#results">Skip to results</a>
+<header class="frame top">
+  <span class="brand">Voice Agent Evaluator</span>
+  <span><a href="report.json" download>JSON</a> · <a href="report.md" download>Markdown</a></span>
+</header>
+<main class="frame" id="results" tabindex="-1">
+  <div class="spread"><h1>@@title@@</h1>
+    <nav aria-label="Report navigation">
+      <a href="#summary">Summary</a>
+      <a href="#all-cases">All cases</a>
+      <a href="#metrics">Metrics</a>
+      <a href="#diagnostics">Diagnostics</a>
+    </nav>
+  </div>
+  <section id="summary" data-view tabindex="-1" aria-label="Summary">@@summary@@</section>
+  <section id="all-cases" data-view tabindex="-1" aria-labelledby="all-cases-title">
+    <h2 id="all-cases-title">All cases</h2>
+    <div class="case-columns">
+      <aside aria-label="@@scope@@ metrics"><h3>@@scope@@</h3>@@sidebar@@</aside>
+      <div>
+        <form class="filters" id="case-controls" hidden>
+          <label>Search cases<input id="case-search" type="search"></label>
+          <label>Outcome<select id="case-outcome"><option value="">All outcomes</option>@@options@@</select></label>
+          <label>Sort by<select id="case-order"><option value="selection">Selection order</option><option value="case-id">Case ID</option><option value="outcome">Outcome</option></select></label>
+          <button type="reset">Reset</button>
+        </form>
+        <p class="meta" id="case-count" role="status">@@case_count@@ of @@case_count@@ cases</p>
+        <ul class="case-list" id="run-results">@@rows@@</ul>
+        <p id="no-matches" hidden>No matching cases. <button type="button">Reset filters</button></p>
+      </div>
+    </div>
+  </section>
+  <section id="metrics" data-view tabindex="-1"><h2>Metrics</h2>@@metrics@@</section>
+  <section id="diagnostics" data-view tabindex="-1"><h2>Diagnostics</h2>@@diagnostics@@
+    <details><summary>Batch details</summary><div class="detail-body">@@context@@</div></details>
+  </section>
+  <section id="case-records" data-view tabindex="-1" aria-label="Case details">@@details@@</section>
+</main>
+<dialog id="case-dialog" aria-label="Case detail">
+  <div class="dialog-toolbar"><button id="close-case" type="button">Close case</button></div>
+</dialog>
+<script type="application/json" id="evaluation-data">@@data@@</script>
+<script>@@script@@</script>
+</body>
+</html>

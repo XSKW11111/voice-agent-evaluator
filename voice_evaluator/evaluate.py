@@ -1,4 +1,5 @@
 from collections import Counter
+from collections.abc import Mapping
 from pathlib import Path
 
 from .judge import Grader, RecordingJudge
@@ -25,8 +26,47 @@ def _quality_group(items):
     }
 
 
+def _input_modality(record):
+    config = record.identity.get("agent_configuration", {})
+    if isinstance(config, Mapping) and isinstance(config.get("input_modality"), str):
+        return config["input_modality"]
+    modalities = {"text" if "text_ref" in turn else "voice" for turn in record.turns}
+    return next(iter(modalities)) if len(modalities) == 1 else "mixed" if modalities else None
+
+
+def _collector_result(record):
+    artifact = record.artifact("run", "evidence/metrics/collectors.json")
+    if artifact is None:
+        return None
+    raw = plain(artifact.value)
+    if not isinstance(raw, dict) or type(raw.get("version")) is not int or raw["version"] != 1 or (
+        raw.get("run_id") != record.identity.get("run_id")
+    ) or not isinstance(raw.get("collectors"), dict):
+        return None
+    entries = {
+        name: item for name, item in raw["collectors"].items()
+        if isinstance(item, dict) and isinstance(item.get("observations", {}), dict)
+    }
+    return {
+        **{key: record.identity.get(key) for key in ("case_id", "dataset_revision", "case_revision", "run_id")},
+        "evidence": artifact.ref.report(), "collectors": entries,
+    }
+
+
+def timeline_record(record):
+    return {
+        **{key: record.identity.get(key) for key in ("case_id", "dataset_revision", "run_id")},
+        "events": [
+            {"event_id": event.event_id, "turn_id": event.turn_id, "type": event.kind,
+             "component": event.component, "clock_id": event.clock_id, "at_ms": event.timestamp_ms,
+             "invocation_id": event.invocation_id, "call_id": event.call_id}
+            for event in record.events
+        ],
+    }
+
+
 def _record(record, owners, judge, *, include_evidence_content):
-    identity = plain(record.identity)
+    identity = {**plain(record.identity), "input_modality": _input_modality(record)}
     results = {}
     if not identity["attempted"]:
         return identity, results, (), ()
@@ -93,7 +133,8 @@ def _record(record, owners, judge, *, include_evidence_content):
             "participation": covered, "invocations": invocations, "limits": limits,
             "completion": completion,
             "quality": {key: _quality_group(items) for key, items in quality.items() if items},
-            "efficiency": [item.report() for item in efficiency],
+            "efficiency": [{**item.report(), "run_id": identity.get("run_id"),
+                            "dataset_revision": identity.get("dataset_revision")} for item in efficiency],
             "transcriptions": [item.report() for (entry_owner, _), item in grader.transcriptions.items()
                                if entry_owner == owner],
         }
@@ -197,6 +238,12 @@ def _evaluate_many(pairs, suite, judge, *, benchmark, catalog=False, include_evi
             "availability": "unavailable", "reason": "no complete evaluator-judge billing total is supplied",
         },
     }
+    if "e2e" in owners:
+        report["timeline"] = [timeline_record(record) for record in records if record.eligible]
+        report["collector_results"] = [
+            collected for record in records if record.eligible and record.sealed
+            if (collected := _collector_result(record)) is not None
+        ]
     return report
 
 
@@ -237,9 +284,9 @@ def evaluate_many(pairs, suite="all", judge=None):
     return _evaluate_benchmark(pairs, suite, judge)
 
 
-def _evaluate_fixtures(pairs, suite="all", judge=None):
+def _evaluate_fixtures(pairs, suite="all", judge=None, *, include_evidence_content=False):
     """Exercise grading mechanics with engineering fixtures and replay adapters."""
-    return _evaluate_many(pairs, suite, judge, benchmark=False)
+    return _evaluate_many(pairs, suite, judge, benchmark=False, include_evidence_content=include_evidence_content)
 
 
 def _evaluate_fixture(case_dir, run_dir, suite="all", judge=None):

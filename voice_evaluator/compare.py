@@ -11,6 +11,7 @@ from .model import SCALES, UNKNOWN
 from .predicate_spec import relative_path
 from .records import HASH_PATTERN, is_number, is_text, parse_json
 from .report import permitted_destination
+from .report_contract import validate_report
 
 TASK_ORDER = {status: index for index, status in enumerate(SCALES["completion"]) if status != UNKNOWN}
 CHECK_STATUS = {True: "verified", False: "unmet", None: UNKNOWN}
@@ -56,8 +57,9 @@ def _side(path):
     data = path.read_bytes()
     report = _object(parse_json(data))
     identity = _object(report.get("identity"))
-    if type(identity.get("report_schema_revision")) is not int or identity["report_schema_revision"] != 1:
-        raise ValueError("expected a saved evaluator report with report_schema_revision 1")
+    if type(identity.get("report_schema_revision")) is not int or identity["report_schema_revision"] not in {1, 2}:
+        raise ValueError("expected a saved evaluator report with report_schema_revision 1 or 2")
+    validate_report(report)
     if identity.get("evaluation_scope") != "codex_live_benchmark":
         raise ValueError("comparison inputs must be live Codex benchmark reports")
     source = {

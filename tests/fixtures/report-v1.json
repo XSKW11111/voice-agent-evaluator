@@ -1,0 +1,340 @@
+{
+  "identity": {
+    "report_schema_revision": 1,
+    "records": [
+      {
+        "case_id": "case-0",
+        "dataset_revision": "synthetic-report",
+        "case_revision": 1,
+        "target_system": "codex",
+        "input_modality": "voice",
+        "evaluated_version": "mock-codex",
+        "execution_origin": "live",
+        "run_id": "run-0",
+        "batch_id": "synthetic-batch",
+        "attempted": true,
+        "run_available": true,
+        "sealed": true,
+        "schema_revision": 2,
+        "case_schema_revision": 2,
+        "collection_purpose": "voice_agent_evaluator_benchmark"
+      },
+      {
+        "case_id": "case-1",
+        "dataset_revision": "synthetic-report",
+        "case_revision": 1,
+        "target_system": "codex",
+        "input_modality": "voice",
+        "evaluated_version": "mock-codex",
+        "execution_origin": "live",
+        "run_id": "run-1",
+        "batch_id": "synthetic-batch",
+        "attempted": true,
+        "run_available": true,
+        "sealed": true,
+        "schema_revision": 2,
+        "case_schema_revision": 2,
+        "collection_purpose": "voice_agent_evaluator_benchmark"
+      },
+      {
+        "case_id": "case-2",
+        "dataset_revision": "synthetic-report",
+        "case_revision": 1,
+        "target_system": "codex",
+        "input_modality": "voice",
+        "evaluated_version": "mock-codex",
+        "execution_origin": "live",
+        "run_id": "run-2",
+        "batch_id": "synthetic-batch",
+        "attempted": true,
+        "run_available": true,
+        "sealed": true,
+        "schema_revision": 2,
+        "case_schema_revision": 2,
+        "collection_purpose": "voice_agent_evaluator_benchmark"
+      },
+      {
+        "case_id": "case-3",
+        "dataset_revision": "synthetic-report",
+        "case_revision": 1,
+        "target_system": "codex",
+        "input_modality": "voice",
+        "evaluated_version": "mock-codex",
+        "execution_origin": "live",
+        "run_id": "run-3",
+        "batch_id": "synthetic-batch",
+        "attempted": true,
+        "run_available": true,
+        "sealed": true,
+        "schema_revision": 2,
+        "case_schema_revision": 2,
+        "collection_purpose": "voice_agent_evaluator_benchmark"
+      },
+      {
+        "case_id": "case-4",
+        "dataset_revision": "synthetic-report",
+        "case_revision": 1,
+        "target_system": "codex",
+        "input_modality": "voice",
+        "evaluated_version": "mock-codex",
+        "execution_origin": "live",
+        "attempted": false,
+        "run_available": false
+      }
+    ],
+    "suite": "e2e",
+    "evaluation_scope": "codex_live_benchmark",
+    "grader_revision": "mock",
+    "rubric_revision": "mock",
+    "judge_configuration": {
+      "adapter_id": null,
+      "origin": "unavailable",
+      "capabilities": []
+    }
+  },
+  "live_batch": {
+    "batch_id": "synthetic-batch",
+    "evaluation_id": "synthetic-evaluation",
+    "cases": [
+      {
+        "case_id": "case-0",
+        "dataset_revision": "synthetic-report",
+        "case_revision": 1,
+        "status": "completed",
+        "reason": null,
+        "run_id": "run-0",
+        "run_dir": "runs/run-0",
+        "verdict": "succeeded"
+      },
+      {
+        "case_id": "case-1",
+        "dataset_revision": "synthetic-report",
+        "case_revision": 1,
+        "status": "completed",
+        "reason": null,
+        "run_id": "run-1",
+        "run_dir": "runs/run-1",
+        "verdict": "partially_succeeded"
+      },
+      {
+        "case_id": "case-2",
+        "dataset_revision": "synthetic-report",
+        "case_revision": 1,
+        "status": "completed",
+        "reason": null,
+        "run_id": "run-2",
+        "run_dir": "runs/run-2",
+        "verdict": "failed"
+      },
+      {
+        "case_id": "case-3",
+        "dataset_revision": "synthetic-report",
+        "case_revision": 1,
+        "status": "completed",
+        "reason": null,
+        "run_id": "run-3",
+        "run_dir": "runs/run-3",
+        "verdict": "could_not_be_verified"
+      },
+      {
+        "case_id": "case-4",
+        "dataset_revision": "synthetic-report",
+        "case_revision": 1,
+        "status": "blocked",
+        "reason": "synthetic missing runner"
+      }
+    ]
+  },
+  "collection_coverage": [],
+  "evaluation_issues": [],
+  "judge_usage": {
+    "availability": "unavailable",
+    "records": [],
+    "cost": {
+      "availability": "unavailable",
+      "reason": "synthetic fixture"
+    }
+  },
+  "end_to_end": {
+    "task_completion": [
+      {
+        "case_id": "case-0",
+        "dataset_revision": "synthetic-report",
+        "case_revision": 1,
+        "run_id": "run-0",
+        "case_grade": {
+          "category": "succeeded",
+          "reason": "synthetic outcome",
+          "evidence": [],
+          "scope": {
+            "case_id": "case-0"
+          },
+          "metric_id": "e2e.task_completion",
+          "scale": "completion",
+          "owner": "e2e",
+          "dimension": "end_to_end",
+          "method": "requirement_classification",
+          "score": null,
+          "items": [],
+          "origin": "simulated",
+          "grader_revision": "mock",
+          "rubric_revision": "mock",
+          "adapter_id": null,
+          "request_id": null
+        },
+        "required_changes": [],
+        "completion_units": {},
+        "requirement_counts": {
+          "true": 0,
+          "false": 0,
+          "unknown": 0
+        },
+        "requirements_complete": false
+      },
+      {
+        "case_id": "case-1",
+        "dataset_revision": "synthetic-report",
+        "case_revision": 1,
+        "run_id": "run-1",
+        "case_grade": {
+          "category": "partially_succeeded",
+          "reason": "synthetic outcome",
+          "evidence": [],
+          "scope": {
+            "case_id": "case-1"
+          },
+          "metric_id": "e2e.task_completion",
+          "scale": "completion",
+          "owner": "e2e",
+          "dimension": "end_to_end",
+          "method": "requirement_classification",
+          "score": null,
+          "items": [],
+          "origin": "simulated",
+          "grader_revision": "mock",
+          "rubric_revision": "mock",
+          "adapter_id": null,
+          "request_id": null
+        },
+        "required_changes": [],
+        "completion_units": {},
+        "requirement_counts": {
+          "true": 0,
+          "false": 0,
+          "unknown": 0
+        },
+        "requirements_complete": false
+      },
+      {
+        "case_id": "case-2",
+        "dataset_revision": "synthetic-report",
+        "case_revision": 1,
+        "run_id": "run-2",
+        "case_grade": {
+          "category": "failed",
+          "reason": "synthetic outcome",
+          "evidence": [],
+          "scope": {
+            "case_id": "case-2"
+          },
+          "metric_id": "e2e.task_completion",
+          "scale": "completion",
+          "owner": "e2e",
+          "dimension": "end_to_end",
+          "method": "requirement_classification",
+          "score": null,
+          "items": [],
+          "origin": "simulated",
+          "grader_revision": "mock",
+          "rubric_revision": "mock",
+          "adapter_id": null,
+          "request_id": null
+        },
+        "required_changes": [],
+        "completion_units": {},
+        "requirement_counts": {
+          "true": 0,
+          "false": 0,
+          "unknown": 0
+        },
+        "requirements_complete": false
+      },
+      {
+        "case_id": "case-3",
+        "dataset_revision": "synthetic-report",
+        "case_revision": 1,
+        "run_id": "run-3",
+        "case_grade": {
+          "category": "could_not_be_verified",
+          "reason": "synthetic outcome",
+          "evidence": [],
+          "scope": {
+            "case_id": "case-3"
+          },
+          "metric_id": "e2e.task_completion",
+          "scale": "completion",
+          "owner": "e2e",
+          "dimension": "end_to_end",
+          "method": "requirement_classification",
+          "score": null,
+          "items": [],
+          "origin": "simulated",
+          "grader_revision": "mock",
+          "rubric_revision": "mock",
+          "adapter_id": null,
+          "request_id": null
+        },
+        "required_changes": [],
+        "completion_units": {},
+        "requirement_counts": {
+          "true": 0,
+          "false": 0,
+          "unknown": 0
+        },
+        "requirements_complete": false
+      }
+    ],
+    "quality": {},
+    "efficiency": {},
+    "distributions": [],
+    "efficiency_summaries": [],
+    "applicability_limits": {},
+    "output_transcriptions": [],
+    "cases": [
+      {
+        "case_id": "case-0",
+        "run_id": "run-0",
+        "participation": "exercised",
+        "invocation_ids": [],
+        "collection_purpose": "voice_agent_evaluator_benchmark"
+      },
+      {
+        "case_id": "case-1",
+        "run_id": "run-1",
+        "participation": "exercised",
+        "invocation_ids": [],
+        "collection_purpose": "voice_agent_evaluator_benchmark"
+      },
+      {
+        "case_id": "case-2",
+        "run_id": "run-2",
+        "participation": "exercised",
+        "invocation_ids": [],
+        "collection_purpose": "voice_agent_evaluator_benchmark"
+      },
+      {
+        "case_id": "case-3",
+        "run_id": "run-3",
+        "participation": "exercised",
+        "invocation_ids": [],
+        "collection_purpose": "voice_agent_evaluator_benchmark"
+      }
+    ],
+    "coverage": {
+      "exercised": 4,
+      "case_count": 4,
+      "unknown": 0,
+      "not_exercised": 0
+    }
+  }
+}

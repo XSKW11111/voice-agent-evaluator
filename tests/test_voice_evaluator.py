@@ -17,6 +17,7 @@ import wave
 from voice_evaluator import OpenAIJudge, OpenRouterJudge, RecordingJudge, ReplayJudge, evaluate, evaluate_many
 from voice_evaluator.__main__ import _fixture_main, main
 from voice_evaluator.evaluate import _evaluate_fixture
+from voice_evaluator.report_contract import finalize_report
 from voice_evaluator.report import write_reports
 
 
@@ -594,7 +595,7 @@ class BenchmarkContractTests(unittest.TestCase):
         self.assertEqual(main([
             "--case", str(case), "--run", str(run), "--suite", "e2e", "--report-dir", str(output),
         ]), 0)
-        self.assertEqual(json.loads((output / "report.json").read_bytes()), expected)
+        self.assertEqual(json.loads((output / "report.json").read_bytes()), finalize_report(expected))
 
     def test_simulated_evidence_excludes_a_live_labeled_attempt_before_judging(self):
         source = "expectations/source-reference.json"

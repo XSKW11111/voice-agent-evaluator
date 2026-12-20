@@ -1,12 +1,14 @@
 from collections import Counter, defaultdict
 from collections.abc import Mapping
 from dataclasses import replace
+from html import escape
 import json
 from pathlib import Path
 from statistics import median
 
+from .report_package import collect_media, media_references, publish
 from .html_report import render_html, report_title
-from .model import REVISION, RUBRIC_REVISION, SCALES, dimension
+from .model import REVISION, RUBRIC_REVISION, SCALES, dimension, plain
 
 PROTECTED_NAMES = {
     "dataset", "runs", "scripts", "docs", "voice_evaluator", "tests",
@@ -57,6 +59,11 @@ def task_evidence_content(record, findings):
                 content = bar.get("value") if isinstance(bar, Mapping) else None
                 preview_ref = replace(artifact.ref, selector="match fields=;json_path=editable_value")
                 title = "Observed address bar"
+            elif (ref["source"] == "run" and ref["origin"] == "simulated"
+                  and ref["path"].startswith("evidence/snapshots/")
+                  and artifact.media_type == "application/json" and not ref["selector"]):
+                content = json.dumps(plain(content), ensure_ascii=False, indent=2)
+                title = "Simulated snapshot · " + ref["path"].split("/")[-1]
             elif artifact.media_type not in ("text/plain", "text/markdown"):
                 continue
             if preview_ref.report() != ref or not isinstance(content, str):
@@ -70,7 +77,7 @@ def task_evidence_content(record, findings):
             if title:
                 preview["label"] = title
             preview["check_ids"].append(finding["requirement_id"])
-    return {"inputs": inputs, "artifacts": list(artifacts.values())}
+    return {"inputs": inputs, "artifacts": list(artifacts.values()), "media_refs": list(media_references(record))}
 
 
 def distributions(owner, grades):
@@ -221,7 +228,12 @@ def permitted_destination(directory, input_roots):
 
 
 def write_reports(report, directory, input_roots, requests=None):
-    destination = permitted_destination(directory, input_roots)
+    from .report_contract import finalize_report
+
+    roots = tuple(input_roots)
+    destination = permitted_destination(directory, roots)
+    media, files = collect_media(report, roots)
+    report = finalize_report({**report, "media": media} if media else report)
     outputs = {
         "report.json": json.dumps(report, ensure_ascii=False, allow_nan=False, indent=2) + "\n",
         "report.md": markdown(report),
@@ -229,15 +241,13 @@ def write_reports(report, directory, input_roots, requests=None):
     }
     if requests is not None:
         outputs["judge-requests.json"] = json.dumps(requests, ensure_ascii=False, allow_nan=False, indent=2) + "\n"
-    destination.mkdir()
-    for name, content in outputs.items():
-        with (destination / name).open("x", encoding="utf-8") as file:
-            file.write(content)
-    return destination
+    files.update({name: content.encode("utf-8") for name, content in outputs.items()})
+    return publish(destination, files)
 
 
 def _literal(value):
-    return str(value).replace("\n", " ").replace("|", "\\|").replace("`", "'")
+    text = escape(" ".join(str(value).splitlines()), quote=False)
+    return text.translate(str.maketrans({"|": "&#124;", "`": "&#96;", "[": "&#91;", "]": "&#93;"}))
 
 
 def _evidence_line(refs):
@@ -287,8 +297,8 @@ def _markdown_section(section_data):
     for metric, values in section_data["efficiency"].items():
         for entry in values:
             value = entry["value"]
-            amount = f"{_literal(value)} {entry['unit'] or ''}" if value is not None else entry["reason"]
-            endpoint_ids = ", ".join(point["event_id"] for point in entry["endpoints"])
+            amount = f"{_literal(value)} {entry['unit'] or ''}" if value is not None else _literal(entry["reason"])
+            endpoint_ids = ", ".join(_literal(point["event_id"]) for point in entry["endpoints"])
             endpoints = f" Endpoints `{endpoint_ids}`." if endpoint_ids else ""
             lines.append(
                 f"- `{metric}` · `{_literal(entry['case_id'])}` · `{_literal(entry['scope'])}` · "
@@ -300,6 +310,30 @@ def _markdown_section(section_data):
 def markdown(report):
     identity = report["identity"]
     lines = ["# " + report_title(identity), ""]
+    totals = report.get("summary", {}).get("outcome_counts")
+    if totals:
+        lines.extend((f"Selected {totals['selected']} · Executed {totals['executed']} · "
+                      f"Unknown execution {totals['execution_unknown']} · Decidable {totals['decidable']}", ""))
+    for group in report.get("summary", {}).get("groups", []):
+        lines.extend(("## Summary", "", f"Group `{_literal(group['group_id'])}`", ""))
+        for name, metric in group["metrics"].items():
+            value = metric["value"]
+            result = str(value) if value is not None else metric.get("reason") or "unavailable"
+            if metric.get("numerator") is not None and metric.get("denominator") is not None:
+                result += f" ({metric.get('numerator')}/{metric['denominator']})"
+            refs = ", ".join(metric["evidence_refs"])
+            detail = f" · Evidence {_literal(refs)}" if refs else ""
+            lines.append(f"- `{name}` · {_literal(result)} · `{_literal(metric['population_ref'])}`{detail}")
+        lines.append("")
+    if report.get("metric_definitions"):
+        lines.extend(("## Definitions", ""))
+        for name, definition in report["metric_definitions"].items():
+            lines.append(f"- `{name}` v{definition['definition_version']} · {_literal(definition['formula'])}")
+        lines.append("")
+    for case in report.get("summary", {}).get("case_results", []):
+        citations = ", ".join(case.get("evidence_refs", []))
+        if citations:
+            lines.append(f"- `{_literal(case['case_id'])}` · Evidence {_literal(citations)}")
     if batch := report.get("live_batch"):
         lines.extend(("## Run results", ""))
         for case in batch["cases"]:
@@ -318,7 +352,7 @@ def markdown(report):
                 evidence = _evidence_line(finding["evidence"])
                 citations = f" Evidence {evidence}." if evidence else ""
                 lines.append(
-                    f"  - `{finding['requirement_id']}` · `{finding['checkpoint']}` · {value}. "
+                    f"  - `{_literal(finding['requirement_id'])}` · `{_literal(finding['checkpoint'])}` · {value}. "
                     f"{_literal(finding['reason'])}{citations}"
                 )
         lines += _markdown_section(data)
@@ -361,5 +395,5 @@ def markdown(report):
                 amounts.append(f"token counts `{_literal(entry['amounts'])}`")
             if entry["provider_metrics"] is not None:
                 amounts.append(f"provider metrics `{_literal(entry['provider_metrics'])}`")
-            lines.append(f"- `{entry['adapter_id']}` · {entry['origin']} · " + ", ".join(amounts) + ".")
+            lines.append(f"- `{_literal(entry['adapter_id'])}` · {entry['origin']} · " + ", ".join(amounts) + ".")
     return "\n".join(lines) + "\n"
