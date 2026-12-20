@@ -76,6 +76,43 @@ class MetricCollectorTests(unittest.TestCase):
         self.assertNotIn("EXCLUDE", json.dumps(worker.record))
         self.assertIsNone(worker.process)
 
+    def test_preallocated_empty_chat_uses_the_first_persisted_turn(self):
+        meta = row(3, "session_meta", id=THREAD, cwd=self.workspace)
+        meta["payload"]["timestamp"] = row(-500, "session_meta")["timestamp"]
+        self.journal_rows(meta, self.start, self.counter, self.complete)
+        worker = self.collector()
+        worker.finish(self.binding)
+        self.assertEqual(worker.record["coverage"], "partial")
+        self.assertEqual(worker.record["observations"]["turn_delta"]["total"], 60)
+
+    def test_partial_record_after_completed_turn_keeps_the_scoped_delta(self):
+        self.journal_rows(self.meta, self.start, self.counter, self.complete)
+        with self.journal.open("a") as journal:
+            journal.write('{"type":"event_msg","payload":')
+        worker = self.collector()
+        worker.finish(self.binding)
+        self.assertEqual(worker.record["coverage"], "partial")
+        self.assertEqual(worker.record["observations"]["turn_delta"]["total"], 60)
+
+    def test_partial_completion_record_does_not_end_the_bound_turn(self):
+        self.journal_rows(self.meta, self.start, self.counter)
+        with self.journal.open("a") as journal:
+            journal.write(json.dumps(self.complete))
+        worker = self.collector()
+        worker.finish(self.binding)
+        self.assertEqual(worker.record["coverage"], "unavailable")
+        self.assertEqual(worker.record["observations"], {})
+
+    def test_non_root_completion_does_not_end_the_bound_turn(self):
+        child_completion = event(30, "task_complete", turn_id=TURN, root_turn_id="other")
+        root_completion = event(40, "task_complete", turn_id=TURN, root_turn_id=TURN)
+        self.journal_rows(self.meta, self.start, self.counter, child_completion, sample(35, 60, 15, 3, 2),
+                          root_completion)
+        worker = self.collector()
+        worker.finish(self.binding)
+        self.assertEqual(worker.record["coverage"], "partial")
+        self.assertEqual(worker.record["observations"]["turn_delta"]["total"], 75)
+
     def test_existing_session_uses_baseline_and_detects_replaced_prefix(self):
         old = (row(-100, "session_meta", id=THREAD, cwd=self.workspace),
                event(-90, "task_started", turn_id="old"), sample(-80, 10, 2),
@@ -201,7 +238,15 @@ class MetricCollectorTests(unittest.TestCase):
             order.append("telemetry")
             return initial(worker, binding)
 
-        with patch.object(live, "ROOT", self.folder),                 patch.object(live, "prepare", return_value=(1, None, {"window_id": 1}, session)),                 patch.object(live, "dictate", side_effect=dictate),                 patch.object(live, "observe_turn", side_effect=observe),                 patch.object(live, "capture", side_effect=lambda *args: order.append("browser")),                 patch.object(live, "NativeActions", return_value=Mock(ready=True, finish=lambda: {})),                 patch.object(Collector, "finish", finish):
+        with (
+            patch.object(live, "ROOT", self.folder),
+            patch.object(live, "prepare", return_value=(1, None, {"window_id": 1}, session)),
+            patch.object(live, "dictate", side_effect=dictate),
+            patch.object(live, "observe_turn", side_effect=observe),
+            patch.object(live, "capture", side_effect=lambda *args: order.append("browser")),
+            patch.object(live, "NativeActions", return_value=Mock(ready=True, finish=lambda: {})),
+            patch.object(Collector, "finish", finish),
+        ):
             result = live.run_case(time.monotonic(), live.CASE, "test-batch", Mock())
         self.assertEqual(result.status, "completed")
         self.assertEqual(order, ["browser", "telemetry"])

@@ -2,6 +2,7 @@
 
 from datetime import datetime
 from hashlib import sha256
+from io import BytesIO
 import json
 import os
 from pathlib import Path
@@ -96,14 +97,11 @@ class DesktopTokens:
 
 
 def _replay(data, context, binding):
-    if not data.endswith(b"\n"):
-        return _unavailable("The journal ended with an incomplete record.")
-    lines = iter(enumerate(data.splitlines(), 1))
-    first = next(lines, None)
-    if first is None:
-        return _unavailable("The bound journal is empty.")
-    _, line = first
-    meta = json.loads(line)
+    stream = BytesIO(data)
+    header = stream.readline()
+    if not header.endswith(b"\n"):
+        return _unavailable("The bound journal has no complete session header.")
+    meta = json.loads(header)
     thread = binding["thread_id"]
     turn = binding["desktop_turn_id"]
     payload = meta["payload"]
@@ -116,9 +114,12 @@ def _replay(data, context, binding):
     active = None
     started = completed = prior_turn = False
     journal_time = _milliseconds(meta["timestamp"])
-    created_at = _milliseconds(payload.get("timestamp", meta["timestamp"]))
-    fresh = min(created_at, journal_time) >= context["opened_ms"] and not payload.get("forked_from_id")
-    for number, line in lines:
+    created_at = _milliseconds(payload.get("timestamp") or meta["timestamp"])
+    fresh = min(created_at, journal_time) >= context["opened_ms"]
+    forked = bool(payload.get("forked_from_id"))
+    for number, line in enumerate(stream, 2):
+        if not line.endswith(b"\n"):
+            break
         row = json.loads(line)
         if row.get("type") != "event_msg":
             continue
@@ -135,10 +136,14 @@ def _replay(data, context, binding):
                 started_at = _milliseconds(row["timestamp"])
                 if not context["opened_ms"] <= started_at <= binding["submitted_ms"]:
                     return _unavailable("Journal start falls outside the input binding.")
+                # An empty chat can be allocated before the journal records its first turn.
+                fresh = fresh or (number == 2 and journal_time >= context["opened_ms"])
                 started = True
             else:
                 prior_turn = True
         elif kind in ("task_complete", "turn_aborted") and active is not None and row_turn == active:
+            if kind == "task_complete" and payload.get("root_turn_id", row_turn) != row_turn:
+                continue
             active = None
             if row_turn == turn:
                 completed = (kind == "task_complete"
@@ -164,7 +169,7 @@ def _replay(data, context, binding):
     if not (started and completed and final):
         return _unavailable("The journal has no final token sample within the bound turn.")
     if baseline is None:
-        if not fresh or prior_turn:
+        if not fresh or forked or prior_turn:
             return _unavailable("A prior thread counter is needed to establish the turn delta.", [final])
         baseline = {"at_ms": journal_time, "counters": dict.fromkeys(final["counters"], 0), "basis": "fresh_session"}
     if baseline["counters"].keys() != final["counters"].keys():
