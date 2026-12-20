@@ -589,7 +589,9 @@ def _v2_headlines(group):
             title = "Observed token subtotal"
         sample = _v2_count(metric)
         if sample and key == "observed_tokens":
-            sample += " cases measured"
+            sample += " cases fully measured"
+        if metric.get("denominator") == 0 and metric.get("value") is None:
+            sample = "No eligible samples"
         if not sample and metric.get("reason"):
             sample = _label(metric["reason"])
         supporting.append(f'<div><dt>{title}</dt><dd>{value}</dd><small>{sample}</small></div>')
@@ -797,7 +799,7 @@ def _v2_case_detail(case, index, task, media, timeline, evidence_index):
     )
 
 
-def _v2_metric_details(groups, definitions):
+def _v2_metric_details(groups, definitions, report):
     results = []
     for group in groups:
         rows = []
@@ -813,7 +815,15 @@ def _v2_metric_details(groups, definitions):
                 f'<p>{_text(definition[field])}</p>'
                 for field in ("description", "formula", "limitation") if definition.get(field)
             )
-            rows.append(_details(summary, description + _fields(metric)))
+            population = report.get("populations", {}).get(metric.get("population_ref"), {})
+            records = {key: report["evidence_index"][key] for key in metric.get("evidence_refs", [])
+                       if key in report.get("evidence_index", {})}
+            content = description + _fields(metric, omit=("evidence_refs",))
+            if population:
+                content += _details("Contributing records and exclusions", _fields(population))
+            if records:
+                content += _details("Source observations", _fields(records, label_keys=False))
+            rows.append(_details(summary, content))
         context = " · ".join(_label(group[key]) for key in ("target_system", "input_modality", "execution_origin")
                              if group.get(key))
         results.append(f'<section class="panel"><h3>{context or "Results"}</h3>{"".join(rows)}</section>')
@@ -846,6 +856,12 @@ def _render_v2(report, sections):
         details.append(_v2_case_detail(case, index, task, related_media, events, report.get("evidence_index", {})))
     scope = "Whole batch" if summary["scope"] == "batch" else "Whole report"
     scope_metrics = "".join(_v2_headlines(group) for group in groups)
+    totals = summary.get("outcome_counts", {})
+    if len(groups) > 1 and totals:
+        coverage = (f'{_text(totals["execution_unknown"])} execution states unknown'
+                    if totals.get("execution_unknown") else
+                    f'{_text(totals["executed"])} of {_text(totals["selected"])} cases ran')
+        scope_metrics = f'<p><strong>{scope}</strong> · {coverage}</p>' + scope_metrics
     if not scope_metrics:
         scope_metrics = '<p class="empty">Task success unavailable. No applicable cases.</p>'
     if "end_to_end" not in report:
@@ -864,7 +880,7 @@ def _render_v2(report, sections):
     rows = "".join(_v2_case_row(case, index) for index, case in enumerate(cases))
     supplementary = "".join(_owner(*section) for section in sections)
     custom = report.get("collector_results")
-    metrics = _v2_metric_details(groups, report.get("metric_definitions", {}))
+    metrics = _v2_metric_details(groups, report.get("metric_definitions", {}), report)
     if custom:
         metrics += _details("Collector observations", _value(custom))
     issues = _issues(report["evaluation_issues"])
