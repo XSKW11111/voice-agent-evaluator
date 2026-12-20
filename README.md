@@ -21,13 +21,13 @@ Open the HTML report in the printed directory. The demo grades two simulated att
 | Capability | Status |
 | --- | --- |
 | Offline grading | Four suites, evidence references, and HTML, JSON and Markdown reports. Thirty simulated attempts test the grader. |
-| Spoken catalog | [30 original tasks](docs/test-dataset.md) plus [one browser task](dataset/voice-agent-evaluator-benchmark-browser-en-001/README.md). Six have prepared audio and case data. |
+| Spoken catalog | [30 original tasks](dataset/voice-agent-evaluator-benchmark-en-001/case-specifications.json) plus [one browser task](dataset/voice-agent-evaluator-benchmark-browser-en-001/cases/BROWSER-ADDRESS-01/case.json). Six have prepared audio and case data. |
 | Live desktop | One experimental runner for Codex dictation and a prepared Chrome window on macOS. End-to-end qualification is pending. |
 | Other apps | Read-only Google observer components exist. Five prepared file, Gmail and Calendar cases still need integrated runners. |
 
 ## Run a live case on macOS
 
-Use an isolated test account and review [the Mac setup guide](scripts/README-browser-address-live.md) first. The helper controls the desktop, records the virtual microphone and captures a designated window. The tested agent can act on the machine. Keep unrelated accounts and sensitive windows out of the test session.
+Use an isolated test account with Codex desktop, Chrome, BlackHole 2ch, Node.js 22 or later and Swift command-line tools. Grant the project’s Live Helper Accessibility, Input Monitoring, Microphone and Screen & System Audio Recording access. Leave Terminal permissions off. The helper controls the desktop, records the virtual microphone and captures a designated window. The tested agent can act on the machine. Keep unrelated accounts and sensitive windows out of the test session.
 
 ```sh
 ./voice-agent-evaluator setup codex-desktop
@@ -36,12 +36,10 @@ Use an isolated test account and review [the Mac setup guide](scripts/README-bro
 
 The CLI resolves filenames under `tests/cases/`. Use `eval --all` to select the spoken catalog. Cases without a runner or prerequisites are reported separately. Each dispatch writes a timestamped log under `docs/run-logs/`, a batch under `runs/` and reports under `reports/`. These outputs may contain private data.
 
-Hosted judging is opt-in. Review what leaves the machine in the [usage guide](docs/evaluator-usage.md) before enabling it.
+Hosted judging is opt-in and may send selected evidence to the configured provider. Review the data before enabling it.
 
-## Explore the design
+## Documentation
 
 - [Architecture, progress and roadmap](docs/architecture.md)
-- [Evidence rules and detailed design](docs/evaluator-design.md)
-- [Record schema](docs/evaluator-record-schema.md) and [metric definitions](docs/evaluation-requirements.md)
-- [Publication and data handling](docs/publication.md)
+- [Input, output and evidence format requirements](docs/evaluator-record-schema.md)
 - [License](LICENSE)

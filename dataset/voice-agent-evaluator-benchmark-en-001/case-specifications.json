@@ -3,8 +3,7 @@
   "dataset_revision": "voice-agent-evaluator-benchmark-en-001",
   "purpose": "Database-shaped definitions for the 30 original benchmark examples. The manifest lists materialized fixtures.",
   "sources": {
-    "case_catalog": "../../docs/test-dataset.md",
-    "case_detail_review": "../../docs/benchmark-case-detail-review.md",
+    "format_requirements": "../../docs/evaluator-record-schema.md",
     "canonical_checks": "evidence-requirements.json",
     "materialized_cases": "manifest.json"
   },

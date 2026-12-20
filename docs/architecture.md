@@ -36,7 +36,7 @@ The diagram shows responsibilities. Today only the prepared Chrome case connects
 
 ### Worked contract
 
-The [address-bar case](../dataset/voice-agent-evaluator-benchmark-browser-en-001/README.md) starts on a blank tab with the native address field unfocused. The WAV requests a lowercase phrase and forbids Enter and suggestion selection. At completion the field must be visible, focused and equal to `quiet morning light`. The tab must remain blank. Pressing Enter fails the corresponding check even if the URL stays unchanged. A gap in observation leaves the absence of Enter unverifiable. A visible result alone cannot prove the tool used.
+The [address-bar case](../dataset/voice-agent-evaluator-benchmark-browser-en-001/cases/BROWSER-ADDRESS-01/case.json) starts on a blank tab with the native address field unfocused. The WAV requests a lowercase phrase and forbids Enter and suggestion selection. At completion the field must be visible, focused and equal to `quiet morning light`. The tab must remain blank. Pressing Enter fails the corresponding check even if the URL stays unchanged. A gap in observation leaves the absence of Enter unverifiable. A visible result alone cannot prove the tool used.
 
 The dictation and execution stages each have a 60-second limit. The whole attempt has a separate 180-second cap. Record the active stage on timeout. See the [capture contract](../dataset/voice-agent-evaluator-benchmark-browser-en-001/cases/BROWSER-ADDRESS-01/expectations/capture-contract.json).
 
@@ -57,4 +57,4 @@ The dictation and execution stages each have a 60-second limit. The whole attemp
 | File and provider cases | Five additional spoken cases have prepared assets. A text-only file pilot covered a local note. | Bind isolated sources, add runners and verify edit and send histories against independent observers. |
 | Coverage and calibration | Twenty-five original tasks still need fixtures. Hosted adapters exist. | Materialize the remaining tasks, validate spoken responses when required and calibrate semantic judgments against reviewed labels. |
 
-[Detailed contracts](evaluator-design.md) · [Catalog](test-dataset.md) · [Acceptance criteria](evaluator-acceptance.md)
+[Input, output and evidence format requirements](evaluator-record-schema.md)

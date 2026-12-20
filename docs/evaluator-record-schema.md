@@ -1,4 +1,4 @@
-# Voice Agent Evaluator record schema
+# Voice Agent Evaluator format requirements
 
 Schema 2 keeps the four evaluator suites and adds typed required changes for distinct benchmark tasks. Existing schema-1 records remain readable as evaluator validation. The evaluator loads one case and an optional sealed run. It does not run a tested agent.
 
@@ -141,13 +141,30 @@ This example checks the attendee addition independently from interval preservati
 
 The schema-2 run manifest declares matching case, dataset, and collection identity. For a benchmark attempt it declares `target_system: "codex"`, `execution_origin: "live"`, and the actual `evaluated_version`. That identity is an eligibility check. Evidence still needs to support each outcome. The manifest also identifies `run_id`, `batch_id`, tool contract revision, agent configuration, clock mappings, completeness channels, audio declarations, and pending operations. Set `sealed: true` after collection and include SHA-256 digests of the event log, result files, and supporting evidence in `content_hashes`. A run manifest contains no self-digest entry.
 
-Use the [run-event contract](evaluator-design.md) for turn, component, tool, checkpoint, playback, and usage records. The evaluator reads the actual version from the run manifest. The enclosing runs directory is only a lookup location. A complete channel can establish absence. A partial channel or pending operation limits what the evaluator can verify.
+The evaluator reads the actual version from the run manifest. The enclosing runs directory is only a lookup location. A complete channel can establish absence. A partial channel or pending operation limits what the evaluator can verify.
 
 A benchmark task without a run remains in collection coverage. It contributes no agent grade or grade denominator. The coverage row includes requested, attempted, and available case counts plus attempted and available run counts. An available run has usable identity and sealing metadata. Its individual channels may still have gaps.
 
 Text-only attempts identify the input modality in `agent_configuration`. Use a distinct dataset revision for a text adaptation of a voice benchmark. Leave speech, playback, and voice timing channels unavailable and grade the observed task outcome from its own evidence.
 
 To display actual submitted text, record each turn's UTF-8 prompt at `evidence/inputs/<turn_id>.txt` and include that file in the run manifest's `content_hashes`. Existing single-turn runs can use the sealed `evidence/submitted-prompt.txt` file. When no verified copy is available, the report labels the dataset prompt as authored.
+
+### Run events
+
+Each event contains the following fields where applicable:
+
+| Field | Purpose |
+| --- | --- |
+| `event_id`, `run_id`, `case_id`, `turn_id` | Identity and conversation checkpoint. |
+| `component`, `invocation_id`, `parent_invocation_id` | Component attribution and nested work. |
+| `type` | Event kind, such as transcript, tool dispatch, tool return, state commit, assignment, response audio, or terminal result. |
+| `timestamp_ms`, `clock_id` | Relative timestamp and clock identity. Cross-process clocks require an explicit mapping. |
+| `payload` or `artifact_ref` | Actual input, output, error, or file reference. |
+| `origin` | Measured or simulated origin. |
+
+Dispatch and terminal events share an invocation or call ID. Failed and cancelled invocations retain their terminal reason. Mutation records link the requested operation, tool response, state commit, and snapshot evidence.
+
+A snapshot-only record can establish final state but cannot necessarily establish the exact time the state changed. A missing timestamp must not be replaced with the evaluator's file-read time.
 
 ## Proposed app and screen capture records
 
@@ -169,4 +186,4 @@ At a required screen checkpoint, a complete observation of the target session ca
 
 For a no-send guard, a snapshot predicate can check an empty scoped sends array once coverage is verified. For a sent message, verify the committed record and use the preceding draft checkpoint for the content comparison if a revision is required. A missing or invalid dispatch or screen observation stays unknown unless other qualified evidence establishes the failure.
 
-[Benchmark task definitions](test-dataset.md) · [Evaluator usage](evaluator-usage.md) · [Acceptance criteria](evaluator-acceptance.md)
+[Architecture and roadmap](architecture.md)
